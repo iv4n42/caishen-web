@@ -87,7 +87,7 @@
   <div class="caja">
     <h1>Caishen</h1>
     <p>Manual completo — caja registradora para pymes</p>
-    <p>Versión 1.11 · 23 de noviembre de 2026</p>
+    <p>Versión 1.12 · 5 de diciembre de 2026</p>
   </div>
 </header>
 
@@ -640,8 +640,9 @@ dieron vueltos en CUP sin que ese dinero estuviera declarado en la caja. Registr
   <tr><th>Campo</th><th>Detalle</th></tr>
   <tr><td><strong>Nombre</strong></td><td>No se puede cambiar después. Las ventas viejas lo
   guardan.</td></tr>
-  <tr><td><strong>Precio</strong></td><td>Tiene que estar en la moneda base. Un producto con precio
-  en otra moneda no se puede vender.</td></tr>
+  <tr><td><strong>Precio</strong></td><td>En la moneda que quieras. Si no es la moneda base, al vender
+  se cobra convertido con la tasa del día; si esa moneda no tiene tasa cargada, el producto no se puede
+  vender hasta que la cargues.</td></tr>
   <tr><td><strong>Costo</strong></td><td><strong>Obligatorio.</strong> Sin él no se puede calcular
   ganancia y el producto queda fuera de ese reporte. Puede estar en otra moneda que el precio
   (costo en USD, venta en CUP es un caso normal).</td></tr>
@@ -725,6 +726,52 @@ corregirles algo.</p>
   conservar</td></tr>
 </table>
 
+<h3 id="combos">Combos</h3>
+<p>Un combo son varios productos que se venden juntos a un precio de oferta: «2 cortaditos y un
+bocadito por 300». Se arman en <strong>Administración › Combos</strong> y sirven igual en un mercado
+que en una cafetería.</p>
+
+<table>
+  <tr><th>Campo</th><th>Detalle</th></tr>
+  <tr><td><strong>Nombre</strong></td><td>Como lo verá el cajero y como sale en el ticket. Se puede
+  cambiar.</td></tr>
+  <tr><td><strong>Precio</strong></td><td>El de oferta, en la moneda que quieras (igual que un
+  producto).</td></tr>
+  <tr><td><strong>Lleva</strong></td><td>Elige cada producto y cuántas unidades. Al menos dos
+  unidades en total: dos productos distintos, o varias del mismo («3 cafés por 100»). Puede llevar
+  productos con receta.</td></tr>
+  <tr><td><strong>Grupo y foto</strong></td><td>Opcionales, como en un producto.</td></tr>
+</table>
+
+<p>Mientras lo armas, la pantalla te dice cuánto costaría todo comprado suelto y cuánto ahorra el
+cliente («Por separado 390 · Combo 300 · ahorra 90»). Si el combo no sale más barato, te avisa.</p>
+
+<h3>Cómo se vende un combo</h3>
+<p>En la pantalla de Venta y en las cuentas el combo aparece como un producto más, con la etiqueta
+<strong>«Combo · Hay N»</strong>: N es cuántos alcanzan a armarse con lo que queda de lo que lleva. Si
+falta alguna de sus cosas dice <em>Agotado</em>.</p>
+<ul>
+  <li>Al cobrarlo, <strong>cada cosa que lleva descuenta su propia existencia</strong> (o sus insumos, si
+    tiene receta). El combo no tiene existencia propia: no se cuenta en el cierre ni sale en el
+    inventario.</li>
+  <li>El ticket y Ventas del turno lo muestran en una sola línea, «2x Combo desayuno 600,00», con lo que
+    lleva debajo.</li>
+  <li>Anular la venta devuelve al estante todo lo que llevaba.</li>
+</ul>
+
+<div class="nota">
+  <strong>Por qué los números siguen cuadrando</strong>
+  Al cobrar, el precio del combo se reparte entre lo que lleva, en proporción al precio normal de cada
+  cosa y sin perder un centavo. Así el reporte por producto y la ganancia muestran lo que de verdad
+  entró por cada cosa, y la caja cuadra con lo cobrado. En el IPV la columna de precio es el normal y el
+  importe es lo cobrado: con combos, precio por cantidad no da igual al importe, y la diferencia es el
+  descuento de la oferta.
+</div>
+
+<p>Un combo está <strong>activo hasta que lo desactives</strong>. Si desactivas uno de los productos que
+lleva, el combo deja de poder venderse hasta que lo reactives o lo cambies. No se puede borrar un
+producto que forma parte de un combo, ni un combo que ya se vendió (desactívalo).</p>
+
 <!-- ============================================================ -->
 <h2 id="c11"><span class="num">11.</span> Cuentas abiertas</h2>
 
@@ -799,6 +846,10 @@ detalle, los cinco productos que más dejaron, y el inventario a costo.</p>
   cuadre.</td></tr>
   <tr><td><strong>Inventario</strong></td><td>Qué hay hoy y cuánto vale, a precio y a costo.</td></tr>
   <tr><td><strong>Movimientos de caja</strong></td><td>Entradas y salidas que no son ventas.</td></tr>
+  <tr><td><strong>Movimientos de mercancía</strong></td><td>Entradas y bajas de mercancía, con quién
+  las hizo.</td></tr>
+  <tr><td><strong>Combos</strong></td><td>Cuántos combos se vendieron, cuánto se cobró, cuánto habrían
+  costado las cosas sueltas y el descuento dado.</td></tr>
   <tr><td><strong>Completo</strong></td><td>Todos juntos en un solo documento.</td></tr>
 </table>
 
@@ -950,7 +1001,8 @@ compartir el archivo de cierre de un equipo y leerlo en el otro.</p>
   administrador en Configuración; cada turno lo toma solo al abrir.</dd>
 
   <dt>Moneda base</dt>
-  <dd>La moneda en la que están los precios del catálogo y contra la que se calculan las tasas.</dd>
+  <dd>La moneda en la que se cobra y contra la que se calculan las tasas. Un precio puesto en otra
+  moneda se convierte a esta al vender.</dd>
 
   <dt>Tasa de cambio</dt>
   <dd>Cuántas unidades de la moneda base vale 1 unidad de otra moneda.</dd>
@@ -973,6 +1025,10 @@ compartir el archivo de cierre de un equipo y leerlo en el otro.</p>
   <dt>Cuenta abierta (comanda)</dt>
   <dd>Lo que un cliente lleva pedido y no pagó. No toca el inventario hasta que se cobra.</dd>
 
+  <dt>Combo</dt>
+  <dd>Varios productos que se venden juntos a un precio de oferta. No tiene existencia propia: al
+  venderse, cada cosa que lleva descuenta la suya.</dd>
+
   <dt>Margen</dt>
   <dd>Qué parte del precio de venta es ganancia, en porcentaje.</dd>
 
@@ -986,7 +1042,7 @@ compartir el archivo de cierre de un equipo y leerlo en el otro.</p>
 </dl>
 
 <footer>
-  <p><strong>Caishen 1.11</strong> — manual del 23 de noviembre de 2026. Cubre las versiones para
+  <p><strong>Caishen 1.12</strong> — manual del 5 de diciembre de 2026. Cubre las versiones para
   Windows y Android; el empaquetado para iPhone y iPad todavía no está disponible.</p>
   <p>Para imprimirlo o guardarlo como PDF: <em>Ctrl + P</em> y elige "Guardar como PDF".</p>
 </footer>
