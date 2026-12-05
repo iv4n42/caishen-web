@@ -87,7 +87,7 @@
   <div class="caja">
     <h1>Caishen</h1>
     <p>Manual completo — caja registradora para pymes</p>
-    <p>Versión 1.12 · 5 de diciembre de 2026</p>
+    <p>Versión 1.13 · 5 de diciembre de 2026</p>
   </div>
 </header>
 
@@ -96,8 +96,8 @@
 <div class="nota">
   <strong>Cómo leer este manual</strong>
   No hace falta leerlo entero. Si vas a usar la app por primera vez, lee del capítulo 1 al 5 y con
-  eso ya puedes vender. El resto está para consultar cuando te haga falta. El capítulo 14 responde
-  las preguntas que más se repiten, y el 15 es el glosario.
+  eso ya puedes vender. El resto está para consultar cuando te haga falta. El capítulo 15 responde
+  las preguntas que más se repiten, y el 16 es el glosario.
 </div>
 
 <nav class="indice">
@@ -114,10 +114,11 @@
     <li><a href="#c9">Cerrar la caja</a></li>
     <li><a href="#c10">Productos e inventario</a></li>
     <li><a href="#c11">Cuentas abiertas</a></li>
-    <li><a href="#c12">Panel, alertas y reportes</a></li>
-    <li><a href="#c13">Respaldos y cierres</a></li>
-    <li><a href="#c14">Problemas frecuentes</a></li>
-    <li><a href="#c15">Glosario</a></li>
+    <li><a href="#c12">Cocina: insumos y recetas</a></li>
+    <li><a href="#c13">Panel, alertas y reportes</a></li>
+    <li><a href="#c14">Respaldos y cierres</a></li>
+    <li><a href="#c15">Problemas frecuentes</a></li>
+    <li><a href="#c16">Glosario</a></li>
   </ol>
 </nav>
 
@@ -136,7 +137,7 @@ desde el principio:</p>
   <li><strong>Nadie puede ver tus datos</strong> más que quien tenga acceso físico al equipo y un
   usuario de la app.</li>
   <li><strong>Nadie puede recuperártelos si el equipo se pierde</strong>, salvo que tengas los
-  respaldos que la app genera. Ver el capítulo 13.</li>
+  respaldos que la app genera. Ver el capítulo 14.</li>
 </ul>
 
 <h3>Lo que la app hace</h3>
@@ -148,7 +149,7 @@ desde el principio:</p>
   </tr>
   <tr>
     <td>Controlar existencias y avisar cuando algo se acaba</td>
-    <td>Descuentos y promociones</td>
+    <td>Descuentos sueltos o cupones (las ofertas se arman con combos)</td>
   </tr>
   <tr>
     <td>Cuadrar la caja y registrar el descuadre</td>
@@ -157,6 +158,10 @@ desde el principio:</p>
   <tr>
     <td>Calcular ganancia y margen por producto</td>
     <td>Cuentas por cobrar o fiado con seguimiento</td>
+  </tr>
+  <tr>
+    <td>Cocina: insumos, recetas y el costo de cada plato</td>
+    <td>Comandas a la cocina o pantalla de cocina</td>
   </tr>
   <tr>
     <td>Cuentas abiertas: mesas, pedidos y clientes que pagan al final</td>
@@ -307,15 +312,16 @@ tocar.</p>
     conozca las existencias. Apagarlo no permite vender lo que no hay: solo lo esconde.</td>
   </tr>
   <tr>
-    <td><strong>Trabajar con cuentas abiertas</strong></td>
-    <td>Enciende el módulo de cafetería (capítulo 11). Apagarlo solo esconde esas pantallas; no borra
-    nada de lo que ya cargaste.</td>
+    <td><strong>Mi negocio elabora lo que vende</strong></td>
+    <td>Para cafeterías y restaurantes: agrega <strong>Insumos</strong> y <strong>Recetas</strong> en
+    Administración (capítulo 12). Apagarlo solo esconde esas pantallas; no borra nada de lo que ya
+    cargaste. Las cuentas abiertas no dependen de esto: están siempre.</td>
   </tr>
   <tr>
     <td><strong>Tolerancia de diferencia de caja</strong></td>
     <td>Cuánto puede desviarse el efectivo contado, en porcentaje, antes de que el Panel lo trate
     como un problema. Es porcentaje y no monto para que sirva igual en un quiosco y en un mercado.
-    Cero significa "avisame de cualquier diferencia".</td>
+    Cero significa "avísame de cualquier diferencia".</td>
   </tr>
   <tr>
     <td><strong>Margen mínimo</strong></td>
@@ -599,6 +605,10 @@ mirarlo contra el estante. <strong>No hay que completar nada</strong>: escribe e
 que quieras cuadrar. Lo que dejes vacío no entra en el cierre.</p>
 <p>Si hay productos que no vale la pena ni mirar, sácalos de esta lista en Administración ›
 Productos.</p>
+<p>Debajo está el <strong>IPV</strong> del turno: por producto, con qué existencia empezó, lo que
+entró, lo que salió, lo vendido, lo que quedó y lo cobrado. Los platos con receta también aparecen,
+con lo vendido y lo cobrado; sus columnas de existencia van con una raya (—), porque no tienen
+existencia propia: lo que se gasta son sus insumos, y esos se cuentan aparte (capítulo 12).</p>
 
 <h3>3. Observaciones</h3>
 <p>Opcional si todo cuadra. <strong>Obligatoria si hay diferencias.</strong></p>
@@ -623,7 +633,7 @@ dieron vueltos en CUP sin que ese dinero estuviera declarado en la caja. Registr
 
 <h3>Después de cerrar</h3>
 <ul>
-  <li>El <strong>respaldo del cierre se guarda solo</strong>, sin que toques nada (capítulo 13).</li>
+  <li>El <strong>respaldo del cierre se guarda solo</strong>, sin que toques nada (capítulo 14).</li>
   <li>Si todo cuadró, la app ofrece cerrar sesión con una cuenta regresiva, para el cambio de turno.
   Cualquier botón la corta.</li>
   <li>Si hubo diferencias, la sesión <strong>no</strong> se cierra sola: alguien tiene que ver el
@@ -791,7 +801,89 @@ una sola pasada) y las cuentas abiertas. <em>+ Nueva cuenta</em> crea una; el no
 <p>Cancelar una cuenta no revierte nada, justamente porque nunca descontó nada.</p>
 
 <!-- ============================================================ -->
-<h2 id="c12"><span class="num">12.</span> Panel, alertas y reportes</h2>
+<h2 id="c12"><span class="num">12.</span> Cocina: insumos y recetas</h2>
+
+<p>Para cafeterías, pizzerías y restaurantes: negocios que no revenden lo que compran sino que lo
+<strong>elaboran</strong>. Una pizza no tiene existencia propia como un refresco: tiene harina, queso y
+salsa. Este capítulo explica cómo llevar esa materia prima.</p>
+
+<p>Se enciende en <strong>Administración › Configuración › Mi negocio elabora lo que vende</strong>.
+Al guardar aparecen dos pestañas nuevas en Administración: <strong>Insumos</strong> y
+<strong>Recetas</strong>. Un mercado o una bodega no lo necesita y puede dejarlo apagado.</p>
+
+<h3>1. Cargar los insumos</h3>
+<p>En <strong>Insumos › Nuevo insumo</strong>: el nombre, la <strong>unidad</strong> en que lo compras
+(kilogramo, gramo, litro, mililitro o unidad), lo que cuesta cada unidad y en qué moneda, cuánto hay hoy
+y el mínimo desde el que quieres que te avise.</p>
+<div class="nota">
+  <strong>La unidad es la de la factura</strong>
+  Si el queso se compra por kilo, llévalo en kilogramos aunque la receta lo pida en gramos: la app
+  convierte sola. Si después cambias de kg a g, la existencia y el costo se convierten (12 kg pasan a
+  ser 12 000 g, no 12 g).
+</div>
+
+<h3>2. Armar la receta de cada plato</h3>
+<p>En <strong>Recetas</strong> eliges el producto y le pones lo que lleva: cada insumo con su cantidad,
+en la unidad que te resulte cómoda, y para cuántas unidades rinde (una pizza, o una tanda de 20
+croquetas). Al guardar, el producto pasa a ser <strong>elaborado</strong>:</p>
+<ul>
+  <li>Al venderlo, descuenta sus insumos y no unidades de sí mismo.</li>
+  <li>En la venta muestra cuántos alcanzan a hacerse con lo que hay, o «Agotado» si falta algún
+  insumo. La app no deja vender lo que no se puede preparar.</li>
+  <li>Su <strong>costo sale de la receta</strong>, y se recalcula solo cada vez que cambia el costo de
+  un insumo (al editarlo o al anotar una compra con precio). Las ventas ya hechas guardan el costo que
+  tenían.</li>
+  <li>Anular la venta devuelve los insumos.</li>
+</ul>
+<div class="aviso">
+  <strong>Un insumo comprado en otra moneda</strong>
+  El costo del plato se calcula en la moneda base. Si un insumo cuesta en otra moneda (por ejemplo,
+  aceite en USD), queda fuera de la cuenta y la pantalla de Recetas te lo dice: la app no inventa un
+  costo convirtiendo con la tasa de hoy algo que pagaste otro día.
+</div>
+
+<h3>3. El día a día: entradas, mermas y conteos</h3>
+<p>Elige un insumo en la lista y usa lo que corresponda:</p>
+<table>
+  <tr><th>Qué pasó</th><th>Qué hacer</th></tr>
+  <tr><td><strong>Llegó mercancía</strong></td><td>En <em>Entró mercancía</em>, la cantidad y, si la
+  tienes, lo que costó cada unidad; después <em>Registrar entrada</em>. Con precio, ese pasa a ser el costo del insumo y se recalculan los
+  platos que lo llevan. Sin precio, solo suma.</td></tr>
+  <tr><td><strong>Se perdió algo</strong></td><td>En <em>Se perdió (merma)</em>, la cantidad y el motivo («se
+  echó a perder», «se quemó»). El motivo es obligatorio. La merma se valora al costo de ese día y se
+  resta en el reporte de ganancia. Después <em>Dar de baja</em>.</td></tr>
+  <tr><td><strong>Quieres saber si lo anotado es lo que hay</strong></td><td><em>Contar insumos</em>
+  (botón a la izquierda): escribe lo que contaste de cada uno. No hace falta contarlos todos: los que
+  dejes vacíos no se tocan. Al guardar, la existencia pasa a ser lo contado y la app te muestra las
+  diferencias y lo que valen.</td></tr>
+</table>
+<p>Debajo de cada insumo está su <strong>historial</strong>: cada entrada, merma y conteo, con la
+fecha, la cantidad, cómo quedó la existencia, el motivo y quién lo hizo. Lo que gastan las ventas no
+va en el historial: sale de las recetas y se ve en el reporte de insumos.</p>
+
+<div class="nota">
+  <strong>El conteo de insumos va aparte del cierre</strong>
+  Contar la harina en cada cierre de caja no es realista. Cuéntala cuando quieras: una vez por semana,
+  al recibir el local, o cuando algo no te cierra. Si los conteos dan faltantes grandes una y otra
+  vez, o una receta está mal cargada o algo se está yendo.
+</div>
+
+<h3>4. Dónde se ve</h3>
+<ul>
+  <li><strong>Venta:</strong> cuántos platos alcanzan, o «Agotado».</li>
+  <li><strong>Cierre de caja:</strong> el IPV trae los platos vendidos con lo cobrado (sin columnas de
+  existencia).</li>
+  <li><strong>Panel:</strong> la alerta <em>Insumos por acabarse</em>.</li>
+  <li><strong>Reportes › Insumos:</strong> entradas, consumo por ventas, mermas, conteos y existencia
+  de hoy, con el detalle de cada movimiento. También va en el reporte Completo.</li>
+  <li><strong>Reportes › Ganancia:</strong> las mermas de insumos se restan junto con las de
+  productos.</li>
+  <li><strong>Combos:</strong> un combo puede llevar platos con receta; al venderse, gastan sus
+  insumos.</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="c13"><span class="num">13.</span> Panel, alertas y reportes</h2>
 
 <h3>El Panel</h3>
 <p>Es la primera pantalla de Administración y responde una sola pregunta: <em>¿cómo me fue y hay algo
@@ -807,7 +899,7 @@ detalle, los cinco productos que más dejaron, y el inventario a costo.</p>
   tarde tiene que aparecer primero.
 </div>
 
-<h3>Las siete alertas</h3>
+<h3>Las alertas</h3>
 <table>
   <tr><th>Alerta</th><th>Cuándo aparece</th></tr>
   <tr><td><strong>Diferencia de caja</strong></td><td>Un cierre no cuadró. El nivel depende de
@@ -822,6 +914,9 @@ detalle, los cinco productos que más dejaron, y el inventario a costo.</p>
   Es la única alerta <em>crítica</em> y se avisa siempre, sin importar el margen mínimo.</td></tr>
   <tr><td><strong>Margen bajo</strong></td><td>El margen quedó por debajo del mínimo que
   configuraste.</td></tr>
+  <tr><td><strong>Insumos por acabarse</strong></td><td>Solo si tu negocio elabora lo que vende: un
+  insumo llegó a su mínimo o se agotó. Si alguno está agotado, la alerta es alta: los platos que lo
+  llevan salen «Agotado» en la venta.</td></tr>
 </table>
 
 <div class="bien">
@@ -837,7 +932,8 @@ detalle, los cinco productos que más dejaron, y el inventario a costo.</p>
   <tr><td><strong>Ventas</strong></td><td>Cuánto se vendió, por moneda, y qué productos salieron
   más.</td></tr>
   <tr><td><strong>Ganancia</strong></td><td>Ingresos, costos, ganancia bruta, mermas (lo que costaba
-  la mercancía dada de baja) y la ganancia después de mermas.</td></tr>
+  la mercancía dada de baja, y los insumos perdidos si elaboras lo que vendes) y la ganancia después de
+  mermas.</td></tr>
   <tr><td><strong>Productos</strong></td><td>Rentabilidad producto por producto: unidades, ingresos,
   costo, margen y participación.</td></tr>
   <tr><td><strong>Cajeros</strong></td><td>Ventas, anulaciones y diferencias de caja por
@@ -850,7 +946,12 @@ detalle, los cinco productos que más dejaron, y el inventario a costo.</p>
   las hizo.</td></tr>
   <tr><td><strong>Combos</strong></td><td>Cuántos combos se vendieron, cuánto se cobró, cuánto habrían
   costado las cosas sueltas y el descuento dado.</td></tr>
-  <tr><td><strong>Completo</strong></td><td>Todos juntos en un solo documento.</td></tr>
+  <tr><td><strong>Insumos</strong></td><td>Solo si tu negocio elabora lo que vende: por cada insumo,
+  cuánto entró, cuánto se gastó en lo vendido, cuánto se perdió en mermas, qué corrigieron los conteos y
+  cuánto hay hoy, con el valor de las mermas y de las diferencias. Debajo, cada entrada, merma y conteo
+  con quién lo hizo.</td></tr>
+  <tr><td><strong>Completo</strong></td><td>Todos juntos en un solo documento (combos e insumos, solo
+  si hubo movimiento).</td></tr>
 </table>
 
 <div class="aviso">
@@ -878,7 +979,7 @@ copiarlo a un pendrive.</p>
 </div>
 
 <!-- ============================================================ -->
-<h2 id="c13"><span class="num">13.</span> Respaldos y cierres</h2>
+<h2 id="c14"><span class="num">14.</span> Respaldos y cierres</h2>
 
 <h3>Cada cierre se guarda solo</h3>
 <p>Al cerrar la caja, la app escribe un archivo con todo el cierre: movimientos, diferencias por
@@ -943,7 +1044,7 @@ seleccionado.</p>
 </div>
 
 <!-- ============================================================ -->
-<h2 id="c14"><span class="num">14.</span> Problemas frecuentes</h2>
+<h2 id="c15"><span class="num">15.</span> Problemas frecuentes</h2>
 
 <h4>La app solo me muestra "Activar Caishen" y no me deja entrar</h4>
 <p>Pasaron los 7 días de prueba sin activar. Tus datos están intactos. En esa misma pantalla está el
@@ -969,6 +1070,18 @@ usuario admin, entra con ese y cambia el PIN del primero. Si no, escríbeme.</p>
 <p>La app no lo sabe todavía. Regístralo como <strong>entrada de mercancía</strong>. No fuerces la
 venta por otro camino: el cierre te lo va a marcar igual.</p>
 
+<h4>En la tablet, el teclado me tapa lo que estoy escribiendo</h4>
+<p>En los campos de texto libre (motivos, nombres, observaciones del cierre) la tablet abre el campo
+en grande arriba de la pantalla, con el teclado debajo: escribes viendo lo que escribes. Toca
+<strong>Listo</strong> (o la tecla de confirmar del teclado) para dejar el texto en su lugar, o
+<strong>Cancelar</strong> para dejarlo como estaba. Listo solo deja el texto: el movimiento se registra
+recién con el botón de la pantalla, como siempre.</p>
+
+<h4>Un plato sale «Agotado» pero tengo de todo en la cocina</h4>
+<p>La app calcula cuántos platos alcanzan con los insumos que tiene anotados. Si llegó materia prima
+y no se registró, anótala en Insumos, en <em>Entró mercancía</em>; si lo anotado no es lo que hay,
+usa <em>Contar insumos</em>. Revisa también que la receta tenga bien puestas las cantidades.</p>
+
 <h4>Toco "Excel" y se abre una ventana preguntando con qué programa abrirlo</h4>
 <p>Windows no tiene un programa por defecto para ese tipo de archivo en tu usuario. Elige Excel y
 marca que lo recuerde. Es una sola vez.</p>
@@ -989,7 +1102,7 @@ en Movimiento con el motivo, y si corresponde ajusta la existencia.</p>
 compartir el archivo de cierre de un equipo y leerlo en el otro.</p>
 
 <!-- ============================================================ -->
-<h2 id="c15"><span class="num">15.</span> Glosario</h2>
+<h2 id="c16"><span class="num">16.</span> Glosario</h2>
 
 <dl class="glosario">
   <dt>Turno (o caja)</dt>
@@ -1025,6 +1138,30 @@ compartir el archivo de cierre de un equipo y leerlo en el otro.</p>
   <dt>Cuenta abierta (comanda)</dt>
   <dd>Lo que un cliente lleva pedido y no pagó. No toca el inventario hasta que se cobra.</dd>
 
+  <dt>Insumo</dt>
+  <dd>Materia prima que se compra y se gasta para elaborar lo que se vende: harina, queso, vasos. No se
+  vende sola. Se lleva en su unidad (kg, g, L, ml o unidades).</dd>
+
+  <dt>Receta</dt>
+  <dd>Lo que lleva un plato y en qué cantidad, para cuántas unidades rinde. Con ella la app descuenta
+  los insumos al vender y calcula el costo del plato.</dd>
+
+  <dt>Plato elaborado</dt>
+  <dd>Un producto que tiene receta. No tiene existencia propia: hay tantos como alcancen sus
+  insumos.</dd>
+
+  <dt>Merma</dt>
+  <dd>Lo que se pierde sin venderse: lo roto, vencido o echado a perder. Lleva motivo y se resta de la
+  ganancia al costo que tenía ese día.</dd>
+
+  <dt>Conteo de insumos</dt>
+  <dd>Contar lo que hay en la cocina y corregir la existencia a lo contado. Va aparte del cierre de
+  caja y la diferencia queda anotada.</dd>
+
+  <dt>IPV</dt>
+  <dd>La planilla del turno: inicio, entradas, salidas, vendido, final y lo cobrado por producto. Sale
+  en el cierre y en su PDF.</dd>
+
   <dt>Combo</dt>
   <dd>Varios productos que se venden juntos a un precio de oferta. No tiene existencia propia: al
   venderse, cada cosa que lleva descuenta la suya.</dd>
@@ -1042,7 +1179,7 @@ compartir el archivo de cierre de un equipo y leerlo en el otro.</p>
 </dl>
 
 <footer>
-  <p><strong>Caishen 1.12</strong> — manual del 5 de diciembre de 2026. Cubre las versiones para
+  <p><strong>Caishen 1.13</strong> — manual del 5 de diciembre de 2026. Cubre las versiones para
   Windows y Android; el empaquetado para iPhone y iPad todavía no está disponible.</p>
   <p>Para imprimirlo o guardarlo como PDF: <em>Ctrl + P</em> y elige "Guardar como PDF".</p>
 </footer>

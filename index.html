@@ -283,8 +283,8 @@
         </div>
         <div class="tarjeta">
           <div class="icono"><svg><use href="#i-cuentas"/></svg></div>
-          <h3>Cuentas y combos</h3>
-          <p>Abre una cuenta por mesa o cliente y cóbrala al final. Arma combos a precio de oferta, «2 cortaditos y un bocadito por 300», y el inventario sigue cuadrando.</p>
+          <h3>Cuentas, combos y cocina</h3>
+          <p>Abre una cuenta por mesa o cliente y cóbrala al final. Arma combos a precio de oferta. Si elaboras lo que vendes, cada plato descuenta sus ingredientes y sabes cuánto te cuesta.</p>
         </div>
         <div class="tarjeta">
           <div class="icono"><svg><use href="#i-ticket"/></svg></div>
@@ -356,7 +356,7 @@
   <!-- ===================== DESCARGAS ===================== -->
   <section id="descargar" class="sobre-blanco">
     <div class="envoltura">
-      <h2 class="titulo-seccion">Descargar Caishen 1.12</h2>
+      <h2 class="titulo-seccion">Descargar Caishen 1.13</h2>
       <p class="entrada">Baja el instalador de tu equipo. Si ya tienes Caishen, instala encima: tus datos y tu licencia se conservan.</p>
 
       <div class="rejilla dos">
@@ -366,11 +366,11 @@
             <div><h3>Windows</h3><span>PC o laptop</span></div>
           </div>
           <ul class="datos">
-            <li><b>Archivo:</b> Instalar-Caishen-1.12.exe</li>
+            <li><b>Archivo:</b> Instalar-Caishen-1.13.exe</li>
             <li><b>Tamaño:</b> 87 MB</li>
             <li><b>Requiere:</b> Windows 10 o 11 de 64 bits</li>
           </ul>
-          <a class="boton boton-laca" href="https://github.com/iv4n42/caishen-web/releases/download/v1.12/Instalar-Caishen-1.12.exe"><svg><use href="#i-bajar"/></svg>Descargar para Windows</a>
+          <a class="boton boton-laca" href="https://github.com/iv4n42/caishen-web/releases/download/v1.13/Instalar-Caishen-1.13.exe"><svg><use href="#i-bajar"/></svg>Descargar para Windows</a>
           <details>
             <summary>Cómo instalar</summary>
             <ol class="pasos">
@@ -378,7 +378,7 @@
               <li>Si Windows dice «Windows protegió su PC», toca <b>Más información</b> y luego <b>Ejecutar de todas formas</b>. Sale porque el instalador es nuevo y Windows todavía no lo conoce.</li>
               <li>Sigue los pasos del instalador. Al final, Caishen queda en el menú Inicio y en el Escritorio.</li>
             </ol>
-            <p class="huella" title="Para comprobar que el archivo llegó entero">SHA-256: d9a96187169e58be36dd6b300629714149eca97f7ca5583ffe8d074d063dae75</p>
+            <p class="huella" title="Para comprobar que el archivo llegó entero">SHA-256: 3d09511fb0dd2be9570d989014160d36b8d70f78c1263283263ee56c1b62f053</p>
           </details>
         </div>
 
@@ -388,11 +388,11 @@
             <div><h3>Android</h3><span>Tablet de 10" o más, en horizontal</span></div>
           </div>
           <ul class="datos">
-            <li><b>Archivo:</b> Caishen-1.12.apk</li>
-            <li><b>Tamaño:</b> 54 MB</li>
+            <li><b>Archivo:</b> Caishen-1.13.apk</li>
+            <li><b>Tamaño:</b> 53 MB</li>
             <li><b>Requiere:</b> tablet Android (no funciona en teléfonos)</li>
           </ul>
-          <a class="boton boton-laca" href="https://github.com/iv4n42/caishen-web/releases/download/v1.12/Caishen-1.12.apk"><svg><use href="#i-bajar"/></svg>Descargar para Android</a>
+          <a class="boton boton-laca" href="https://github.com/iv4n42/caishen-web/releases/download/v1.13/Caishen-1.13.apk"><svg><use href="#i-bajar"/></svg>Descargar para Android</a>
           <details>
             <summary>Cómo instalar</summary>
             <ol class="pasos">
@@ -400,7 +400,7 @@
               <li>Si Android pide permiso para instalar apps de este origen, actívalo y vuelve atrás.</li>
               <li>Toca <b>Instalar</b>. Caishen aparece con el ícono de la moneda.</li>
             </ol>
-            <p class="huella" title="Para comprobar que el archivo llegó entero">SHA-256: 9a7a8132d9db673b5eb88ef8499324429b89c28d210bfae62b48fe9285aa8825</p>
+            <p class="huella" title="Para comprobar que el archivo llegó entero">SHA-256: 6d375df59758e3d673d98de54d608c8809ed691637dd026da65f194f1e68f32f</p>
           </details>
         </div>
       </div>
@@ -418,18 +418,30 @@
       <!-- Solo lo que le interesa al cliente. Lo interno (seguridad, licencias, cómo está hecho por
            dentro) va en una línea: «Ajustes internos». Cuando salga una versión nueva, la «Actual» pasa a Versiones anteriores. -->
       <div class="version">
-        <h3>Caishen 1.12 <span class="etiqueta">Actual</span></h3>
+        <h3>Caishen 1.13 <span class="etiqueta">Actual</span></h3>
         <time datetime="2026-12-05">5 de diciembre de 2026</time>
         <ul>
-          <li><b>Combos:</b> varios productos juntos a un precio de oferta, por ejemplo «2 cortaditos y un bocadito por 300». Se arman en Administración › Combos, que te dice cuánto ahorra el cliente frente a comprar todo suelto.</li>
-          <li>El combo se vende como un producto más, en la venta y en las cuentas abiertas. Cada cosa que lleva descuenta su propia existencia, así que el cierre y la ganancia siguen cuadrando.</li>
-          <li>El ticket muestra el combo en una línea con lo que lleva debajo, y el reporte nuevo «Combos» dice cuántos se vendieron y cuánto descuento se dio.</li>
-          <li>El manual tiene una sección nueva sobre combos.</li>
+          <li><b>Para cafeterías y restaurantes:</b> marca «Mi negocio elabora lo que vende» en Configuración y aparecen Insumos y Recetas. Cada plato con receta descuenta sus ingredientes al venderse y no deja vender lo que no se puede preparar.</li>
+          <li>El costo de cada plato se actualiza solo cuando compras un ingrediente más caro o más barato, así la ganancia es la real.</li>
+          <li>Anota lo que llega (con lo que costó), lo que se echa a perder (con el motivo) y cuenta lo que hay en la cocina cuando quieras. Cada ingrediente guarda su historial: qué pasó, cuándo y quién.</li>
+          <li>El cierre trae los platos vendidos, el panel avisa cuando un ingrediente se está acabando y hay un reporte nuevo, «Insumos».</li>
+          <li><b>En la tablet:</b> al escribir un motivo, un nombre o las observaciones del cierre, el campo se abre en grande arriba con el teclado debajo, para que veas lo que escribes.</li>
+          <li>El manual tiene un capítulo nuevo: «Cocina: insumos y recetas».</li>
         </ul>
       </div>
 
       <details>
         <summary>Versiones anteriores</summary>
+        <div class="version">
+          <h3>Caishen 1.12</h3>
+          <time datetime="2026-12-05">5 de diciembre de 2026</time>
+          <ul>
+            <li><b>Combos:</b> varios productos juntos a un precio de oferta, por ejemplo «2 cortaditos y un bocadito por 300». Se arman en Administración › Combos, que te dice cuánto ahorra el cliente frente a comprar todo suelto.</li>
+            <li>El combo se vende como un producto más, en la venta y en las cuentas abiertas. Cada cosa que lleva descuenta su propia existencia, así que el cierre y la ganancia siguen cuadrando.</li>
+            <li>El ticket muestra el combo en una línea con lo que lleva debajo, y el reporte nuevo «Combos» dice cuántos se vendieron y cuánto descuento se dio.</li>
+            <li>El manual tiene una sección nueva sobre combos.</li>
+          </ul>
+        </div>
         <div class="version">
           <h3>Caishen 1.11</h3>
           <time datetime="2026-11-23">23 de noviembre de 2026</time>
