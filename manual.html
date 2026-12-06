@@ -87,7 +87,7 @@
   <div class="caja">
     <h1>Caishen</h1>
     <p>Manual completo — caja registradora para pymes</p>
-    <p>Versión 1.13 · 5 de diciembre de 2026</p>
+    <p>Versión 1.14 · 6 de diciembre de 2026</p>
   </div>
 </header>
 
@@ -114,7 +114,7 @@
     <li><a href="#c9">Cerrar la caja</a></li>
     <li><a href="#c10">Productos e inventario</a></li>
     <li><a href="#c11">Cuentas abiertas</a></li>
-    <li><a href="#c12">Cocina: insumos y recetas</a></li>
+    <li><a href="#c12">Cocina: insumos y fichas técnicas</a></li>
     <li><a href="#c13">Panel, alertas y reportes</a></li>
     <li><a href="#c14">Respaldos y cierres</a></li>
     <li><a href="#c15">Problemas frecuentes</a></li>
@@ -160,7 +160,7 @@ desde el principio:</p>
     <td>Cuentas por cobrar o fiado con seguimiento</td>
   </tr>
   <tr>
-    <td>Cocina: insumos, recetas y el costo de cada plato</td>
+    <td>Cocina: insumos, fichas técnicas y el costo de cada plato</td>
     <td>Comandas a la cocina o pantalla de cocina</td>
   </tr>
   <tr>
@@ -313,7 +313,7 @@ tocar.</p>
   </tr>
   <tr>
     <td><strong>Mi negocio elabora lo que vende</strong></td>
-    <td>Para cafeterías y restaurantes: agrega <strong>Insumos</strong> y <strong>Recetas</strong> en
+    <td>Para cafeterías y restaurantes: agrega <strong>Insumos</strong> y <strong>Fichas técnicas</strong> en
     Administración (capítulo 12). Apagarlo solo esconde esas pantallas; no borra nada de lo que ya
     cargaste. Las cuentas abiertas no dependen de esto: están siempre.</td>
   </tr>
@@ -606,7 +606,7 @@ que quieras cuadrar. Lo que dejes vacío no entra en el cierre.</p>
 <p>Si hay productos que no vale la pena ni mirar, sácalos de esta lista en Administración ›
 Productos.</p>
 <p>Debajo está el <strong>IPV</strong> del turno: por producto, con qué existencia empezó, lo que
-entró, lo que salió, lo vendido, lo que quedó y lo cobrado. Los platos con receta también aparecen,
+entró, lo que salió, lo vendido, lo que quedó y lo cobrado. Los platos con ficha técnica también aparecen,
 con lo vendido y lo cobrado; sus columnas de existencia van con una raya (—), porque no tienen
 existencia propia: lo que se gasta son sus insumos, y esos se cuentan aparte (capítulo 12).</p>
 
@@ -749,7 +749,7 @@ que en una cafetería.</p>
   producto).</td></tr>
   <tr><td><strong>Lleva</strong></td><td>Elige cada producto y cuántas unidades. Al menos dos
   unidades en total: dos productos distintos, o varias del mismo («3 cafés por 100»). Puede llevar
-  productos con receta.</td></tr>
+  productos con ficha técnica.</td></tr>
   <tr><td><strong>Grupo y foto</strong></td><td>Opcionales, como en un producto.</td></tr>
 </table>
 
@@ -762,7 +762,7 @@ cliente («Por separado 390 · Combo 300 · ahorra 90»). Si el combo no sale m�
 falta alguna de sus cosas dice <em>Agotado</em>.</p>
 <ul>
   <li>Al cobrarlo, <strong>cada cosa que lleva descuenta su propia existencia</strong> (o sus insumos, si
-    tiene receta). El combo no tiene existencia propia: no se cuenta en el cierre ni sale en el
+    tiene ficha técnica). El combo no tiene existencia propia: no se cuenta en el cierre ni sale en el
     inventario.</li>
   <li>El ticket y Ventas del turno lo muestran en una sola línea, «2x Combo desayuno 600,00», con lo que
     lleva debajo.</li>
@@ -801,7 +801,7 @@ una sola pasada) y las cuentas abiertas. <em>+ Nueva cuenta</em> crea una; el no
 <p>Cancelar una cuenta no revierte nada, justamente porque nunca descontó nada.</p>
 
 <!-- ============================================================ -->
-<h2 id="c12"><span class="num">12.</span> Cocina: insumos y recetas</h2>
+<h2 id="c12"><span class="num">12.</span> Cocina: insumos y fichas técnicas</h2>
 
 <p>Para cafeterías, pizzerías y restaurantes: negocios que no revenden lo que compran sino que lo
 <strong>elaboran</strong>. Una pizza no tiene existencia propia como un refresco: tiene harina, queso y
@@ -809,7 +809,7 @@ salsa. Este capítulo explica cómo llevar esa materia prima.</p>
 
 <p>Se enciende en <strong>Administración › Configuración › Mi negocio elabora lo que vende</strong>.
 Al guardar aparecen dos pestañas nuevas en Administración: <strong>Insumos</strong> y
-<strong>Recetas</strong>. Un mercado o una bodega no lo necesita y puede dejarlo apagado.</p>
+<strong>Fichas técnicas</strong>. Un mercado o una bodega no lo necesita y puede dejarlo apagado.</p>
 
 <h3>1. Cargar los insumos</h3>
 <p>En <strong>Insumos › Nuevo insumo</strong>: el nombre, la <strong>unidad</strong> en que lo compras
@@ -817,29 +817,31 @@ Al guardar aparecen dos pestañas nuevas en Administración: <strong>Insumos</st
 y el mínimo desde el que quieres que te avise.</p>
 <div class="nota">
   <strong>La unidad es la de la factura</strong>
-  Si el queso se compra por kilo, llévalo en kilogramos aunque la receta lo pida en gramos: la app
+  Si el queso se compra por kilo, llévalo en kilogramos aunque la ficha técnica lo pida en gramos: la app
   convierte sola. Si después cambias de kg a g, la existencia y el costo se convierten (12 kg pasan a
   ser 12 000 g, no 12 g).
 </div>
 
-<h3>2. Armar la receta de cada plato</h3>
-<p>En <strong>Recetas</strong> eliges el producto y le pones lo que lleva: cada insumo con su cantidad,
+<h3>2. Armar la ficha técnica de cada plato</h3>
+<p>En <strong>Fichas técnicas</strong> eliges el producto y le pones lo que lleva: cada insumo con su cantidad,
 en la unidad que te resulte cómoda, y para cuántas unidades rinde (una pizza, o una tanda de 20
 croquetas). Al guardar, el producto pasa a ser <strong>elaborado</strong>:</p>
 <ul>
   <li>Al venderlo, descuenta sus insumos y no unidades de sí mismo.</li>
   <li>En la venta muestra cuántos alcanzan a hacerse con lo que hay, o «Agotado» si falta algún
   insumo. La app no deja vender lo que no se puede preparar.</li>
-  <li>Su <strong>costo sale de la receta</strong>, y se recalcula solo cada vez que cambia el costo de
-  un insumo (al editarlo o al anotar una compra con precio). Las ventas ya hechas guardan el costo que
-  tenían.</li>
+  <li>Su <strong>costo sale de la ficha técnica</strong>, y se recalcula solo cada vez que cambia el costo
+  de un insumo (al editarlo o al anotar una compra con precio) o la tasa de cambio. Las ventas ya hechas
+  guardan el costo que tenían.</li>
   <li>Anular la venta devuelve los insumos.</li>
 </ul>
 <div class="aviso">
   <strong>Un insumo comprado en otra moneda</strong>
   El costo del plato se calcula en la moneda base. Si un insumo cuesta en otra moneda (por ejemplo,
-  aceite en USD), queda fuera de la cuenta y la pantalla de Recetas te lo dice: la app no inventa un
-  costo convirtiendo con la tasa de hoy algo que pagaste otro día.
+  aceite en USD), se convierte con la tasa de cambio, igual que en los márgenes y la ganancia; si la
+  tasa cambia, o cambias la moneda base, el costo del plato se pone al día solo. Solo si una moneda no
+  tiene tasa, ese insumo queda fuera de la cuenta y la ficha técnica te dice cuál es: ponle la tasa en
+  Configuración › Tasas de cambio.
 </div>
 
 <h3>3. El día a día: entradas, mermas y conteos</h3>
@@ -859,13 +861,13 @@ croquetas). Al guardar, el producto pasa a ser <strong>elaborado</strong>:</p>
 </table>
 <p>Debajo de cada insumo está su <strong>historial</strong>: cada entrada, merma y conteo, con la
 fecha, la cantidad, cómo quedó la existencia, el motivo y quién lo hizo. Lo que gastan las ventas no
-va en el historial: sale de las recetas y se ve en el reporte de insumos.</p>
+va en el historial: sale de las fichas técnicas y se ve en el reporte de insumos.</p>
 
 <div class="nota">
   <strong>El conteo de insumos va aparte del cierre</strong>
   Contar la harina en cada cierre de caja no es realista. Cuéntala cuando quieras: una vez por semana,
   al recibir el local, o cuando algo no te cierra. Si los conteos dan faltantes grandes una y otra
-  vez, o una receta está mal cargada o algo se está yendo.
+  vez, o una ficha técnica está mal cargada o algo se está yendo.
 </div>
 
 <h3>4. Dónde se ve</h3>
@@ -878,7 +880,7 @@ va en el historial: sale de las recetas y se ve en el reporte de insumos.</p>
   de hoy, con el detalle de cada movimiento. También va en el reporte Completo.</li>
   <li><strong>Reportes › Ganancia:</strong> las mermas de insumos se restan junto con las de
   productos.</li>
-  <li><strong>Combos:</strong> un combo puede llevar platos con receta; al venderse, gastan sus
+  <li><strong>Combos:</strong> un combo puede llevar platos con ficha técnica; al venderse, gastan sus
   insumos.</li>
 </ul>
 
@@ -1080,7 +1082,7 @@ recién con el botón de la pantalla, como siempre.</p>
 <h4>Un plato sale «Agotado» pero tengo de todo en la cocina</h4>
 <p>La app calcula cuántos platos alcanzan con los insumos que tiene anotados. Si llegó materia prima
 y no se registró, anótala en Insumos, en <em>Entró mercancía</em>; si lo anotado no es lo que hay,
-usa <em>Contar insumos</em>. Revisa también que la receta tenga bien puestas las cantidades.</p>
+usa <em>Contar insumos</em>. Revisa también que la ficha técnica tenga bien puestas las cantidades.</p>
 
 <h4>Toco "Excel" y se abre una ventana preguntando con qué programa abrirlo</h4>
 <p>Windows no tiene un programa por defecto para ese tipo de archivo en tu usuario. Elige Excel y
@@ -1142,12 +1144,12 @@ compartir el archivo de cierre de un equipo y leerlo en el otro.</p>
   <dd>Materia prima que se compra y se gasta para elaborar lo que se vende: harina, queso, vasos. No se
   vende sola. Se lleva en su unidad (kg, g, L, ml o unidades).</dd>
 
-  <dt>Receta</dt>
+  <dt>Ficha técnica</dt>
   <dd>Lo que lleva un plato y en qué cantidad, para cuántas unidades rinde. Con ella la app descuenta
   los insumos al vender y calcula el costo del plato.</dd>
 
   <dt>Plato elaborado</dt>
-  <dd>Un producto que tiene receta. No tiene existencia propia: hay tantos como alcancen sus
+  <dd>Un producto que tiene ficha técnica. No tiene existencia propia: hay tantos como alcancen sus
   insumos.</dd>
 
   <dt>Merma</dt>
@@ -1179,7 +1181,7 @@ compartir el archivo de cierre de un equipo y leerlo en el otro.</p>
 </dl>
 
 <footer>
-  <p><strong>Caishen 1.13</strong> — manual del 5 de diciembre de 2026. Cubre las versiones para
+  <p><strong>Caishen 1.14</strong> — manual del 6 de diciembre de 2026. Cubre las versiones para
   Windows y Android; el empaquetado para iPhone y iPad todavía no está disponible.</p>
   <p>Para imprimirlo o guardarlo como PDF: <em>Ctrl + P</em> y elige "Guardar como PDF".</p>
 </footer>
