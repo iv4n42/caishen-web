@@ -269,7 +269,7 @@
         <div class="tarjeta">
           <div class="icono"><svg><use href="#i-inventario"/></svg></div>
           <h3>Inventario al día</h3>
-          <p>Cada venta descuenta el stock. Registras entradas de mercancía con su costo y las bajas por rotura o vencimiento, y ves qué se está agotando.</p>
+          <p>Cada venta descuenta el stock. Registras entradas de mercancía con su costo y las bajas por rotura o vencimiento. En Existencias ves de un vistazo con cuánto empezó el turno cada cosa, cuánto queda y qué se está agotando.</p>
         </div>
         <div class="tarjeta">
           <div class="icono"><svg><use href="#i-candado"/></svg></div>
@@ -356,7 +356,7 @@
   <!-- ===================== DESCARGAS ===================== -->
   <section id="descargar" class="sobre-blanco">
     <div class="envoltura">
-      <h2 class="titulo-seccion">Descargar Caishen 1.14</h2>
+      <h2 class="titulo-seccion">Descargar Caishen 1.15</h2>
       <p class="entrada">Baja el instalador de tu equipo. Si ya tienes Caishen, instala encima: tus datos y tu licencia se conservan.</p>
 
       <div class="rejilla dos">
@@ -366,11 +366,11 @@
             <div><h3>Windows</h3><span>PC o laptop</span></div>
           </div>
           <ul class="datos">
-            <li><b>Archivo:</b> Instalar-Caishen-1.14.exe</li>
+            <li><b>Archivo:</b> Instalar-Caishen-1.15.exe</li>
             <li><b>Tamaño:</b> 87 MB</li>
             <li><b>Requiere:</b> Windows 10 o 11 de 64 bits</li>
           </ul>
-          <a class="boton boton-laca" href="https://github.com/iv4n42/caishen-web/releases/download/v1.14/Instalar-Caishen-1.14.exe"><svg><use href="#i-bajar"/></svg>Descargar para Windows</a>
+          <a class="boton boton-laca" href="https://github.com/iv4n42/caishen-web/releases/download/v1.15/Instalar-Caishen-1.15.exe"><svg><use href="#i-bajar"/></svg>Descargar para Windows</a>
           <details>
             <summary>Cómo instalar</summary>
             <ol class="pasos">
@@ -378,7 +378,7 @@
               <li>Si Windows dice «Windows protegió su PC», toca <b>Más información</b> y luego <b>Ejecutar de todas formas</b>. Sale porque el instalador es nuevo y Windows todavía no lo conoce.</li>
               <li>Sigue los pasos del instalador. Al final, Caishen queda en el menú Inicio y en el Escritorio.</li>
             </ol>
-            <p class="huella" title="Para comprobar que el archivo llegó entero">SHA-256: 530ed72d1f234df24cb290439d4491b2681758cfb5876255a472b9d997aab75e</p>
+            <p class="huella" title="Para comprobar que el archivo llegó entero">SHA-256: 5a73454adacd001dea588b9e2d1bb05f1b5fdf330f48a2492819c54e4b894d80</p>
           </details>
         </div>
 
@@ -388,11 +388,11 @@
             <div><h3>Android</h3><span>Tablet de 10" o más, en horizontal</span></div>
           </div>
           <ul class="datos">
-            <li><b>Archivo:</b> Caishen-1.14.apk</li>
-            <li><b>Tamaño:</b> 53 MB</li>
+            <li><b>Archivo:</b> Caishen-1.15.apk</li>
+            <li><b>Tamaño:</b> 54 MB</li>
             <li><b>Requiere:</b> tablet Android (no funciona en teléfonos)</li>
           </ul>
-          <a class="boton boton-laca" href="https://github.com/iv4n42/caishen-web/releases/download/v1.14/Caishen-1.14.apk"><svg><use href="#i-bajar"/></svg>Descargar para Android</a>
+          <a class="boton boton-laca" href="https://github.com/iv4n42/caishen-web/releases/download/v1.15/Caishen-1.15.apk"><svg><use href="#i-bajar"/></svg>Descargar para Android</a>
           <details>
             <summary>Cómo instalar</summary>
             <ol class="pasos">
@@ -400,7 +400,7 @@
               <li>Si Android pide permiso para instalar apps de este origen, actívalo y vuelve atrás.</li>
               <li>Toca <b>Instalar</b>. Caishen aparece con el ícono de la moneda.</li>
             </ol>
-            <p class="huella" title="Para comprobar que el archivo llegó entero">SHA-256: b67cfe6a8590dd2d7a9bbcfd12161a20257b4c0d80e9e03665e1baa787ba7dfb</p>
+            <p class="huella" title="Para comprobar que el archivo llegó entero">SHA-256: 5cba43439c62eccbb6904229900be102c41d3bc31ffc656d0a2d8b79215a0480</p>
           </details>
         </div>
       </div>
@@ -418,18 +418,28 @@
       <!-- Solo lo que le interesa al cliente. Lo interno (seguridad, licencias, cómo está hecho por
            dentro) va en una línea: «Ajustes internos». Cuando salga una versión nueva, la «Actual» pasa a Versiones anteriores. -->
       <div class="version">
-        <h3>Caishen 1.14 <span class="etiqueta">Actual</span></h3>
-        <time datetime="2026-12-06">6 de diciembre de 2026</time>
+        <h3>Caishen 1.15 <span class="etiqueta">Actual</span></h3>
+        <time datetime="2026-12-07">7 de diciembre de 2026</time>
         <ul>
-          <li>Las recetas ahora se llaman <b>Fichas técnicas</b>.</li>
-          <li>El costo de cada plato tiene en cuenta los ingredientes que compraste en otra moneda, convertidos con la tasa de cambio. Antes, si cambiabas la moneda base, esos ingredientes quedaban fuera y el plato podía costar 0. Al actualizar, los platos se corrigen solos.</li>
-          <li>Si cambias la tasa de una moneda, el costo de los platos que la usan se actualiza solo.</li>
-          <li>En Windows, la palabra «Grupo» salía repetida al armar un combo.</li>
+          <li><b>Cuenta casa:</b> entrega un pedido sin cobrarlo (consumo del dueño, de un empleado, una invitación) desde el panel de cobro. Descuenta la mercancía, no entra dinero a la caja y queda anotado con su motivo. Si lo hace un cajero, necesita el PIN del administrador (se puede apagar en Configuración).</li>
+          <li>Reporte nuevo «Cuenta casa» para el administrador: qué se dio, por qué, quién lo dio y cuánto costó. La ganancia descuenta ese costo y el cierre de caja trae una columna «Casa».</li>
+          <li><b>Existencias:</b> pestaña nueva para ver rápido cuánto hay de cada cosa, con cuánto empezó el turno, lo que entró, salió y se vendió. Lo agotado sale primero, en colores, y se puede filtrar por estado y por grupo. Se acomoda al tamaño de la pantalla.</li>
+          <li>Las sugerencias de motivo ya no cortan la última letra en la tablet.</li>
         </ul>
       </div>
 
       <details>
         <summary>Versiones anteriores</summary>
+        <div class="version">
+          <h3>Caishen 1.14</h3>
+          <time datetime="2026-12-06">6 de diciembre de 2026</time>
+          <ul>
+            <li>Las recetas ahora se llaman <b>Fichas técnicas</b>.</li>
+            <li>El costo de cada plato tiene en cuenta los ingredientes que compraste en otra moneda, convertidos con la tasa de cambio. Antes, si cambiabas la moneda base, esos ingredientes quedaban fuera y el plato podía costar 0. Al actualizar, los platos se corrigen solos.</li>
+            <li>Si cambias la tasa de una moneda, el costo de los platos que la usan se actualiza solo.</li>
+            <li>En Windows, la palabra «Grupo» salía repetida al armar un combo.</li>
+          </ul>
+        </div>
         <div class="version">
           <h3>Caishen 1.13</h3>
           <time datetime="2026-12-05">5 de diciembre de 2026</time>

@@ -87,7 +87,7 @@
   <div class="caja">
     <h1>Caishen</h1>
     <p>Manual completo — caja registradora para pymes</p>
-    <p>Versión 1.14 · 6 de diciembre de 2026</p>
+    <p>Versión 1.15 · 7 de diciembre de 2026</p>
   </div>
 </header>
 
@@ -261,6 +261,8 @@ de al menos 6 dígitos.</p>
   <tr><td>Abrir y cerrar la caja</td><td>Sí</td><td>Sí</td></tr>
   <tr><td>Vender y cobrar</td><td>Sí</td><td>Sí</td></tr>
   <tr><td>Anular una venta del turno abierto</td><td>Sí</td><td>Sí</td></tr>
+  <tr><td>Entregar un pedido sin cobrar (cuenta casa)</td><td>Solo con el PIN de un admin</td><td>Sí</td></tr>
+  <tr><td>Ver las existencias del turno</td><td>Si Configuración le muestra el stock</td><td>Sí</td></tr>
   <tr><td>Meter dinero a la caja</td><td>Sí</td><td>Sí</td></tr>
   <tr><td><strong>Sacar dinero de la caja</strong></td><td>Solo con el PIN de un admin</td><td>Sí</td></tr>
   <tr><td>Registrar entrada de mercancía</td><td>Sí (queda pendiente de revisión)</td><td>Sí</td></tr>
@@ -308,8 +310,9 @@ tocar.</p>
   </tr>
   <tr>
     <td><strong>Mostrarle el stock al cajero</strong></td>
-    <td>Si la pantalla de venta muestra cuántos quedan. Hay dueños que no quieren que su personal
-    conozca las existencias. Apagarlo no permite vender lo que no hay: solo lo esconde.</td>
+    <td>Si la pantalla de venta muestra cuántos quedan y si el cajero ve la pestaña
+    <strong>Existencias</strong> (capítulo 6). Hay dueños que no quieren que su personal conozca las
+    existencias. Apagarlo no permite vender lo que no hay: solo lo esconde.</td>
   </tr>
   <tr>
     <td><strong>Mi negocio elabora lo que vende</strong></td>
@@ -432,6 +435,28 @@ carrito a la derecha.</p>
   <tr><td>Gris y apagada</td><td>Sin stock. No se puede tocar</td></tr>
 </table>
 
+<h3 id="existencias">Ver cuánto hay de todo: Existencias</h3>
+<p>La pestaña <strong>Existencias</strong>, en Operación, junta en una sola lista lo que hay de cada
+producto, para no tener que mirar tarjeta por tarjeta. Con la caja abierta dice, por producto:</p>
+<table>
+  <tr><th>Columna</th><th>Qué es</th></tr>
+  <tr><td><strong>Inicio</strong></td><td>Con cuánto empezó el turno.</td></tr>
+  <tr><td><strong>Entró</strong> y <strong>Salió</strong></td><td>Las entradas y las bajas de mercancía
+  del turno.</td></tr>
+  <tr><td><strong>Vendido</strong></td><td>Lo vendido y cobrado en el turno.</td></tr>
+  <tr><td><strong>Casa</strong></td><td>Lo entregado sin cobrar (cuenta casa, capítulo 7).</td></tr>
+  <tr><td><strong>Hay ahora</strong></td><td>Lo que queda. Un plato con ficha técnica o un combo dice
+  «Alcanza para» tantos: lo que se puede hacer con lo que hay.</td></tr>
+  <tr><td><strong>Estado</strong></td><td><em>Agotado</em> en rojo, <em>Por acabarse</em> en naranja
+  (está en el stock mínimo o por debajo) y <em>Bien</em> en verde.</td></tr>
+</table>
+<p>Lo agotado y lo que se está acabando sale primero. Arriba se filtra por estado, por grupo o por
+nombre, y si el negocio elabora lo que vende, el botón <strong>Insumos</strong> muestra la materia
+prima. Con la caja cerrada solo se ve lo que hay ahora. En una pantalla angosta (un teléfono, una
+tablet en vertical) la lista pasa a tarjetas. No muestra costos.</p>
+<p>El administrador la ve siempre; el cajero, si en Configuración está encendido
+<em>Mostrarle el stock al cajero</em>.</p>
+
 <h3>Cambiar cantidades</h3>
 <p>Toca la línea del carrito y usa el teclado numérico para poner la cantidad. Desde ahí también se
 quita la línea.</p>
@@ -490,6 +515,28 @@ y lo que falta o el vuelto.</p>
   Es a propósito: volver atrás es arrepentirse del cobro, y dejar los tramos puestos haría que el
   intento siguiente arrancara con dinero de un cobro cancelado.
 </div>
+
+<h3 id="cuenta-casa">Cuenta casa: entregar sin cobrar</h3>
+<p>Para lo que sale del negocio sin que nadie lo pague: lo que consume el dueño, la comida de un
+empleado, una invitación. En el panel de cobro, el botón <strong>Cuenta casa</strong> (arriba, junto a
+<em>Volver</em>) abre un panel con lo que vale el pedido. Sirve igual para el mostrador y para una
+cuenta abierta.</p>
+<ol>
+  <li><strong>Escribe el motivo.</strong> Es obligatorio: es lo que después explica en el reporte por
+  qué no se cobró. Debajo hay fichas con los motivos de fábrica y los últimos que usaste; un toque y
+  queda escrito.</li>
+  <li><strong>Si eres cajero, un administrador pone su PIN.</strong> La mercancía sale sin cobrarse,
+  así que lo autoriza un administrador y queda guardado quién fue. Se puede apagar en
+  Administración › Configuración («Pedir el PIN del administrador para la cuenta casa»). Un
+  administrador no pone PIN: ya entró con él.</li>
+  <li><strong>Entregar sin cobrar.</strong> La mercancía sale del inventario (y los insumos, si es un
+  plato) pero no entra dinero a la caja.</li>
+</ol>
+<p>Dónde se ve después: en <strong>Ventas del turno</strong> la venta dice «CUENTA CASA» y el motivo
+(se puede anular como cualquier otra), en el IPV del cierre va en la columna <strong>Casa</strong>, y
+en Reportes hay un reporte <strong>Cuenta casa</strong> solo para el administrador. No suma en ventas
+ni en lo cobrado por cajero o por moneda; en Ganancia, lo que costó se resta aparte. Si hay
+impresora, el ticket sale marcado «CUENTA CASA» y «A pagar 0,00».</p>
 
 <h3>El ticket impreso</h3>
 <p>Si el equipo tiene una impresora configurada, al terminar de cobrar el ticket sale solo. En el
@@ -606,7 +653,7 @@ que quieras cuadrar. Lo que dejes vacío no entra en el cierre.</p>
 <p>Si hay productos que no vale la pena ni mirar, sácalos de esta lista en Administración ›
 Productos.</p>
 <p>Debajo está el <strong>IPV</strong> del turno: por producto, con qué existencia empezó, lo que
-entró, lo que salió, lo vendido, lo que quedó y lo cobrado. Los platos con ficha técnica también aparecen,
+entró, lo que salió, lo vendido, lo entregado en cuenta casa, lo que quedó y lo cobrado. Los platos con ficha técnica también aparecen,
 con lo vendido y lo cobrado; sus columnas de existencia van con una raya (—), porque no tienen
 existencia propia: lo que se gasta son sus insumos, y esos se cuentan aparte (capítulo 12).</p>
 
@@ -934,8 +981,8 @@ detalle, los cinco productos que más dejaron, y el inventario a costo.</p>
   <tr><td><strong>Ventas</strong></td><td>Cuánto se vendió, por moneda, y qué productos salieron
   más.</td></tr>
   <tr><td><strong>Ganancia</strong></td><td>Ingresos, costos, ganancia bruta, mermas (lo que costaba
-  la mercancía dada de baja, y los insumos perdidos si elaboras lo que vendes) y la ganancia después de
-  mermas.</td></tr>
+  la mercancía dada de baja, y los insumos perdidos si elaboras lo que vendes), cuenta casa (lo que
+  costaba lo entregado sin cobrar) y la ganancia final, después de restar las dos.</td></tr>
   <tr><td><strong>Productos</strong></td><td>Rentabilidad producto por producto: unidades, ingresos,
   costo, margen y participación.</td></tr>
   <tr><td><strong>Cajeros</strong></td><td>Ventas, anulaciones y diferencias de caja por
@@ -946,20 +993,23 @@ detalle, los cinco productos que más dejaron, y el inventario a costo.</p>
   <tr><td><strong>Movimientos de caja</strong></td><td>Entradas y salidas que no son ventas.</td></tr>
   <tr><td><strong>Movimientos de mercancía</strong></td><td>Entradas y bajas de mercancía, con quién
   las hizo.</td></tr>
+  <tr><td><strong>Cuenta casa</strong></td><td>Lo entregado sin cobrar: por motivo, por usuario y
+  pedido por pedido, con quién autorizó, lo que valía a precio de venta y lo que costaba.</td></tr>
   <tr><td><strong>Combos</strong></td><td>Cuántos combos se vendieron, cuánto se cobró, cuánto habrían
   costado las cosas sueltas y el descuento dado.</td></tr>
   <tr><td><strong>Insumos</strong></td><td>Solo si tu negocio elabora lo que vende: por cada insumo,
   cuánto entró, cuánto se gastó en lo vendido, cuánto se perdió en mermas, qué corrigieron los conteos y
   cuánto hay hoy, con el valor de las mermas y de las diferencias. Debajo, cada entrada, merma y conteo
   con quién lo hizo.</td></tr>
-  <tr><td><strong>Completo</strong></td><td>Todos juntos en un solo documento (combos e insumos, solo
-  si hubo movimiento).</td></tr>
+  <tr><td><strong>Completo</strong></td><td>Todos juntos en un solo documento (combos, cuenta casa e
+  insumos, solo si hubo movimiento).</td></tr>
 </table>
 
 <div class="aviso">
   <strong>Dos cosas que conviene saber al leerlos</strong>
   Las <strong>ventas anuladas no entran en ningún total</strong>: su dinero se revirtió y su mercancía
-  volvió al inventario. Y el <strong>inventario es la foto de hoy</strong>, no del período elegido: el
+  volvió al inventario. Las <strong>cuentas casa</strong> no entran en los totales de dinero (no se
+  cobraron) pero sí en la mercancía y en la ganancia. Y el <strong>inventario es la foto de hoy</strong>, no del período elegido: el
   stock no guarda historia.
 </div>
 
@@ -1175,13 +1225,21 @@ compartir el archivo de cierre de un equipo y leerlo en el otro.</p>
   <dd>Registro de la mercancía que llega. El cajero puede hacerla y queda pendiente de que un admin
   la apruebe.</dd>
 
+  <dt>Cuenta casa</dt>
+  <dd>Un pedido entregado sin cobrar, con un motivo: sale la mercancía, no entra dinero. Tiene su propio
+  reporte.</dd>
+
+  <dt>Existencias</dt>
+  <dd>Lo que hay de cada producto. La pestaña del mismo nombre muestra además con cuánto empezó el
+  turno y qué pasó desde entonces.</dd>
+
   <dt>Activación</dt>
   <dd>La clave perpetua que habilita la app en un equipo concreto.</dd>
 
 </dl>
 
 <footer>
-  <p><strong>Caishen 1.14</strong> — manual del 6 de diciembre de 2026. Cubre las versiones para
+  <p><strong>Caishen 1.15</strong> — manual del 7 de diciembre de 2026. Cubre las versiones para
   Windows y Android; el empaquetado para iPhone y iPad todavía no está disponible.</p>
   <p>Para imprimirlo o guardarlo como PDF: <em>Ctrl + P</em> y elige "Guardar como PDF".</p>
 </footer>
