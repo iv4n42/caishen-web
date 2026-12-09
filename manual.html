@@ -87,7 +87,7 @@
   <div class="caja">
     <h1>Caishen</h1>
     <p>Manual completo — caja registradora para pymes</p>
-    <p>Versión 1.15 · 7 de diciembre de 2026</p>
+    <p>Versión 1.16 · 9 de diciembre de 2026</p>
   </div>
 </header>
 
@@ -347,6 +347,23 @@ cobrar. La tasa nunca viene puesta, porque un número viejo cobraría mal sin qu
 la gaveta. CUP sí; CUPT y MLC no, porque viven en una cuenta, y eso no se puede cambiar. Para las
 monedas que agregues tú (USD, EUR…) lo decides con la casilla "Se cuenta en caja".</p>
 
+<p id="tasa-valoracion"><strong>Tasa para valorar (opcional).</strong> A veces el negocio cobra una
+moneda a una tasa y la valora a otra: cobras el dólar a 500 porque así lo pusiste en caja, pero
+cuando lo cambias te dan 520. Para eso está la casilla <strong>«Tasa para valorar»</strong>, debajo
+de la tasa de cada moneda. Se escribe igual que la de cobro y, si la dejas vacía, vale lo mismo.</p>
+<ul>
+  <li>Solo la pones tú, el administrador. El cajero no la ve, y cuando él actualiza la tasa del día
+    la tuya se conserva.</li>
+  <li><strong>No cambia nada del cobro ni del cierre:</strong> se sigue cobrando y dando el vuelto con
+    la tasa de cobro, y la gaveta se cuenta igual.</li>
+  <li>Cada cobro guarda las dos tasas de ese momento. El reporte de <strong>Ganancia</strong> muestra
+    la diferencia en la columna <strong>«Cambio»</strong>: lo que entró en esa moneda por (tasa para
+    valorar − tasa de cobro), menos lo mismo del vuelto que se haya dado en ella. En el ejemplo, cada
+    dólar cobrado suma 20 CUP. Si la valoras por debajo de la de cobro, resta.</li>
+  <li>La ganancia de los productos no cambia: el «Cambio» va aparte y se suma a la ganancia final.
+    Cambiar la tasa después no toca lo ya cobrado.</li>
+</ul>
+
 <h3>Fondo de caja</h3>
 <p>Con cuánto efectivo arranca la gaveta en <strong>cada turno</strong>, por moneda. Lo declaras una
 vez en la sección <strong>Fondo de caja</strong> y tocas <strong>Guardar fondo</strong>; desde ahí
@@ -548,6 +565,13 @@ a marcar sola en la venta siguiente — desmarcarla es una excepción, no un cam
 venta, los productos con cantidad y precio unitario, el total, <strong>cada tramo de pago con su
 moneda y su medio</strong>, y el vuelto si lo hubo.</p>
 
+<p id="textos-ticket">Debajo del nombre puede ir un <strong>eslogan</strong> (un lema, la dirección, un
+teléfono) y al pie, en vez de «¡Gracias por su compra!», el <strong>mensaje final</strong> que quieras.
+Los dos son opcionales, de hasta 3 renglones, y se cargan en <strong>Configuración › Textos del
+ticket</strong> (solo el administrador). Son del negocio: todas las cajas imprimen lo mismo. Salen
+centrados y, si un renglón no entra en el papel, se parte por los espacios. <em>Imprimir prueba</em>
+los incluye tal como estén escritos, aunque todavía no los hayas guardado.</p>
+
 <p>Para imprimirlo <strong>sin cobrar</strong> —el cliente que vuelve a pedirlo, el papel que se
 trabó— está el botón <em>Imprimir ticket</em> en <strong>Ventas del turno</strong>, sobre la venta
 que se elija. Funciona también sobre una venta anulada: el papel sale marcado "VENTA ANULADA" con su
@@ -653,9 +677,17 @@ que quieras cuadrar. Lo que dejes vacío no entra en el cierre.</p>
 <p>Si hay productos que no vale la pena ni mirar, sácalos de esta lista en Administración ›
 Productos.</p>
 <p>Debajo está el <strong>IPV</strong> del turno: por producto, con qué existencia empezó, lo que
-entró, lo que salió, lo vendido, lo entregado en cuenta casa, lo que quedó y lo cobrado. Los platos con ficha técnica también aparecen,
-con lo vendido y lo cobrado; sus columnas de existencia van con una raya (—), porque no tienen
-existencia propia: lo que se gasta son sus insumos, y esos se cuentan aparte (capítulo 12).</p>
+entró, lo que salió, lo vendido, lo entregado en cuenta casa, lo que quedó y lo cobrado. Los platos con ficha técnica también aparecen, con una columna más,
+<strong>PRODUCCIÓN</strong>: lo que se preparó en el turno, sumando lo hecho por adelantado
+(<a href="#produccion">Producción</a>) y lo hecho al momento de venderlo. Así su fila cuadra igual que
+la de cualquier producto: inicio + producción − salidas − ventas − casa = final, y el final es lo que
+quedó hecho para el turno siguiente. Si no preparas nada por adelantado, empieza y termina en cero.</p>
+<p id="ipv-insumos">Por eso, si tu negocio elabora lo que vende, debajo va el <strong>IPV de insumos</strong>:
+por cada insumo que se movió en el turno, con cuánto empezó, lo que entró, las extracciones, lo que
+gastaron los platos preparados al momento de venderlos (<strong>Consumo</strong>, según la ficha técnica
+de cada plato, cuenta casa incluida), lo que se gastó en preparar por adelantado
+(<strong>Producción</strong>), lo que corrigieron los conteos (<strong>Ajustes</strong>) y con cuánto quedó, en la unidad de
+cada insumo. También sale en el PDF del cierre.</p>
 
 <h3>3. Observaciones</h3>
 <p>Opcional si todo cuadra. <strong>Obligatoria si hay diferencias.</strong></p>
@@ -695,8 +727,8 @@ dieron vueltos en CUP sin que ese dinero estuviera declarado en la caja. Registr
 <h3>Crear un producto</h3>
 <table>
   <tr><th>Campo</th><th>Detalle</th></tr>
-  <tr><td><strong>Nombre</strong></td><td>No se puede cambiar después. Las ventas viejas lo
-  guardan.</td></tr>
+  <tr><td><strong>Nombre</strong></td><td>Se cambia después desde la tabla (ver abajo). Las ventas
+  viejas conservan el nombre con que se vendieron.</td></tr>
   <tr><td><strong>Precio</strong></td><td>En la moneda que quieras. Si no es la moneda base, al vender
   se cobra convertido con la tasa del día; si esa moneda no tiene tasa cargada, el producto no se puede
   vender hasta que la cargues.</td></tr>
@@ -713,6 +745,36 @@ dieron vueltos en CUP sin que ese dinero estuviera declarado en la caja. Registr
   <tr><td><strong>Grupo</strong></td><td>Para filtrar el catálogo. Es solo para encontrarlo: no
   cambia precio ni existencia.</td></tr>
 </table>
+
+<h3 id="tabla-productos">Editar muchos a la vez: la tabla</h3>
+<p>Para cambiar los precios de media lista, corregir costos después de una compra, contar todo el
+inventario o dar de alta varios productos seguidos, toca <strong>Editar en tabla</strong> en
+Productos. Se abre a pantalla completa, sin pestañas: una fila por producto y una casilla por dato
+(nombre, grupo, precio y su moneda, costo y su moneda, cuánto hay, mínimo, si se cuenta en el cierre y
+si está activo).</p>
+<ul>
+  <li><strong>Toca una casilla y escribe.</strong> Enter baja a la misma casilla de la fila de abajo,
+    como en una hoja de cálculo: así se corrige una columna entera de corrido.</li>
+  <li><strong>+ Producto nuevo</strong> agrega una fila vacía arriba. Ahí Enter avanza a la casilla de
+    la derecha (nombre, precio, costo, cuánto hay, mínimo). Si estabas mirando un grupo, el producto
+    nuevo nace en ese grupo. Con la ✕ se quita una fila nueva que no quieres.</li>
+  <li>Arriba se busca por nombre y se filtra por grupo y por activos, inactivos o todos. Van de 25 en
+    25; las flechas de abajo pasan de página.</li>
+  <li>Lo que cambiaste se marca con un punto y un fondo de color. <strong>Nada se guarda hasta que
+    tocas «Guardar cambios»</strong>, y entonces se guarda todo junto.</li>
+</ul>
+<p><strong>Cuánto hay.</strong> En esa columna se escribe lo que hay de verdad (por ejemplo, lo que
+contaste). Caishen anota la diferencia como un ajuste de existencia, igual que «Ajustar existencias», y
+por eso pide un <strong>motivo</strong> abajo («Conteo de inventario», por ejemplo). Si faltaba
+mercancía, cuenta como merma en el reporte de ganancia.</p>
+<p><strong>Si algo está mal, no se guarda nada.</strong> Por ejemplo, un producto sin costo, un nombre
+repetido o un precio que no es un número. La tabla muestra solo las filas con problema, en rojo y con
+lo que les pasa; las corriges y vuelves a guardar. «Ver todas» vuelve a la lista completa.</p>
+<p>Los platos con ficha técnica muestran su costo pero no se puede cambiar ahí (lo calcula la ficha) y
+no tienen «cuánto hay». Los combos no aparecen: se editan en Combos. La foto se pone en el formulario
+de cada producto.</p>
+<p>Si cierras la tabla (o tocas Atrás en la tablet) con cambios sin guardar, Caishen pregunta antes de
+perderlos.</p>
 
 <h3>Entrada de mercancía</h3>
 <p>Llega el proveedor y el dueño no está. El <strong>cajero puede registrar la entrada</strong> desde
@@ -764,6 +826,11 @@ baja en el acto, igual que la entrada sube en el acto.</p>
 pendiente de nadie.</p>
 
 <p>No se puede dar de baja un producto desactivado, ni más unidades de las que hay.</p>
+
+<p>De los platos con ficha técnica aparece solo <strong>lo que está preparado</strong>
+(<a href="#produccion">Producción</a>): lo que sobró y se bota se da de baja aquí, y su costo se resta
+de la ganancia como cualquier merma. La materia prima que se pierde es una extracción de insumos, y la
+carga el administrador.</p>
 
 <h3>Ajustar existencias (solo admin)</h3>
 <p>Para restar: mercancía vencida, rota, robada. Pide motivo y queda en el historial.</p>
@@ -880,7 +947,8 @@ croquetas). Al guardar, el producto pasa a ser <strong>elaborado</strong>:</p>
   <li>Su <strong>costo sale de la ficha técnica</strong>, y se recalcula solo cada vez que cambia el costo
   de un insumo (al editarlo o al anotar una compra con precio) o la tasa de cambio. Las ventas ya hechas
   guardan el costo que tenían.</li>
-  <li>Anular la venta devuelve los insumos.</li>
+  <li>Cada venta anota lo que gastó de cada insumo. Anular la venta devuelve exactamente eso, aunque
+  después hayas cambiado la ficha técnica.</li>
 </ul>
 <div class="aviso">
   <strong>Un insumo comprado en otra moneda</strong>
@@ -891,22 +959,28 @@ croquetas). Al guardar, el producto pasa a ser <strong>elaborado</strong>:</p>
   Configuración › Tasas de cambio.
 </div>
 
-<h3>3. El día a día: entradas, mermas y conteos</h3>
+<h3>3. El día a día: entradas, extracciones y conteos</h3>
 <p>Elige un insumo en la lista y usa lo que corresponda:</p>
 <table>
   <tr><th>Qué pasó</th><th>Qué hacer</th></tr>
   <tr><td><strong>Llegó mercancía</strong></td><td>En <em>Entró mercancía</em>, la cantidad y, si la
   tienes, lo que costó cada unidad; después <em>Registrar entrada</em>. Con precio, ese pasa a ser el costo del insumo y se recalculan los
   platos que lo llevan. Sin precio, solo suma.</td></tr>
-  <tr><td><strong>Se perdió algo</strong></td><td>En <em>Se perdió (merma)</em>, la cantidad y el motivo («se
-  echó a perder», «se quemó»). El motivo es obligatorio. La merma se valora al costo de ese día y se
-  resta en el reporte de ganancia. Después <em>Dar de baja</em>.</td></tr>
+  <tr><td><strong>Salió algo sin venderse</strong></td><td>En <em>Extracción</em>, la cantidad y el motivo («se
+  echó a perder», «se quemó», «para el almuerzo del personal»). El motivo es obligatorio. La extracción se valora al costo de ese día y se
+  resta en el reporte de ganancia. Después <em>Registrar extracción</em>. Lo que gastan las ventas no
+  va aquí: se descuenta solo.</td></tr>
   <tr><td><strong>Quieres saber si lo anotado es lo que hay</strong></td><td><em>Contar insumos</em>
   (botón a la izquierda): escribe lo que contaste de cada uno. No hace falta contarlos todos: los que
   dejes vacíos no se tocan. Al guardar, la existencia pasa a ser lo contado y la app te muestra las
   diferencias y lo que valen.</td></tr>
 </table>
-<p>Debajo de cada insumo está su <strong>historial</strong>: cada entrada, merma y conteo, con la
+<p id="tabla-insumos">Para cambiar muchos a la vez (costos, existencias, mínimos) o dar de alta varios
+seguidos, toca <strong>Editar en tabla</strong>: es la misma tabla a pantalla completa que la de
+productos. La unidad se elige al crear el insumo; para cambiarla en uno que ya existe usa el formulario,
+que convierte la existencia y el costo. Si cambias lo que hay de un insumo, la tabla pide un motivo y lo
+anota como un conteo. Si cambias el costo, se recalculan los platos que lo llevan.</p>
+<p>Debajo de cada insumo está su <strong>historial</strong>: cada entrada, extracción y conteo, con la
 fecha, la cantidad, cómo quedó la existencia, el motivo y quién lo hizo. Lo que gastan las ventas no
 va en el historial: sale de las fichas técnicas y se ve en el reporte de insumos.</p>
 
@@ -917,15 +991,35 @@ va en el historial: sale de las fichas técnicas y se ve en el reporte de insumo
   vez, o una ficha técnica está mal cargada o algo se está yendo.
 </div>
 
-<h3>4. Dónde se ve</h3>
+<h3 id="produccion">4. Preparar por adelantado: Producción</h3>
+<p>Hay platos que no se hacen al momento: las croquetas de la mañana, una olla de arroz, la masa de
+pizza. Para esos está <strong>Operación › Producción</strong> (solo aparece si el negocio elabora lo que
+vende). La usa el cajero en su turno: elige el plato, escribe cuántas unidades se prepararon y toca
+<em>Registrar producción</em>.</p>
 <ul>
-  <li><strong>Venta:</strong> cuántos platos alcanzan, o «Agotado».</li>
-  <li><strong>Cierre de caja:</strong> el IPV trae los platos vendidos con lo cobrado (sin columnas de
-  existencia).</li>
+  <li>Se descuentan <strong>en ese momento</strong> los insumos de la ficha técnica, y esas unidades
+  quedan <strong>hechas</strong>. No es una pérdida: el valor pasa del insumo al plato. La ganancia
+  aparece cuando se vende.</li>
+  <li>Al vender, <strong>sale primero lo hecho</strong>; si se acaba, el resto se prepara al momento
+  con los insumos, como siempre. La tarjeta lo dice: «Hechos 4 · hay para 20».</li>
+  <li>Lo que sobra <strong>pasa al día siguiente</strong> como existencia del plato. Si se bota, se da de
+  baja en Baja de mercancía.</li>
+  <li><em>Deshacer</em> es para un error al escribir (200 en vez de 20): devuelve exactamente los
+  insumos. Solo mientras siga abierto el turno y las unidades sigan ahí.</li>
+  <li>Anular una venta devuelve lo que salió de lo hecho a lo hecho, y lo demás a los insumos.</li>
+</ul>
+
+<h3>5. Dónde se ve</h3>
+<ul>
+  <li><strong>Venta:</strong> cuántos platos hay (los hechos más los que alcanzan los insumos), o
+  «Agotado».</li>
+  <li><strong>Cierre de caja:</strong> el IPV trae los platos con su columna PRODUCCIÓN y, debajo, el
+  IPV de insumos del turno, que separa lo gastado al vender (Consumo) de lo gastado al preparar por
+  adelantado (Producción).</li>
   <li><strong>Panel:</strong> la alerta <em>Insumos por acabarse</em>.</li>
-  <li><strong>Reportes › Insumos:</strong> entradas, consumo por ventas, mermas, conteos y existencia
+  <li><strong>Reportes › Insumos:</strong> entradas, consumo por ventas, producción, extracciones, conteos y existencia
   de hoy, con el detalle de cada movimiento. También va en el reporte Completo.</li>
-  <li><strong>Reportes › Ganancia:</strong> las mermas de insumos se restan junto con las de
+  <li><strong>Reportes › Ganancia:</strong> las extracciones de insumos se restan junto con las mermas de
   productos.</li>
   <li><strong>Combos:</strong> un combo puede llevar platos con ficha técnica; al venderse, gastan sus
   insumos.</li>
@@ -982,7 +1076,8 @@ detalle, los cinco productos que más dejaron, y el inventario a costo.</p>
   más.</td></tr>
   <tr><td><strong>Ganancia</strong></td><td>Ingresos, costos, ganancia bruta, mermas (lo que costaba
   la mercancía dada de baja, y los insumos perdidos si elaboras lo que vendes), cuenta casa (lo que
-  costaba lo entregado sin cobrar) y la ganancia final, después de restar las dos.</td></tr>
+  costaba lo entregado sin cobrar), cambio (lo ganado o perdido por la <a href="#tasa-valoracion">tasa
+  para valorar</a>, si la usas) y la ganancia final.</td></tr>
   <tr><td><strong>Productos</strong></td><td>Rentabilidad producto por producto: unidades, ingresos,
   costo, margen y participación.</td></tr>
   <tr><td><strong>Cajeros</strong></td><td>Ventas, anulaciones y diferencias de caja por
@@ -998,8 +1093,8 @@ detalle, los cinco productos que más dejaron, y el inventario a costo.</p>
   <tr><td><strong>Combos</strong></td><td>Cuántos combos se vendieron, cuánto se cobró, cuánto habrían
   costado las cosas sueltas y el descuento dado.</td></tr>
   <tr><td><strong>Insumos</strong></td><td>Solo si tu negocio elabora lo que vende: por cada insumo,
-  cuánto entró, cuánto se gastó en lo vendido, cuánto se perdió en mermas, qué corrigieron los conteos y
-  cuánto hay hoy, con el valor de las mermas y de las diferencias. Debajo, cada entrada, merma y conteo
+  cuánto entró, cuánto se gastó en lo vendido, cuánto salió en extracciones, qué corrigieron los conteos y
+  cuánto hay hoy, con el valor de las extracciones y de las diferencias. Debajo, cada entrada, extracción y conteo
   con quién lo hizo.</td></tr>
   <tr><td><strong>Completo</strong></td><td>Todos juntos en un solo documento (combos, cuenta casa e
   insumos, solo si hubo movimiento).</td></tr>
@@ -1172,6 +1267,10 @@ compartir el archivo de cierre de un equipo y leerlo en el otro.</p>
   <dt>Tasa de cambio</dt>
   <dd>Cuántas unidades de la moneda base vale 1 unidad de otra moneda.</dd>
 
+  <dt>Tasa para valorar</dt>
+  <dd>Opcional. A cuánto valora el negocio una moneda si no es la tasa de cobro. Solo la usa el
+  reporte de Ganancia, en la columna «Cambio».</dd>
+
   <dt>Medio de pago</dt>
   <dd>Efectivo o transferencia. Lo decide la moneda: CUPT y MLC son transferencia, el resto
   efectivo. Solo el efectivo se cuenta al cerrar.</dd>
@@ -1199,20 +1298,28 @@ compartir el archivo de cierre de un equipo y leerlo en el otro.</p>
   los insumos al vender y calcula el costo del plato.</dd>
 
   <dt>Plato elaborado</dt>
-  <dd>Un producto que tiene ficha técnica. No tiene existencia propia: hay tantos como alcancen sus
-  insumos.</dd>
+  <dd>Un producto que tiene ficha técnica. Su existencia es solo lo preparado por adelantado; además,
+  hay tantos como alcancen sus insumos.</dd>
+
+  <dt>Producción</dt>
+  <dd>Registrar los platos que se prepararon antes de venderlos. Descuenta los insumos en ese momento y
+  deja las unidades hechas; al vender sale primero lo hecho, y lo que sobra pasa al día siguiente.</dd>
 
   <dt>Merma</dt>
   <dd>Lo que se pierde sin venderse: lo roto, vencido o echado a perder. Lleva motivo y se resta de la
   ganancia al costo que tenía ese día.</dd>
+
+  <dt>Extracción</dt>
+  <dd>Lo que sale del almacén de insumos sin venderse: se echó a perder, se quemó, se usó para otra cosa.
+  Lleva motivo y se resta de la ganancia al costo que tenía ese día.</dd>
 
   <dt>Conteo de insumos</dt>
   <dd>Contar lo que hay en la cocina y corregir la existencia a lo contado. Va aparte del cierre de
   caja y la diferencia queda anotada.</dd>
 
   <dt>IPV</dt>
-  <dd>La planilla del turno: inicio, entradas, salidas, vendido, final y lo cobrado por producto. Sale
-  en el cierre y en su PDF.</dd>
+  <dd>La planilla del turno: inicio, entradas (o producción, en los platos), salidas, vendido, final y lo cobrado por producto. Sale
+  en el cierre y en su PDF. Si elaboras lo que vendes, lleva también el IPV de insumos.</dd>
 
   <dt>Combo</dt>
   <dd>Varios productos que se venden juntos a un precio de oferta. No tiene existencia propia: al
@@ -1239,7 +1346,7 @@ compartir el archivo de cierre de un equipo y leerlo en el otro.</p>
 </dl>
 
 <footer>
-  <p><strong>Caishen 1.15</strong> — manual del 7 de diciembre de 2026. Cubre las versiones para
+  <p><strong>Caishen 1.16</strong> — manual del 9 de diciembre de 2026. Cubre las versiones para
   Windows y Android; el empaquetado para iPhone y iPad todavía no está disponible.</p>
   <p>Para imprimirlo o guardarlo como PDF: <em>Ctrl + P</em> y elige "Guardar como PDF".</p>
 </footer>
