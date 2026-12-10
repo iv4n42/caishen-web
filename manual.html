@@ -87,7 +87,7 @@
   <div class="caja">
     <h1>Caishen</h1>
     <p>Manual completo — caja registradora para pymes</p>
-    <p>Versión 1.16 · 9 de diciembre de 2026</p>
+    <p>Versión 1.17 · 10 de diciembre de 2026</p>
   </div>
 </header>
 
@@ -585,7 +585,7 @@ motivo, porque un ticket de una venta anulada no puede circular como comprobante
 </div>
 
 <h3>Configurar la impresora</h3>
-<p>Se hace una sola vez por computadora, en <strong>Administración → Configuración</strong>, al final
+<p>Se hace una sola vez por equipo, en <strong>Administración → Configuración</strong>, al final
 de la columna izquierda. Si no se elige ninguna impresora, la caja funciona como si esta sección no
 existiera.</p>
 
@@ -595,9 +595,19 @@ ancho del papel y la deja lista. También está el botón <em>Detectar impresora
 elige una impresora de oficina. Si guardas "(ninguna)" a mano, deja de buscar sola. Lo que no puede
 hacer es encontrar una impresora que Windows todavía no tenga instalada.</p>
 
+<p><strong>En la tablet Android</strong> se toca <em>Buscar impresoras</em>. Encuentra la térmica por
+Bluetooth (antes hay que emparejarla en los Ajustes de Android y dejar el Bluetooth encendido), por USB
+(con un adaptador OTG) o en el mismo Wi-Fi. Una impresora de red nunca se elige sola, porque podría ser
+la de una oficina: si la tuya es de red, elígela a mano.</p>
+
 <ul>
-  <li><strong>Impresora:</strong> una de las instaladas en Windows. "(ninguna)" apaga la impresión en
+  <li><strong>Impresora:</strong> una de las encontradas. "(ninguna)" apaga la impresión en
     ese equipo.</li>
+  <li><strong>Dispositivos encontrados:</strong> la lista de todo lo que apareció al buscar. En la tablet
+    salen todos los aparatos Bluetooth emparejados (relojes, audífonos, balanzas) y la lista puede crecer
+    mucho. Con <em>Quitar de la lista</em> uno deja de salir y nunca se elige solo; no se desempareja ni se
+    borra nada, y <em>Mostrar las quitadas</em> permite devolverlo. La impresora elegida no se puede quitar:
+    primero se elige otra (o "(ninguna)") y se guarda.</li>
   <li><strong>Ancho del papel:</strong> 58 mm (32 caracteres) u 80 mm (48). Sale del rollo, no del
     modelo de impresora.</li>
   <li><strong>Cómo mandarle el ticket:</strong> <em>Directo</em> es lo normal en una térmica: sale
@@ -617,11 +627,11 @@ hacer es encontrar una impresora que Windows todavía no tenga instalada.</p>
 </div>
 
 <div class="beta">
-  <strong>Solo Windows, y sin probar en papel</strong>
-  En tablet Android no imprime: Android no tiene cola de impresión para térmicas. Y en Windows la
-  función está verificada hasta donde se puede sin tener una impresora delante, pero todavía nadie la
-  vio salir en papel. Si algo no cuadra con el ancho, el corte o los acentos, es justo lo que hay que
-  avisar.
+  <strong>Si no imprime</strong>
+  Primero <em>Imprimir prueba</em>: si la prueba tampoco sale, el problema está entre el equipo y la
+  impresora (encendida, con papel, emparejada o enchufada, en el mismo Wi-Fi), no en la venta. Al avisar
+  a soporte, di si es la tablet o la computadora, cómo está conectada (Bluetooth, USB o Wi-Fi), el
+  mensaje exacto que sale y si la prueba imprime.
 </div>
 
 <!-- ============================================================ -->
@@ -682,6 +692,10 @@ entró, lo que salió, lo vendido, lo entregado en cuenta casa, lo que quedó y 
 (<a href="#produccion">Producción</a>) y lo hecho al momento de venderlo. Así su fila cuadra igual que
 la de cualquier producto: inicio + producción − salidas − ventas − casa = final, y el final es lo que
 quedó hecho para el turno siguiente. Si no preparas nada por adelantado, empieza y termina en cero.</p>
+<p>Si se sirvieron <a href="#guarniciones">guarniciones</a> en el turno, aparece la columna
+<strong>GUARNICIÓN</strong>: lo que salió incluido en un plato, sin cobrarse. También se resta del final
+(inicio + entradas − salidas − ventas − casa − guarnición = final), pero no suma al importe. Va también en
+el PDF del cierre.</p>
 <p id="ipv-insumos">Por eso, si tu negocio elabora lo que vende, debajo va el <strong>IPV de insumos</strong>:
 por cada insumo que se movió en el turno, con cuánto empezó, lo que entró, las extracciones, lo que
 gastaron los platos preparados al momento de venderlos (<strong>Consumo</strong>, según la ficha técnica
@@ -740,6 +754,9 @@ dieron vueltos en CUP sin que ese dinero estuviera declarado en la caja. Registr
   poco".</td></tr>
   <tr><td><strong>Contar en el cierre</strong></td><td>Si aparece en la lista de existencias del
   cierre. Viene encendido.</td></tr>
+  <tr><td><strong>Incluye guarniciones / Se sirve como guarnición</strong></td><td>Solo si el negocio
+  elabora lo que vende. El plato fuerte y sus acompañantes: ver
+  <a href="#guarniciones">Guarniciones</a>.</td></tr>
   <tr><td><strong>Foto</strong></td><td>Opcional. Ayuda muchísimo a encontrar el producto de un
   vistazo en la pantalla de venta.</td></tr>
   <tr><td><strong>Grupo</strong></td><td>Para filtrar el catálogo. Es solo para encontrarlo: no
@@ -762,6 +779,12 @@ si está activo).</p>
     25; las flechas de abajo pasan de página.</li>
   <li>Lo que cambiaste se marca con un punto y un fondo de color. <strong>Nada se guarda hasta que
     tocas «Guardar cambios»</strong>, y entonces se guarda todo junto.</li>
+  <li><strong>Con un teclado</strong> (el de la computadora, o uno conectado a la tablet) se recorre como
+    una hoja de cálculo: las flechas <strong>↑ ↓</strong> pasan a la fila de arriba o de abajo en la misma
+    columna; <strong>Tab</strong> y <strong>Mayús+Tab</strong>, a la casilla siguiente o anterior;
+    <strong>← →</strong> también cambian de casilla cuando el cursor llega al borde del texto. Al entrar a
+    una casilla su contenido queda marcado, así que lo que escribes lo reemplaza. La <strong>barra
+    espaciadora</strong> marca o desmarca las casillas «Cierre» y «Activo». Enter hace lo mismo que antes.</li>
 </ul>
 <p><strong>Cuánto hay.</strong> En esa columna se escribe lo que hay de verdad (por ejemplo, lo que
 contaste). Caishen anota la diferencia como un ajuste de existencia, igual que «Ajustar existencias», y
@@ -959,6 +982,35 @@ croquetas). Al guardar, el producto pasa a ser <strong>elaborado</strong>:</p>
   Configuración › Tasas de cambio.
 </div>
 
+<h3 id="preparaciones">2b. Preparaciones: lo que va dentro de los platos</h3>
+<p>Muchos platos llevan algo que también se hace en la cocina: la pizza napolitana lleva una ración de
+masa y una de salsa; el bistec de cerdo lleva arroz. Eso es una <strong>preparación</strong>: un insumo
+que no se compra sino que se hace con otros insumos.</p>
+<ol>
+  <li>En <strong>Insumos › Nuevo insumo</strong> créala con la unidad en que la mides: «Salsa de tomate»
+    en kilogramos, «Masa de pizza» en unidades (una bola por pizza), «Arroz blanco» en kilogramos o en
+    raciones. Costo y existencia se dejan en cero.</li>
+  <li>En <strong>Fichas técnicas</strong> toca <em>Preparaciones</em>, elígela y cárgale con qué se hace
+    y cuánto rinde la tanda: «2,5 kg de tomate, 0,1 L de aceite… rinde 2 kg».</li>
+  <li>En la ficha del plato, ponla como un ingrediente más: «Salsa de tomate 150 g».</li>
+</ol>
+<ul>
+  <li><strong>Se puede hacer por adelantado</strong> en <a href="#produccion">Producción</a> («hice 2 kg de
+    salsa»): se descuentan el tomate y el aceite y quedan 2 kg de salsa hecha.</li>
+  <li><strong>Al vender un plato sale primero la salsa ya hecha</strong>; si no hay, o no alcanza, lo que
+    falta se prepara al momento con el tomate y el aceite, como cualquier plato. Así nunca se deja de
+    vender por no haber anotado la tanda.</li>
+  <li><strong>El costo va en cascada:</strong> si sube el tomate, se recalcula el costo de la salsa y,
+    con él, el de todos los platos que la llevan. En Insumos el costo de una preparación no se escribe:
+    lo calcula su ficha.</li>
+  <li>Una preparación puede llevar otra (la salsa puede llevar un sofrito), pero <strong>nunca a sí
+    misma</strong>, ni directa ni dando la vuelta: la app no deja guardar una ficha que forme un círculo
+    y dice por dónde se cierra.</li>
+  <li>Lo que sobra queda como existencia de la preparación. Si se bota, se saca con
+    <em>Extracción</em> en Insumos.</li>
+  <li>Guardar la ficha de una preparación sin ingredientes la vuelve un insumo normal, que se compra.</li>
+</ul>
+
 <h3>3. El día a día: entradas, extracciones y conteos</h3>
 <p>Elige un insumo en la lista y usa lo que corresponda:</p>
 <table>
@@ -993,9 +1045,10 @@ va en el historial: sale de las fichas técnicas y se ve en el reporte de insumo
 
 <h3 id="produccion">4. Preparar por adelantado: Producción</h3>
 <p>Hay platos que no se hacen al momento: las croquetas de la mañana, una olla de arroz, la masa de
-pizza. Para esos está <strong>Operación › Producción</strong> (solo aparece si el negocio elabora lo que
-vende). La usa el cajero en su turno: elige el plato, escribe cuántas unidades se prepararon y toca
-<em>Registrar producción</em>.</p>
+pizza. Para esos está <strong>Producción</strong>, en Operación y también en Administración, junto a
+Fichas técnicas (solo aparece si el negocio elabora lo que vende). La usa el cajero en su turno: elige el
+plato o la <a href="#preparaciones">preparación</a>, escribe cuánto se preparó (unidades de un plato, o
+por ejemplo 1,5 kg de salsa) y toca <em>Registrar producción</em>.</p>
 <ul>
   <li>Se descuentan <strong>en ese momento</strong> los insumos de la ficha técnica, y esas unidades
   quedan <strong>hechas</strong>. No es una pérdida: el valor pasa del insumo al plato. La ganancia
@@ -1009,13 +1062,42 @@ vende). La usa el cajero en su turno: elige el plato, escribe cuántas unidades 
   <li>Anular una venta devuelve lo que salió de lo hecho a lo hecho, y lo demás a los insumos.</li>
 </ul>
 
-<h3>5. Dónde se ve</h3>
+<h3 id="guarniciones">5. Guarniciones incluidas en un plato</h3>
+<p>Para el plato fuerte que trae sus acompañantes en el precio: el bistec con arroz y ensalada, la
+hamburguesa con papas. Las guarniciones salen <strong>sin cobrarse aparte</strong>, pero sí gastan su
+existencia (o sus insumos, si tienen ficha técnica) y su costo cuenta en la ganancia.</p>
+<ol>
+  <li>En <strong>Administración › Productos</strong> marca el plato con <em>Incluye guarniciones</em>, y
+  cada acompañante con <em>Se sirve como guarnición</em>. Solo lo marcado aparece al elegir guarniciones;
+  un combo no puede ser ninguna de las dos cosas.</li>
+  <li>En <strong>Venta</strong>, agrega el plato al carrito y tócalo: aparece el botón
+  <em>Guarniciones</em>. Cada toque en una guarnición suma una (entre paréntesis, cuántas lleva ya); las
+  que se acabaron se ven apagadas. <em>Listo</em> vuelve al carrito.</li>
+  <li>En el carrito, la guarnición va debajo de su plato, con un «+» y la palabra <em>incluida</em> en
+  vez del importe. Tocándola se le cambia la cantidad o se quita. Si se quita el plato, sus guarniciones
+  se van con él.</li>
+</ol>
+<p>Funciona igual en el mostrador y en una <a href="#c11">cuenta abierta</a>. Las guarniciones no tienen
+límite: se ponen las que de verdad se sirvieron. El mismo producto se puede seguir vendiendo suelto a su
+precio, en el mismo pedido o en otro.</p>
+<div class="aviso">
+  <strong>Por qué su costo va al plato</strong>
+  El arroz no se cobró, pero se gastó. Si su costo se tomara como cero, la ganancia del bistec saldría
+  inflada. Por eso, en Reportes › Productos el costo de las guarniciones <strong>se le suma al plato que
+  las trajo</strong>, y aparte hay una tabla con lo que salió de cada guarnición.
+</div>
+
+<h3>6. Dónde se ve</h3>
 <ul>
+  <li><strong>Guarniciones:</strong> en el ticket y en Ventas del turno van con su plato («2x Bistec (con 2
+  Arroz, 1 Ensalada)»); en el cierre, columna GUARNICIÓN del IPV; en Existencias, junto a lo vendido; en
+  Reportes, la nota de Ganancia y la tabla «Guarniciones incluidas en platos» de Productos.</li>
   <li><strong>Venta:</strong> cuántos platos hay (los hechos más los que alcanzan los insumos), o
   «Agotado».</li>
   <li><strong>Cierre de caja:</strong> el IPV trae los platos con su columna PRODUCCIÓN y, debajo, el
   IPV de insumos del turno, que separa lo gastado al vender (Consumo) de lo gastado al preparar por
-  adelantado (Producción).</li>
+  adelantado (Producción). Las preparaciones tienen además la columna <strong>Preparado</strong>: lo que
+  se hizo de ellas en el turno.</li>
   <li><strong>Panel:</strong> la alerta <em>Insumos por acabarse</em>.</li>
   <li><strong>Reportes › Insumos:</strong> entradas, consumo por ventas, producción, extracciones, conteos y existencia
   de hoy, con el detalle de cada movimiento. También va en el reporte Completo.</li>
@@ -1079,7 +1161,8 @@ detalle, los cinco productos que más dejaron, y el inventario a costo.</p>
   costaba lo entregado sin cobrar), cambio (lo ganado o perdido por la <a href="#tasa-valoracion">tasa
   para valorar</a>, si la usas) y la ganancia final.</td></tr>
   <tr><td><strong>Productos</strong></td><td>Rentabilidad producto por producto: unidades, ingresos,
-  costo, margen y participación.</td></tr>
+  costo, margen y participación. El costo de un plato incluye el de sus
+  <a href="#guarniciones">guarniciones</a>, y debajo va la tabla de guarniciones incluidas.</td></tr>
   <tr><td><strong>Cajeros</strong></td><td>Ventas, anulaciones y diferencias de caja por
   persona.</td></tr>
   <tr><td><strong>Monedas</strong></td><td>Qué pasó con cada moneda: vendido, recibido, movimientos y
@@ -1301,6 +1384,10 @@ compartir el archivo de cierre de un equipo y leerlo en el otro.</p>
   <dd>Un producto que tiene ficha técnica. Su existencia es solo lo preparado por adelantado; además,
   hay tantos como alcancen sus insumos.</dd>
 
+  <dt>Preparación</dt>
+  <dd>Un insumo que se hace en la cocina con otros insumos (la salsa, la masa, el arroz) y va dentro de
+  los platos. Tiene su propia ficha técnica y su propia existencia.</dd>
+
   <dt>Producción</dt>
   <dd>Registrar los platos que se prepararon antes de venderlos. Descuenta los insumos en ese momento y
   deja las unidades hechas; al vender sale primero lo hecho, y lo que sobra pasa al día siguiente.</dd>
@@ -1321,6 +1408,9 @@ compartir el archivo de cierre de un equipo y leerlo en el otro.</p>
   <dd>La planilla del turno: inicio, entradas (o producción, en los platos), salidas, vendido, final y lo cobrado por producto. Sale
   en el cierre y en su PDF. Si elaboras lo que vendes, lleva también el IPV de insumos.</dd>
 
+  <dt>Guarnición</dt>
+  <dd>Un acompañante incluido en el precio de un plato fuerte (el arroz del bistec). Sale a precio cero,
+  gasta su existencia y su costo se le carga al plato. Ver <a href="#guarniciones">Guarniciones</a>.</dd>
   <dt>Combo</dt>
   <dd>Varios productos que se venden juntos a un precio de oferta. No tiene existencia propia: al
   venderse, cada cosa que lleva descuenta la suya.</dd>
@@ -1346,7 +1436,7 @@ compartir el archivo de cierre de un equipo y leerlo en el otro.</p>
 </dl>
 
 <footer>
-  <p><strong>Caishen 1.16</strong> — manual del 9 de diciembre de 2026. Cubre las versiones para
+  <p><strong>Caishen 1.17</strong> — manual del 10 de diciembre de 2026. Cubre las versiones para
   Windows y Android; el empaquetado para iPhone y iPad todavía no está disponible.</p>
   <p>Para imprimirlo o guardarlo como PDF: <em>Ctrl + P</em> y elige "Guardar como PDF".</p>
 </footer>
