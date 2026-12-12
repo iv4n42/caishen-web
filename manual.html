@@ -87,7 +87,7 @@
   <div class="caja">
     <h1>Caishen</h1>
     <p>Manual completo — caja registradora para pymes</p>
-    <p>Versión 1.18 · 12 de diciembre de 2026</p>
+    <p>Versión 1.19 · 12 de diciembre de 2026</p>
   </div>
 </header>
 
@@ -265,8 +265,9 @@ de al menos 6 dígitos.</p>
   <tr><td>Ver las existencias del turno</td><td>Si Configuración le muestra el stock</td><td>Sí</td></tr>
   <tr><td>Meter dinero a la caja</td><td>Sí</td><td>Sí</td></tr>
   <tr><td><strong>Sacar dinero de la caja</strong></td><td>Solo con el PIN de un admin</td><td>Sí</td></tr>
-  <tr><td>Registrar entrada de mercancía</td><td>Sí (queda pendiente de revisión)</td><td>Sí</td></tr>
-  <tr><td>Restar existencia a mano</td><td>No</td><td>Sí</td></tr>
+  <tr><td>Registrar entrada de mercancía (productos e insumos)</td><td>Sí (queda pendiente de revisión)</td><td>Sí</td></tr>
+  <tr><td>Dar de baja mercancía (productos e insumos)</td><td>Con el PIN de un admin, que se puede apagar (queda pendiente de revisión)</td><td>Sí</td></tr>
+  <tr><td>Contar y corregir la existencia</td><td>No</td><td>Sí</td></tr>
   <tr><td>Cerrar la caja descuadrada</td><td>Solo con el PIN de un admin</td><td>Sí</td></tr>
   <tr><td>Ver el Panel, los reportes y los cierres</td><td>No</td><td>Sí</td></tr>
   <tr><td>Crear productos, usuarios, cambiar precios</td><td>No</td><td>Sí</td></tr>
@@ -316,8 +317,8 @@ tocar.</p>
   </tr>
   <tr>
     <td><strong>Mi negocio elabora lo que vende</strong></td>
-    <td>Para cafeterías y restaurantes: agrega <strong>Insumos</strong> y <strong>Fichas técnicas</strong> en
-    Administración (capítulo 12). Apagarlo solo esconde esas pantallas; no borra nada de lo que ya
+    <td>Para cafeterías y restaurantes: agrega <strong>Insumos</strong> y <strong>Producción</strong> en
+    Administración, y en cada producto la pregunta «¿Lo compras o lo haces en la cocina?» (capítulo 12). Apagarlo solo esconde esas pantallas; no borra nada de lo que ya
     cargaste. Las cuentas abiertas no dependen de esto: están siempre.</td>
   </tr>
   <tr>
@@ -700,21 +701,22 @@ que quieras cuadrar. Lo que dejes vacío no entra en el cierre.</p>
 <p>Si hay productos que no vale la pena ni mirar, sácalos de esta lista en Administración ›
 Productos.</p>
 <p>Debajo está el <strong>IPV</strong> del turno: por producto, con qué existencia empezó, lo que
-entró, lo que salió, lo vendido, lo entregado en cuenta casa, lo que quedó y lo cobrado. Los platos con ficha técnica también aparecen, con una columna más,
-<strong>PRODUCCIÓN</strong>: lo que se preparó en el turno, sumando lo hecho por adelantado
+entró (ENTRADAS), lo que salió sin venderse (BAJAS), lo vendido, lo entregado en cuenta casa, lo que quedó y lo cobrado. Los platos con ficha técnica también aparecen, con una columna más,
+<strong>HECHO</strong>: lo que la cocina preparó en el turno, sumando lo hecho por adelantado
 (<a href="#produccion">Producción</a>) y lo hecho al momento de venderlo. Así su fila cuadra igual que
-la de cualquier producto: inicio + producción − salidas − ventas − casa = final, y el final es lo que
+la de cualquier producto: inicio + hecho − bajas − ventas − casa = final, y el final es lo que
 quedó hecho para el turno siguiente. Si no preparas nada por adelantado, empieza y termina en cero.</p>
 <p>Si se sirvieron <a href="#guarniciones">guarniciones</a> en el turno, aparece la columna
 <strong>GUARNICIÓN</strong>: lo que salió incluido en un plato, sin cobrarse. También se resta del final
-(inicio + entradas − salidas − ventas − casa − guarnición = final), pero no suma al importe. Va también en
+(inicio + entradas − bajas − ventas − casa − guarnición = final), pero no suma al importe. Va también en
 el PDF del cierre.</p>
-<p id="ipv-insumos">Por eso, si tu negocio elabora lo que vende, debajo va el <strong>IPV de insumos</strong>:
-por cada insumo que se movió en el turno, con cuánto empezó, lo que entró, las extracciones, lo que
-gastaron los platos preparados al momento de venderlos (<strong>Consumo</strong>, según la ficha técnica
-de cada plato, cuenta casa incluida), lo que se gastó en preparar por adelantado
-(<strong>Producción</strong>), lo que corrigieron los conteos (<strong>Ajustes</strong>) y con cuánto quedó, en la unidad de
-cada insumo. También sale en el PDF del cierre.</p>
+<p id="ipv-insumos">Por eso, si tu negocio elabora lo que vende, debajo van los <strong>ingredientes del
+turno</strong>, plegados: nadie cuenta la harina en cada cierre, así que la pantalla solo dice cuántos se
+movieron y se abren con <em>Ver ingredientes</em>. Por cada insumo, en su unidad: con cuánto empezó
+(INICIO), lo que entró (ENTRADAS), lo que la cocina hizo si es una preparación (HECHO), lo que salió sin
+usarse (BAJAS), lo que gastó la cocina al vender y al preparar por adelantado (<strong>GASTADO</strong>,
+según las fichas técnicas, cuenta casa incluida), lo que corrigieron los conteos (CONTEO) y con cuánto
+quedó (FINAL). En el PDF del cierre la tabla sale siempre completa.</p>
 
 <h3>3. Observaciones</h3>
 <p>Opcional si todo cuadra. <strong>Obligatoria si hay diferencias.</strong></p>
@@ -800,7 +802,7 @@ si está activo).</p>
     espaciadora</strong> marca o desmarca las casillas «Cierre» y «Activo». Enter hace lo mismo que antes.</li>
 </ul>
 <p><strong>Cuánto hay.</strong> En esa columna se escribe lo que hay de verdad (por ejemplo, lo que
-contaste). Caishen anota la diferencia como un ajuste de existencia, igual que «Ajustar existencias», y
+contaste). Caishen anota la diferencia como un ajuste de existencia, igual que el conteo del formulario, y
 por eso pide un <strong>motivo</strong> abajo («Conteo de inventario», por ejemplo). Si faltaba
 mercancía, cuenta como merma en el reporte de ganancia.</p>
 <p><strong>Si algo está mal, no se guarda nada.</strong> Por ejemplo, un producto sin costo, un nombre
@@ -832,7 +834,12 @@ Administración › Configuración la casilla "Pedir el PIN del administrador pa
 mercancía". Viene <strong>apagada</strong>, porque esta pantalla existe justamente para cuando no
 estás. Encendida, tienes que teclear tu PIN para que la entrada pase y queda guardado que la
 autorizaste. Encendida o apagada, la entrada del cajero te sigue quedando como pendiente en
-Productos.</p>
+Productos (o en Insumos, si lo que llegó es materia prima).</p>
+
+<p><strong>También los insumos.</strong> Si tu negocio elabora lo que vende, en la misma lista salen
+los insumos («Queso — insumo · hay 1,875 kg»), con la cantidad en su unidad: 2,5 kg, 500 g. Las
+preparaciones no aparecen, porque no se compran: se hacen en Producción. El costo de la compra solo lo
+puede poner un administrador, al registrarla él mismo o al darle el visto bueno.</p>
 
 <p>El admin revisa las entradas pendientes en Productos y, al aprobarlas, puede además cargar el
 <strong>costo unitario</strong> de esa compra. Si lo hace, ese pasa a ser el costo del producto
@@ -865,11 +872,15 @@ pendiente de nadie.</p>
 
 <p>De los platos con ficha técnica aparece solo <strong>lo que está preparado</strong>
 (<a href="#produccion">Producción</a>): lo que sobró y se bota se da de baja aquí, y su costo se resta
-de la ganancia como cualquier merma. La materia prima que se pierde es una extracción de insumos, y la
-carga el administrador.</p>
+de la ganancia como cualquier merma. La materia prima que se pierde también se da de baja aquí: busca
+el insumo o la preparación en la misma lista («Salsa de queso — preparación · hay 1,5 kg»). Queda
+pendiente en Insumos, igual que las de productos quedan en Productos.</p>
 
-<h3>Ajustar existencias (solo admin)</h3>
-<p>Para restar: mercancía vencida, rota, robada. Pide motivo y queda en el historial.</p>
+<h3>Entrada, baja o conteo desde el formulario (solo admin)</h3>
+<p>En Administración › Productos, al abrir un producto, el administrador tiene a mano lo mismo sin
+pasar por Operación: <strong>Entrada (+)</strong> y <strong>Baja (−)</strong> con una cantidad y su
+motivo, y el <strong>Conteo</strong>: escribes cuántos hay en el estante y la app anota sola la
+diferencia («faltaban 2»). Todo queda en «Últimos ajustes» y no hace falta darle el visto bueno.</p>
 <p>Las dos bajas, esta y la del cajero, descuentan la misma existencia y guardan lo que costaba
 cada unidad ese día. Eso es lo que el reporte de ganancia resta como <strong>mermas</strong>.</p>
 
@@ -958,8 +969,19 @@ una sola pasada) y las cuentas abiertas. <em>+ Nueva cuenta</em> crea una; el no
 salsa. Este capítulo explica cómo llevar esa materia prima.</p>
 
 <p>Se enciende en <strong>Administración › Configuración › Mi negocio elabora lo que vende</strong>.
-Al guardar aparecen dos pestañas nuevas en Administración: <strong>Insumos</strong> y
-<strong>Fichas técnicas</strong>. Un mercado o una bodega no lo necesita y puede dejarlo apagado.</p>
+Al guardar aparecen <strong>Insumos</strong> y <strong>Producción</strong> en Administración, y cada
+producto e insumo pregunta <strong>«¿Lo compras o lo haces en la cocina?»</strong>. Un mercado o una
+bodega no lo necesita y puede dejarlo apagado.</p>
+
+<div class="nota">
+  <strong>La idea en un cuadro</strong>
+  Lo que <strong>se vende</strong> es un producto; lo que <strong>no se vende</strong> es un insumo. Y
+  cada uno, o se compra, o se hace en la cocina. Un refresco es un producto que se compra; una pizza, un
+  producto que se hace (un <em>plato</em>); el queso, un insumo que se compra; la salsa, un insumo que se
+  hace (una <em>preparación</em>). Lo que se hace lleva una <strong>ficha técnica</strong>: lo que lleva
+  y cuánto rinde. Para todo lo demás valen las mismas tres palabras: <strong>entrada</strong>,
+  <strong>baja</strong> y <strong>conteo</strong>.
+</div>
 
 <h3>1. Cargar los insumos</h3>
 <p>En <strong>Insumos › Nuevo insumo</strong>: el nombre, la <strong>unidad</strong> en que lo compras
@@ -973,9 +995,11 @@ y el mínimo desde el que quieres que te avise.</p>
 </div>
 
 <h3>2. Armar la ficha técnica de cada plato</h3>
-<p>En <strong>Fichas técnicas</strong> eliges el producto y le pones lo que lleva: cada insumo con su cantidad,
-en la unidad que te resulte cómoda, y para cuántas unidades rinde (una pizza, o una tanda de 20
-croquetas). Al guardar, el producto pasa a ser <strong>elaborado</strong>:</p>
+<p>En <strong>Productos</strong> abre el plato (o créalo) y, en <em>¿Lo compras o lo haces en la
+cocina?</em>, toca <strong>Lo hago en la cocina</strong>. Debajo aparece su ficha técnica: cada insumo
+con su cantidad, en la unidad que te resulte cómoda, y para cuántas unidades rinde (una pizza, o una
+tanda de 20 croquetas). Al tocar <em>Guardar ficha técnica</em>, el producto pasa a ser
+<strong>elaborado</strong>:</p>
 <ul>
   <li>Al venderlo, descuenta sus insumos y no unidades de sí mismo.</li>
   <li>En la venta muestra cuántos alcanzan a hacerse con lo que hay, o «Agotado» si falta algún
@@ -985,7 +1009,11 @@ croquetas). Al guardar, el producto pasa a ser <strong>elaborado</strong>:</p>
   guardan el costo que tenían.</li>
   <li>Cada venta anota lo que gastó de cada insumo. Anular la venta devuelve exactamente eso, aunque
   después hayas cambiado la ficha técnica.</li>
+  <li>Volver a guardar la ficha no toca los platos que ya estaban hechos.</li>
 </ul>
+<p>Si un plato deja de hacerse en la cocina (empiezas a comprarlo hecho), toca <strong>Lo
+compro</strong>: la app pregunta antes, borra la ficha y el producto vuelve a llevar su propia
+existencia, que empieza en lo que hubiera hecho. Las ventas ya hechas no cambian.</p>
 <div class="aviso">
   <strong>Un insumo comprado en otra moneda</strong>
   El costo del plato se calcula en la moneda base. Si un insumo cuesta en otra moneda (por ejemplo,
@@ -1003,10 +1031,9 @@ que no se compra sino que se hace con otros insumos.</p>
   <li>En <strong>Insumos › Nuevo insumo</strong> créala con la unidad en que la mides: «Salsa de tomate»
     en kilogramos, «Masa de pizza» en unidades (una bola por pizza), «Arroz blanco» en kilogramos o en
     raciones. Costo y existencia se dejan en cero.</li>
-  <li>En <strong>Fichas técnicas</strong> toca <em>Preparaciones</em>, elígela en el desplegable
-    <em>Convertir un insumo en preparación</em> y cárgale con qué se hace y cuánto rinde la tanda:
-    «2,5 kg de tomate, 0,1 L de aceite… rinde 2 kg». Pasa a ser preparación al tocar <em>Guardar ficha
-    técnica</em>. En la lista de la izquierda salen solo las preparaciones; tus demás insumos no
+  <li>En ese mismo insumo toca <strong>Lo hago en la cocina</strong> y cárgale con qué se hace y cuánto
+    rinde la tanda: «2,5 kg de tomate, 0,1 L de aceite… rinde 2 kg». Pasa a ser preparación al tocar
+    <em>Guardar ficha técnica</em>, y en la lista lleva la marca «Preparación». Tus demás insumos no
     cambian.</li>
   <li>En la ficha del plato, ponla como un ingrediente más: «Salsa de tomate 150 g».</li>
 </ol>
@@ -1022,24 +1049,24 @@ que no se compra sino que se hace con otros insumos.</p>
   <li>Una preparación puede llevar otra (la salsa puede llevar un sofrito), pero <strong>nunca a sí
     misma</strong>, ni directa ni dando la vuelta: la app no deja guardar una ficha que forme un círculo
     y dice por dónde se cierra.</li>
-  <li>Lo que sobra queda como existencia de la preparación. Si se bota, se saca con
-    <em>Extracción</em> en Insumos.</li>
-  <li>Si dejas de hacerla en la cocina, ábrela y toca <strong>Dejar de ser preparación</strong>: se borra
-    su ficha y vuelve a ser un insumo normal, que se compra, con lo que ya había hecho. El insumo no se
-    borra; eso se hace en Insumos, como con cualquier otro.</li>
+  <li>Lo que sobra queda como existencia de la preparación. Si se bota, se da de baja en Operación ›
+    <em>Baja de mercancía</em>.</li>
+  <li>Si dejas de hacerla en la cocina, ábrela y toca <strong>Lo compro</strong>: se borra su ficha y
+    vuelve a ser un insumo normal, que se compra, con lo que ya había hecho. El insumo no se borra.</li>
 </ul>
 
-<h3>3. El día a día: entradas, extracciones y conteos</h3>
-<p>Elige un insumo en la lista y usa lo que corresponda:</p>
+<h3>3. El día a día: entradas, bajas y conteos</h3>
+<p>Los insumos se mueven con las mismas pantallas que los productos:</p>
 <table>
   <tr><th>Qué pasó</th><th>Qué hacer</th></tr>
-  <tr><td><strong>Llegó mercancía</strong></td><td>En <em>Entró mercancía</em>, la cantidad y, si la
-  tienes, lo que costó cada unidad; después <em>Registrar entrada</em>. Con precio, ese pasa a ser el costo del insumo y se recalculan los
-  platos que lo llevan. Sin precio, solo suma.</td></tr>
-  <tr><td><strong>Salió algo sin venderse</strong></td><td>En <em>Extracción</em>, la cantidad y el motivo («se
-  echó a perder», «se quemó», «para el almuerzo del personal»). El motivo es obligatorio. La extracción se valora al costo de ese día y se
-  resta en el reporte de ganancia. Después <em>Registrar extracción</em>. Lo que gastan las ventas no
-  va aquí: se descuenta solo.</td></tr>
+  <tr><td><strong>Llegó mercancía</strong></td><td>En Operación › <em>Entrada de mercancía</em>, busca el
+  insumo, escribe la cantidad en su unidad y toca <em>Registrar entrada</em>. Si eres administrador,
+  puedes poner lo que costó cada unidad: ese pasa a ser el costo del insumo y se recalculan los platos
+  que lo llevan. Sin precio, solo suma.</td></tr>
+  <tr><td><strong>Salió algo sin venderse</strong></td><td>En Operación › <em>Baja de mercancía</em>, la
+  cantidad y el motivo («se echó a perder», «se quemó», «para el almuerzo del personal»). El motivo es
+  obligatorio. La baja se valora al costo de ese día y se resta en el reporte de ganancia. Lo que gastan
+  las ventas no va aquí: se descuenta solo.</td></tr>
   <tr><td><strong>Quieres saber si lo anotado es lo que hay</strong></td><td><em>Contar insumos</em>
   (botón a la izquierda): escribe lo que contaste de cada uno. No hace falta contarlos todos: los que
   dejes vacíos no se tocan. Al guardar, la existencia pasa a ser lo contado y la app te muestra las
@@ -1050,7 +1077,11 @@ seguidos, toca <strong>Editar en tabla</strong>: es la misma tabla a pantalla co
 productos. La unidad se elige al crear el insumo; para cambiarla en uno que ya existe usa el formulario,
 que convierte la existencia y el costo. Si cambias lo que hay de un insumo, la tabla pide un motivo y lo
 anota como un conteo. Si cambias el costo, se recalculan los platos que lo llevan.</p>
-<p>Debajo de cada insumo está su <strong>historial</strong>: cada entrada, extracción y conteo, con la
+<p><strong>El visto bueno.</strong> Las entradas y bajas que anota un cajero cambian la existencia en el
+acto y te quedan arriba de la lista de Insumos, en un recuadro naranja («2 movimientos de insumos
+esperando tu visto bueno»). Al darle el OK a una entrada puedes ponerle el costo de la compra. Al abrir
+la caja también te avisa si hay alguno sin revisar.</p>
+<p>Debajo de cada insumo está su <strong>historial</strong>: cada entrada, baja, conteo y lo hecho en la cocina, con la
 fecha, la cantidad, cómo quedó la existencia, el motivo y quién lo hizo. Lo que gastan las ventas no
 va en el historial: sale de las fichas técnicas y se ve en el reporte de insumos.</p>
 
@@ -1064,7 +1095,7 @@ va en el historial: sale de las fichas técnicas y se ve en el reporte de insumo
 <h3 id="produccion">4. Preparar por adelantado: Producción</h3>
 <p>Hay platos que no se hacen al momento: las croquetas de la mañana, una olla de arroz, la masa de
 pizza. Para esos está <strong>Producción</strong>, en Operación y también en Administración, junto a
-Fichas técnicas (solo aparece si el negocio elabora lo que vende). La usa el cajero en su turno: elige el
+Insumos (solo aparece si el negocio elabora lo que vende). La usa el cajero en su turno: elige el
 plato o la <a href="#preparaciones">preparación</a>, escribe cuánto se preparó (unidades de un plato, o
 por ejemplo 1,5 kg de salsa) y toca <em>Registrar producción</em>.</p>
 <ul>
@@ -1112,14 +1143,13 @@ precio, en el mismo pedido o en otro.</p>
   Reportes, la nota de Ganancia y la tabla «Guarniciones incluidas en platos» de Productos.</li>
   <li><strong>Venta:</strong> cuántos platos hay (los hechos más los que alcanzan los insumos), o
   «Agotado».</li>
-  <li><strong>Cierre de caja:</strong> el IPV trae los platos con su columna PRODUCCIÓN y, debajo, el
-  IPV de insumos del turno, que separa lo gastado al vender (Consumo) de lo gastado al preparar por
-  adelantado (Producción). Las preparaciones tienen además la columna <strong>Preparado</strong>: lo que
-  se hizo de ellas en el turno.</li>
+  <li><strong>Cierre de caja:</strong> el IPV trae los platos con su columna HECHO y, debajo, plegados,
+  los ingredientes del turno: lo que entró, lo HECHO (en las preparaciones), las bajas, lo GASTADO por la
+  cocina y los conteos.</li>
   <li><strong>Panel:</strong> la alerta <em>Insumos por acabarse</em>.</li>
-  <li><strong>Reportes › Insumos:</strong> entradas, consumo por ventas, producción, extracciones, conteos y existencia
-  de hoy, con el detalle de cada movimiento. También va en el reporte Completo.</li>
-  <li><strong>Reportes › Ganancia:</strong> las extracciones de insumos se restan junto con las mermas de
+  <li><strong>Reportes › Insumos:</strong> entradas, lo hecho, lo gastado en ventas y en producción, bajas,
+  conteos y saldo de hoy, con el detalle de cada movimiento. También va en el reporte Completo.</li>
+  <li><strong>Reportes › Ganancia:</strong> las bajas de insumos se restan junto con las de
   productos.</li>
   <li><strong>Combos:</strong> un combo puede llevar platos con ficha técnica; al venderse, gastan sus
   insumos.</li>
@@ -1194,8 +1224,8 @@ detalle, los cinco productos que más dejaron, y el inventario a costo.</p>
   <tr><td><strong>Combos</strong></td><td>Cuántos combos se vendieron, cuánto se cobró, cuánto habrían
   costado las cosas sueltas y el descuento dado.</td></tr>
   <tr><td><strong>Insumos</strong></td><td>Solo si tu negocio elabora lo que vende: por cada insumo,
-  cuánto entró, cuánto se gastó en lo vendido, cuánto salió en extracciones, qué corrigieron los conteos y
-  cuánto hay hoy, con el valor de las extracciones y de las diferencias. Debajo, cada entrada, extracción y conteo
+  cuánto entró, cuánto se gastó en lo vendido, cuánto salió en bajas, qué corrigieron los conteos y
+  cuánto hay hoy, con el valor de las bajas y de las diferencias. Debajo, cada entrada, baja y conteo
   con quién lo hizo.</td></tr>
   <tr><td><strong>Completo</strong></td><td>Todos juntos en un solo documento (combos, cuenta casa e
   insumos, solo si hubo movimiento).</td></tr>
@@ -1327,7 +1357,7 @@ recién con el botón de la pantalla, como siempre.</p>
 
 <h4>Un plato sale «Agotado» pero tengo de todo en la cocina</h4>
 <p>La app calcula cuántos platos alcanzan con los insumos que tiene anotados. Si llegó materia prima
-y no se registró, anótala en Insumos, en <em>Entró mercancía</em>; si lo anotado no es lo que hay,
+y no se registró, anótala en Operación › <em>Entrada de mercancía</em>; si lo anotado no es lo que hay,
 usa <em>Contar insumos</em>. Revisa también que la ficha técnica tenga bien puestas las cantidades.</p>
 
 <h4>Toco "Excel" y se abre una ventana preguntando con qué programa abrirlo</h4>
@@ -1410,13 +1440,9 @@ compartir el archivo de cierre de un equipo y leerlo en el otro.</p>
   <dd>Registrar los platos que se prepararon antes de venderlos. Descuenta los insumos en ese momento y
   deja las unidades hechas; al vender sale primero lo hecho, y lo que sobra pasa al día siguiente.</dd>
 
-  <dt>Merma</dt>
-  <dd>Lo que se pierde sin venderse: lo roto, vencido o echado a perder. Lleva motivo y se resta de la
-  ganancia al costo que tenía ese día.</dd>
-
-  <dt>Extracción</dt>
-  <dd>Lo que sale del almacén de insumos sin venderse: se echó a perder, se quemó, se usó para otra cosa.
-  Lleva motivo y se resta de la ganancia al costo que tenía ese día.</dd>
+  <dt>Baja (merma)</dt>
+  <dd>Lo que se pierde sin venderse, sea un producto o un insumo: lo roto, vencido, quemado o echado a
+  perder. Lleva motivo y se resta de la ganancia al costo que tenía ese día.</dd>
 
   <dt>Conteo de insumos</dt>
   <dd>Contar lo que hay en la cocina y corregir la existencia a lo contado. Va aparte del cierre de
@@ -1454,7 +1480,7 @@ compartir el archivo de cierre de un equipo y leerlo en el otro.</p>
 </dl>
 
 <footer>
-  <p><strong>Caishen 1.18</strong> — manual del 12 de diciembre de 2026. Cubre las versiones para
+  <p><strong>Caishen 1.19</strong> — manual del 12 de diciembre de 2026. Cubre las versiones para
   Windows y Android; el empaquetado para iPhone y iPad todavía no está disponible.</p>
   <p>Para imprimirlo o guardarlo como PDF: <em>Ctrl + P</em> y elige "Guardar como PDF".</p>
 </footer>
