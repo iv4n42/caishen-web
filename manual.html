@@ -87,7 +87,7 @@
   <div class="caja">
     <h1>Caishen</h1>
     <p>Manual completo — caja registradora para pymes</p>
-    <p>Versión 1.17 · 10 de diciembre de 2026</p>
+    <p>Versión 1.18 · 12 de diciembre de 2026</p>
   </div>
 </header>
 
@@ -354,6 +354,8 @@ de la tasa de cada moneda. Se escribe igual que la de cobro y, si la dejas vací
 <ul>
   <li>Solo la pones tú, el administrador. El cajero no la ve, y cuando él actualiza la tasa del día
     la tuya se conserva.</li>
+  <li>En la lista <strong>Vigentes</strong> se ve en su propia columna, <strong>VALORAR</strong>, al lado
+    de la de cobro: «520,00» resaltado si hay doble tasa, o «igual» si no.</li>
   <li><strong>No cambia nada del cobro ni del cierre:</strong> se sigue cobrando y dando el vuelto con
     la tasa de cobro, y la gaveta se cuenta igual.</li>
   <li>Cada cobro guarda las dos tasas de ese momento. El reporte de <strong>Ganancia</strong> muestra
@@ -462,7 +464,7 @@ producto, para no tener que mirar tarjeta por tarjeta. Con la caja abierta dice,
   del turno.</td></tr>
   <tr><td><strong>Vendido</strong></td><td>Lo vendido y cobrado en el turno.</td></tr>
   <tr><td><strong>Casa</strong></td><td>Lo entregado sin cobrar (cuenta casa, capítulo 7).</td></tr>
-  <tr><td><strong>Hay ahora</strong></td><td>Lo que queda. Un plato con ficha técnica o un combo dice
+  <tr><td><strong>Saldo</strong></td><td>Lo que queda. Un plato con ficha técnica o un combo dice
   «Alcanza para» tantos: lo que se puede hacer con lo que hay.</td></tr>
   <tr><td><strong>Estado</strong></td><td><em>Agotado</em> en rojo, <em>Por acabarse</em> en naranja
   (está en el stock mínimo o por debajo) y <em>Bien</em> en verde.</td></tr>
@@ -572,10 +574,21 @@ ticket</strong> (solo el administrador). Son del negocio: todas las cajas imprim
 centrados y, si un renglón no entra en el papel, se parte por los espacios. <em>Imprimir prueba</em>
 los incluye tal como estén escritos, aunque todavía no los hayas guardado.</p>
 
-<p>Para imprimirlo <strong>sin cobrar</strong> —el cliente que vuelve a pedirlo, el papel que se
+<p>Para <strong>reimprimirlo</strong> —el cliente que vuelve a pedirlo, el papel que se
 trabó— está el botón <em>Imprimir ticket</em> en <strong>Ventas del turno</strong>, sobre la venta
 que se elija. Funciona también sobre una venta anulada: el papel sale marcado "VENTA ANULADA" con su
 motivo, porque un ticket de una venta anulada no puede circular como comprobante válido.</p>
+
+<h3>Imprimir la cuenta antes de cobrar</h3>
+<p>Con impresora en el equipo, arriba del pedido aparece el botón <em>Imprimir cuenta</em>. Saca el
+ticket de lo que lleva el pedido <strong>sin cobrarlo</strong>: para que el cliente vea cuánto es antes
+de pagar, para llevarlo a la mesa o para dejarlo de referencia. Sirve igual en la venta de mostrador y en
+una cuenta abierta; en una cuenta el papel dice cuál es («Cuenta: Mesa 4»).</p>
+<p>No se registra nada: el pedido sigue igual en pantalla, el inventario no se toca y no aparece en
+Ventas del turno ni en el cierre. Se puede imprimir las veces que haga falta, y si después el cliente
+agrega algo, se vuelve a imprimir. El papel dice <strong>«CUENTA SIN COBRAR — No es comprobante de
+pago»</strong>, sin pagos ni vuelto, para que no circule como si estuviera pagado. El comprobante de verdad
+es el ticket que sale al cobrar.</p>
 
 <div class="bien">
   <strong>Que no imprima nunca impide cobrar</strong>
@@ -990,8 +1003,11 @@ que no se compra sino que se hace con otros insumos.</p>
   <li>En <strong>Insumos › Nuevo insumo</strong> créala con la unidad en que la mides: «Salsa de tomate»
     en kilogramos, «Masa de pizza» en unidades (una bola por pizza), «Arroz blanco» en kilogramos o en
     raciones. Costo y existencia se dejan en cero.</li>
-  <li>En <strong>Fichas técnicas</strong> toca <em>Preparaciones</em>, elígela y cárgale con qué se hace
-    y cuánto rinde la tanda: «2,5 kg de tomate, 0,1 L de aceite… rinde 2 kg».</li>
+  <li>En <strong>Fichas técnicas</strong> toca <em>Preparaciones</em>, elígela en el desplegable
+    <em>Convertir un insumo en preparación</em> y cárgale con qué se hace y cuánto rinde la tanda:
+    «2,5 kg de tomate, 0,1 L de aceite… rinde 2 kg». Pasa a ser preparación al tocar <em>Guardar ficha
+    técnica</em>. En la lista de la izquierda salen solo las preparaciones; tus demás insumos no
+    cambian.</li>
   <li>En la ficha del plato, ponla como un ingrediente más: «Salsa de tomate 150 g».</li>
 </ol>
 <ul>
@@ -1008,7 +1024,9 @@ que no se compra sino que se hace con otros insumos.</p>
     y dice por dónde se cierra.</li>
   <li>Lo que sobra queda como existencia de la preparación. Si se bota, se saca con
     <em>Extracción</em> en Insumos.</li>
-  <li>Guardar la ficha de una preparación sin ingredientes la vuelve un insumo normal, que se compra.</li>
+  <li>Si dejas de hacerla en la cocina, ábrela y toca <strong>Dejar de ser preparación</strong>: se borra
+    su ficha y vuelve a ser un insumo normal, que se compra, con lo que ya había hecho. El insumo no se
+    borra; eso se hace en Insumos, como con cualquier otro.</li>
 </ul>
 
 <h3>3. El día a día: entradas, extracciones y conteos</h3>
@@ -1436,7 +1454,7 @@ compartir el archivo de cierre de un equipo y leerlo en el otro.</p>
 </dl>
 
 <footer>
-  <p><strong>Caishen 1.17</strong> — manual del 10 de diciembre de 2026. Cubre las versiones para
+  <p><strong>Caishen 1.18</strong> — manual del 12 de diciembre de 2026. Cubre las versiones para
   Windows y Android; el empaquetado para iPhone y iPad todavía no está disponible.</p>
   <p>Para imprimirlo o guardarlo como PDF: <em>Ctrl + P</em> y elige "Guardar como PDF".</p>
 </footer>

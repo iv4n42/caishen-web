@@ -356,7 +356,7 @@
   <!-- ===================== DESCARGAS ===================== -->
   <section id="descargar" class="sobre-blanco">
     <div class="envoltura">
-      <h2 class="titulo-seccion">Descargar Caishen 1.17</h2>
+      <h2 class="titulo-seccion">Descargar Caishen 1.18</h2>
       <p class="entrada">Baja el instalador de tu equipo. Si ya tienes Caishen, instala encima: tus datos y tu licencia se conservan.</p>
 
       <div class="rejilla dos">
@@ -366,11 +366,11 @@
             <div><h3>Windows</h3><span>PC o laptop</span></div>
           </div>
           <ul class="datos">
-            <li><b>Archivo:</b> Instalar-Caishen-1.17.exe</li>
+            <li><b>Archivo:</b> Instalar-Caishen-1.18.exe</li>
             <li><b>Tamaño:</b> 88 MB</li>
             <li><b>Requiere:</b> Windows 10 o 11 de 64 bits</li>
           </ul>
-          <a class="boton boton-laca" href="https://github.com/iv4n42/caishen-web/releases/download/v1.17/Instalar-Caishen-1.17.exe"><svg><use href="#i-bajar"/></svg>Descargar para Windows</a>
+          <a class="boton boton-laca" href="https://github.com/iv4n42/caishen-web/releases/download/v1.18/Instalar-Caishen-1.18.exe"><svg><use href="#i-bajar"/></svg>Descargar para Windows</a>
           <details>
             <summary>Cómo instalar</summary>
             <ol class="pasos">
@@ -378,7 +378,7 @@
               <li>Si Windows dice «Windows protegió su PC», toca <b>Más información</b> y luego <b>Ejecutar de todas formas</b>. Sale porque el instalador es nuevo y Windows todavía no lo conoce.</li>
               <li>Sigue los pasos del instalador. Al final, Caishen queda en el menú Inicio y en el Escritorio.</li>
             </ol>
-            <p class="huella" title="Para comprobar que el archivo llegó entero">SHA-256: e4da8071f0245b7d896171d2087094cb45476ab6cecc6b0c2489140d7af7c931</p>
+            <p class="huella" title="Para comprobar que el archivo llegó entero">SHA-256: 9a9c806ec2479d90d537abd08fb85b1db910bc5e4b1eade05c09a3bcf46fffe9</p>
           </details>
         </div>
 
@@ -388,11 +388,11 @@
             <div><h3>Android</h3><span>Tablet de 10" o más, en horizontal</span></div>
           </div>
           <ul class="datos">
-            <li><b>Archivo:</b> Caishen-1.17.apk</li>
+            <li><b>Archivo:</b> Caishen-1.18.apk</li>
             <li><b>Tamaño:</b> 55 MB</li>
             <li><b>Requiere:</b> tablet Android (no funciona en teléfonos)</li>
           </ul>
-          <a class="boton boton-laca" href="https://github.com/iv4n42/caishen-web/releases/download/v1.17/Caishen-1.17.apk"><svg><use href="#i-bajar"/></svg>Descargar para Android</a>
+          <a class="boton boton-laca" href="https://github.com/iv4n42/caishen-web/releases/download/v1.18/Caishen-1.18.apk"><svg><use href="#i-bajar"/></svg>Descargar para Android</a>
           <details>
             <summary>Cómo instalar</summary>
             <ol class="pasos">
@@ -400,7 +400,7 @@
               <li>Si Android pide permiso para instalar apps de este origen, actívalo y vuelve atrás.</li>
               <li>Toca <b>Instalar</b>. Caishen aparece con el ícono de la moneda.</li>
             </ol>
-            <p class="huella" title="Para comprobar que el archivo llegó entero">SHA-256: 442cf691fb019f119d3685fd5f86fc323074668df3701b44692423c885574b21</p>
+            <p class="huella" title="Para comprobar que el archivo llegó entero">SHA-256: 0a69b9c25eee44abc3d0fc7db443c5ab7b2fe1200c91a2da9365e77cd81a77c9</p>
           </details>
         </div>
       </div>
@@ -418,19 +418,31 @@
       <!-- Solo lo que le interesa al cliente. Lo interno (seguridad, licencias, cómo está hecho por
            dentro) va en una línea: «Ajustes internos». Cuando salga una versión nueva, la «Actual» pasa a Versiones anteriores. -->
       <div class="version">
-        <h3>Caishen 1.17 <span class="etiqueta">Actual</span></h3>
-        <time datetime="2026-12-10">10 de diciembre de 2026</time>
+        <h3>Caishen 1.18 <span class="etiqueta">Actual</span></h3>
+        <time datetime="2026-12-12">12 de diciembre de 2026</time>
         <ul>
-          <li><b>Guarniciones incluidas:</b> marca un plato fuerte como «Incluye guarniciones» y sus acompañantes (el arroz, la ensalada, las papas) como «Se sirve como guarnición». En la venta, tocas el plato y le eliges sus guarniciones: no se cobran aparte, pero se descuentan del inventario y su costo cuenta en la ganancia del plato. Salen en el ticket, el cierre de caja y los reportes.</li>
-          <li><b>Preparaciones:</b> la salsa, la masa o el sofrito se cargan como ingredientes con su propia ficha técnica, se hacen en Producción y se usan dentro de las fichas de los platos. Si no hay hecho, se prepara al momento con sus ingredientes, y el costo de cada plato lo tiene en cuenta.</li>
-          <li><b>Producción</b> también está en Administración, junto a Fichas técnicas.</li>
-          <li>En las tablas de Productos e Insumos te mueves con el teclado, como en una hoja de cálculo: flechas, Tab y Espacio para marcar.</li>
-          <li>En Configuración puedes quitar de la lista las impresoras que no usas.</li>
+          <li><b>Imprimir la cuenta sin cobrar:</b> en Venta, el botón «Imprimir cuenta» saca el ticket del pedido para mostrárselo al cliente o llevarlo a la mesa antes de pagar. No registra ninguna venta, y el papel dice «Cuenta sin cobrar — No es comprobante de pago».</li>
+          <li><b>Preparaciones más claras:</b> en Fichas técnicas › Preparaciones salen solo tus preparaciones. Para crear una, eliges el insumo en «Convertir un insumo en preparación»; si dejas de hacerla, el botón «Dejar de ser preparación» la vuelve un insumo normal. Tus demás insumos no cambian.</li>
+          <li>Al <b>editar un producto</b> ya puedes cambiarle el nombre.</li>
+          <li>En Tasas de cambio, la lista de monedas muestra la <b>tasa para valorar</b> en su propia columna.</li>
+          <li>En Windows, las tablas de Productos e Insumos muestran la moneda completa, y la existencia se llama <b>Saldo</b>.</li>
+          <li>En el ticket, las guarniciones salen debajo de su plato, con sangría.</li>
         </ul>
       </div>
 
       <details>
         <summary>Versiones anteriores</summary>
+        <div class="version">
+          <h3>Caishen 1.17</h3>
+          <time datetime="2026-12-10">10 de diciembre de 2026</time>
+          <ul>
+            <li><b>Guarniciones incluidas:</b> marca un plato fuerte como «Incluye guarniciones» y sus acompañantes (el arroz, la ensalada, las papas) como «Se sirve como guarnición». En la venta, tocas el plato y le eliges sus guarniciones: no se cobran aparte, pero se descuentan del inventario y su costo cuenta en la ganancia del plato. Salen en el ticket, el cierre de caja y los reportes.</li>
+            <li><b>Preparaciones:</b> la salsa, la masa o el sofrito se cargan como ingredientes con su propia ficha técnica, se hacen en Producción y se usan dentro de las fichas de los platos. Si no hay hecho, se prepara al momento con sus ingredientes, y el costo de cada plato lo tiene en cuenta.</li>
+            <li><b>Producción</b> también está en Administración, junto a Fichas técnicas.</li>
+            <li>En las tablas de Productos e Insumos te mueves con el teclado, como en una hoja de cálculo: flechas, Tab y Espacio para marcar.</li>
+            <li>En Configuración puedes quitar de la lista las impresoras que no usas.</li>
+          </ul>
+        </div>
         <div class="version">
           <h3>Caishen 1.16</h3>
           <time datetime="2026-12-09">9 de diciembre de 2026</time>
