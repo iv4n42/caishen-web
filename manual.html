@@ -87,7 +87,7 @@
   <div class="caja">
     <h1>Caishen</h1>
     <p>Manual completo — caja registradora para pymes</p>
-    <p>Versión 1.19 · 12 de diciembre de 2026</p>
+    <p>Versión 1.20 · 21 de diciembre de 2026</p>
   </div>
 </header>
 
@@ -564,8 +564,8 @@ panel de cobro hay una casilla <strong>Imprimir el ticket</strong>, marcada de e
 saltarlo en una venta suelta: el cliente que no lo quiere, el rollo que se está acabando. Se vuelve
 a marcar sola en la venta siguiente — desmarcarla es una excepción, no un cambio de criterio.</p>
 
-<p>El ticket lleva el nombre del negocio, la fecha y hora, quién atendió, el número corto de la
-venta, los productos con cantidad y precio unitario, el total, <strong>cada tramo de pago con su
+<p>El ticket lleva el nombre del negocio, el <strong>número de la venta</strong> («n.º 34»: el mismo
+que se ve en Ventas del turno, en el cierre y en los reportes), la fecha y hora, quién atendió, los productos con cantidad y precio unitario, el total, <strong>cada tramo de pago con su
 moneda y su medio</strong>, y el vuelto si lo hubo.</p>
 
 <p id="textos-ticket">Debajo del nombre puede ir un <strong>eslogan</strong> (un lema, la dirección, un
@@ -728,6 +728,13 @@ caja</em> termina el turno.</p>
 <p>Si dice <strong>"Salieron X CUP más de los que entraron"</strong>, no es un error de conteo: se
 dieron vueltos en CUP sin que ese dinero estuviera declarado en la caja. Registra en
 <em>Movimiento</em> una entrada por ese dinero y vuelve a comprobar.</p>
+
+<p id="vueltos-para-revisar">Si el cierre no cuadra, debajo de la diferencia aparecen los
+<strong>Vueltos para revisar</strong> del turno: las ventas donde el vuelto se dio en otra moneda (USD y
+CUP, por ejemplo) o donde quedó una fracción sin dar porque ningún billete la cubría. Son los vueltos
+donde más fácil se cuela un error de cuenta. Si la diferencia se parece a alguno, empieza por ahí: cada
+uno dice su número, el total, lo recibido, el vuelto dado y el que correspondía. Es una pista, no una
+prueba: la diferencia puede venir de otro lado.</p>
 
 <div class="peligro">
   <strong>Un turno no se cierra descuadrado por descuido</strong>
@@ -1239,6 +1246,16 @@ detalle, los cinco productos que más dejaron, y el inventario a costo.</p>
   stock no guarda historia.
 </div>
 
+<h3>Un turno o un cajero</h3>
+<p>Debajo de las fechas está <strong>Turno</strong>: la lista de los turnos de esas fechas, con su
+cajero («19/11 14:02 – 20/12 22:59 · Marta»). Si eliges uno, el reporte toma solo lo de ese turno, de
+la apertura al cierre, aunque las fechas digan otra cosa. Así un turno que empezó un día y terminó el
+siguiente no se mezcla con los demás.</p>
+<p>En Ventas, Productos, Movimientos de caja, Combos y Cuenta casa aparece además
+<strong>Cajero</strong>, para ver solo lo de una persona. El turno y el cajero elegidos se anotan en el
+título del Excel y del PDF. En Movimientos de caja, cada cobro y cada vuelto dice de qué venta es
+(«Venta n.º 34»).</p>
+
 <h3>Exportar</h3>
 <p>Dos botones: <strong>Excel</strong> y <strong>PDF</strong>.</p>
 <ul>
@@ -1287,8 +1304,8 @@ turno queda cerrado igual</strong> y la app te avisa. El respaldo se puede regen
 <p>Los cierres que no cuadraron se pintan distinto: son los únicos que alguien tiene que leer de
 verdad. Arriba aparece cuántos hay para revisar.</p>
 
-<p>Con un cierre elegido puedes sacar su <strong>PDF</strong> (para leerlo, imprimirlo o mandarlo
-por WhatsApp), <strong>Compartir el respaldo</strong> (el archivo para importar en otra caja),
+<p>Con un cierre elegido puedes ver sus <strong>Ventas del turno</strong> (abajo), sacar su
+<strong>PDF</strong> (para leerlo, imprimirlo o mandarlo por WhatsApp), <strong>Compartir el respaldo</strong> (el archivo para importar en otra caja),
 <strong>Volver a guardar</strong> el respaldo si falta, o <strong>Ver la carpeta</strong>.</p>
 
 <div class="nota">
@@ -1298,6 +1315,39 @@ por WhatsApp), <strong>Compartir el respaldo</strong> (el archivo para importar 
   algunos programas (Adobe, por ejemplo) dicen que está dañado. No lo está. Por eso en Windows el
   botón del respaldo te muestra la carpeta con el archivo seleccionado en vez de abrirlo.
   El PDF se puede sacar también al terminar el cierre, con <em>Ver el cierre en PDF</em>.
+</div>
+
+<h3 id="diario-turno">Las ventas de un turno cerrado</h3>
+<p>Elige un cierre y toca <strong>Ventas del turno</strong>: sale cada venta de ese turno, y solo de
+ese, en el orden en que se hicieron. Lo ve solo el administrador. Por cada una: su número, la hora,
+quién cobró, el total, <strong>lo recibido</strong> (moneda por moneda) y <strong>el vuelto dado</strong>.
+Las anuladas y las de cuenta casa dicen que lo son, con su motivo.</p>
+<ul>
+  <li>El buscador encuentra por número («34»), por hora («15:40»), por importe, por cajero o por
+  producto.</li>
+  <li><em>Solo vueltos para revisar</em> deja nada más los <a href="#vueltos-para-revisar">vueltos en
+  otra moneda o con una fracción sin dar</a>, que van resaltados.</li>
+  <li>Al tocar una venta, a la derecha se ve completa: productos, total, lo recibido (y cuánto es en la
+  moneda base si se pagó en otra), el vuelto dado y el que <strong>le tocaba</strong>.</li>
+</ul>
+
+<div class="bien">
+  <strong>Cuando un cliente reclama el vuelto</strong>
+  1) Busca la venta por el número de su ticket. 2) Mira si el vuelto dado es el que le tocaba: si no,
+  el error ya estaba al cobrar. 3) Si en la app estaba bien, mira la diferencia del cierre de ese turno
+  en esa moneda: si <em>sobró</em> justo lo que reclama, se le dio de menos; si el cierre cuadró, ese
+  dinero no quedó en la caja.
+</div>
+
+<p>El <strong>PDF del cierre</strong> trae siempre la tabla de vueltos para revisar, si hubo alguno. Si
+además quieres cada venta en el PDF, enciende en Administración › Configuración la casilla
+<strong>Poner el detalle de ventas en el PDF del cierre</strong>. Viene apagada: en un día movido son
+varias páginas más, y el detalle se ve igual aquí.</p>
+
+<div class="nota">
+  <strong>Las ventas de antes de esta función</strong>
+  Al actualizar, las ventas viejas se numeran solas por fecha. El vuelto que les tocaba se calcula con
+  lo que quedó guardado de cada venta, así que también se ven en este listado.
 </div>
 
 <div class="nota">
@@ -1480,7 +1530,7 @@ compartir el archivo de cierre de un equipo y leerlo en el otro.</p>
 </dl>
 
 <footer>
-  <p><strong>Caishen 1.19</strong> — manual del 12 de diciembre de 2026. Cubre las versiones para
+  <p><strong>Caishen 1.20</strong> — manual del 21 de diciembre de 2026. Cubre las versiones para
   Windows y Android; el empaquetado para iPhone y iPad todavía no está disponible.</p>
   <p>Para imprimirlo o guardarlo como PDF: <em>Ctrl + P</em> y elige "Guardar como PDF".</p>
 </footer>

@@ -264,7 +264,7 @@
         <div class="tarjeta">
           <div class="icono"><svg><use href="#i-cierre"/></svg></div>
           <h3>Cierre que cuadra</h3>
-          <p>Al cerrar el turno cuentas la gaveta y Caishen te dice qué falta o qué sobra en cada moneda. El cierre sale en PDF, listo para mandar por WhatsApp.</p>
+          <p>Al cerrar el turno cuentas la gaveta y Caishen te dice qué falta o qué sobra en cada moneda. El cierre sale en PDF, listo para mandar por WhatsApp, y cada venta del turno queda numerada para revisarla después.</p>
         </div>
         <div class="tarjeta">
           <div class="icono"><svg><use href="#i-inventario"/></svg></div>
@@ -356,7 +356,7 @@
   <!-- ===================== DESCARGAS ===================== -->
   <section id="descargar" class="sobre-blanco">
     <div class="envoltura">
-      <h2 class="titulo-seccion">Descargar Caishen 1.19</h2>
+      <h2 class="titulo-seccion">Descargar Caishen 1.20</h2>
       <p class="entrada">Baja el instalador de tu equipo. Si ya tienes Caishen, instala encima: tus datos y tu licencia se conservan.</p>
 
       <div class="rejilla dos">
@@ -366,11 +366,11 @@
             <div><h3>Windows</h3><span>PC o laptop</span></div>
           </div>
           <ul class="datos">
-            <li><b>Archivo:</b> Instalar-Caishen-1.19.exe</li>
+            <li><b>Archivo:</b> Instalar-Caishen-1.20.exe</li>
             <li><b>Tamaño:</b> 88 MB</li>
             <li><b>Requiere:</b> Windows 10 o 11 de 64 bits</li>
           </ul>
-          <a class="boton boton-laca" href="https://github.com/iv4n42/caishen-web/releases/download/v1.19/Instalar-Caishen-1.19.exe"><svg><use href="#i-bajar"/></svg>Descargar para Windows</a>
+          <a class="boton boton-laca" href="https://github.com/iv4n42/caishen-web/releases/download/v1.20/Instalar-Caishen-1.20.exe"><svg><use href="#i-bajar"/></svg>Descargar para Windows</a>
           <details>
             <summary>Cómo instalar</summary>
             <ol class="pasos">
@@ -378,7 +378,7 @@
               <li>Si Windows dice «Windows protegió su PC», toca <b>Más información</b> y luego <b>Ejecutar de todas formas</b>. Sale porque el instalador es nuevo y Windows todavía no lo conoce.</li>
               <li>Sigue los pasos del instalador. Al final, Caishen queda en el menú Inicio y en el Escritorio.</li>
             </ol>
-            <p class="huella" title="Para comprobar que el archivo llegó entero">SHA-256: 1b152f3fdadf13c532b22c593f0c0d37a2db5aabb573100e2dba8631ec2598b2</p>
+            <p class="huella" title="Para comprobar que el archivo llegó entero">SHA-256: cc0b7656399e4c2a2f4808c0c74734339fd645686f6c0f698bd7e3100408ec32</p>
           </details>
         </div>
 
@@ -388,11 +388,11 @@
             <div><h3>Android</h3><span>Tablet de 10" o más, en horizontal</span></div>
           </div>
           <ul class="datos">
-            <li><b>Archivo:</b> Caishen-1.19.apk</li>
+            <li><b>Archivo:</b> Caishen-1.20.apk</li>
             <li><b>Tamaño:</b> 55 MB</li>
             <li><b>Requiere:</b> tablet Android (no funciona en teléfonos)</li>
           </ul>
-          <a class="boton boton-laca" href="https://github.com/iv4n42/caishen-web/releases/download/v1.19/Caishen-1.19.apk"><svg><use href="#i-bajar"/></svg>Descargar para Android</a>
+          <a class="boton boton-laca" href="https://github.com/iv4n42/caishen-web/releases/download/v1.20/Caishen-1.20.apk"><svg><use href="#i-bajar"/></svg>Descargar para Android</a>
           <details>
             <summary>Cómo instalar</summary>
             <ol class="pasos">
@@ -400,7 +400,7 @@
               <li>Si Android pide permiso para instalar apps de este origen, actívalo y vuelve atrás.</li>
               <li>Toca <b>Instalar</b>. Caishen aparece con el ícono de la moneda.</li>
             </ol>
-            <p class="huella" title="Para comprobar que el archivo llegó entero">SHA-256: 953d33cd0e19458ca75409c003e426462958174c86776f9e097d61c84d7cbf35</p>
+            <p class="huella" title="Para comprobar que el archivo llegó entero">SHA-256: 5f7e9d0476b12d14bebbdf4547c072976075d26f5f446444ca93f8bde7ede7e9</p>
           </details>
         </div>
       </div>
@@ -418,21 +418,33 @@
       <!-- Solo lo que le interesa al cliente. Lo interno (seguridad, licencias, cómo está hecho por
            dentro) va en una línea: «Ajustes internos». Cuando salga una versión nueva, la «Actual» pasa a Versiones anteriores. -->
       <div class="version">
-        <h3>Caishen 1.19 <span class="etiqueta">Actual</span></h3>
-        <time datetime="2026-12-12">12 de diciembre de 2026</time>
+        <h3>Caishen 1.20 <span class="etiqueta">Actual</span></h3>
+        <time datetime="2026-12-21">21 de diciembre de 2026</time>
         <ul>
-          <li><b>Cocina más simple:</b> cada producto e insumo pregunta «¿Lo compras o lo haces en la cocina?». Si lo haces, su ficha técnica se carga ahí mismo, sin ir a otra pantalla.</li>
-          <li><b>Una palabra para cada cosa:</b> Entrada (lo que llega), Baja (lo que se pierde sin venderse), Conteo (corregir a lo que hay), Hecho (lo que preparó la cocina) y Gastado (lo que usó). Igual en las pantallas, el cierre y los reportes.</li>
-          <li><b>Los ingredientes entran y salen por Entrada y Baja de mercancía</b>, igual que los productos. El cajero también puede, y tú le das el visto bueno desde Insumos.</li>
-          <li>En Productos, botones <b>Entrada</b> y <b>Baja</b>, y un <b>Conteo</b>: escribes cuántos hay y la app anota la diferencia.</li>
-          <li>En el cierre de caja, los ingredientes del turno van plegados: los abres solo si los quieres mirar.</li>
-          <li>Arreglado: volver a guardar la ficha de un plato ya no borra los platos que estaban hechos.</li>
-          <li>En Tasas de cambio, la lista de monedas ya no se corta en pantallas pequeñas.</li>
+          <li><b>Cada venta lleva un número</b> (n.º 34) en el ticket, en Ventas del turno y en los reportes. Si un cliente reclama, lo buscas por ese número. Las ventas de antes se numeran solas, por fecha.</li>
+          <li><b>Las ventas de un turno cerrado:</b> en Administración › Cierres eliges un cierre y tocas «Ventas del turno». Ves cada venta con lo que pagó el cliente, el vuelto que se dio y el que le tocaba, y la buscas por número, hora, importe, cajero o producto.</li>
+          <li><b>Vueltos para revisar:</b> los vueltos dados en otra moneda o que dejaron una fracción sin dar salen resaltados en esa lista, en Cerrar caja cuando la caja no cuadra y en el PDF del cierre. Te dicen por dónde empezar a buscar.</li>
+          <li><b>Reportes de un turno o de un cajero:</b> puedes pedir un reporte solo de un turno, aunque haya empezado un día y terminado otro, o solo de un cajero.</li>
+          <li>En Configuración, una casilla para poner cada venta en el PDF del cierre. Viene apagada.</li>
+          <li>En el ticket, la venta sale con su número en una sola línea.</li>
         </ul>
       </div>
 
       <details>
         <summary>Versiones anteriores</summary>
+        <div class="version">
+          <h3>Caishen 1.19</h3>
+          <time datetime="2026-12-12">12 de diciembre de 2026</time>
+          <ul>
+            <li><b>Cocina más simple:</b> cada producto e insumo pregunta «¿Lo compras o lo haces en la cocina?». Si lo haces, su ficha técnica se carga ahí mismo, sin ir a otra pantalla.</li>
+            <li><b>Una palabra para cada cosa:</b> Entrada (lo que llega), Baja (lo que se pierde sin venderse), Conteo (corregir a lo que hay), Hecho (lo que preparó la cocina) y Gastado (lo que usó). Igual en las pantallas, el cierre y los reportes.</li>
+            <li><b>Los ingredientes entran y salen por Entrada y Baja de mercancía</b>, igual que los productos. El cajero también puede, y tú le das el visto bueno desde Insumos.</li>
+            <li>En Productos, botones <b>Entrada</b> y <b>Baja</b>, y un <b>Conteo</b>: escribes cuántos hay y la app anota la diferencia.</li>
+            <li>En el cierre de caja, los ingredientes del turno van plegados: los abres solo si los quieres mirar.</li>
+            <li>Arreglado: volver a guardar la ficha de un plato ya no borra los platos que estaban hechos.</li>
+            <li>En Tasas de cambio, la lista de monedas ya no se corta en pantallas pequeñas.</li>
+          </ul>
+        </div>
         <div class="version">
           <h3>Caishen 1.18</h3>
           <time datetime="2026-12-12">12 de diciembre de 2026</time>
