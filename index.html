@@ -289,7 +289,7 @@
         <div class="tarjeta">
           <div class="icono"><svg><use href="#i-ticket"/></svg></div>
           <h3>Tickets impresos</h3>
-          <p>Imprime el ticket al cobrar en una impresora térmica de 58 u 80 mm. Es opcional: sin impresora, Caishen funciona igual.</p>
+          <p>Imprime el ticket al cobrar en una impresora térmica de 58 u 80 mm, con el logo de tu negocio. Es opcional: sin impresora, Caishen funciona igual.</p>
         </div>
         <div class="tarjeta">
           <div class="icono"><svg><use href="#i-equipos"/></svg></div>
@@ -356,7 +356,7 @@
   <!-- ===================== DESCARGAS ===================== -->
   <section id="descargar" class="sobre-blanco">
     <div class="envoltura">
-      <h2 class="titulo-seccion">Descargar Caishen 1.20</h2>
+      <h2 class="titulo-seccion">Descargar Caishen 1.21</h2>
       <p class="entrada">Baja el instalador de tu equipo. Si ya tienes Caishen, instala encima: tus datos y tu licencia se conservan.</p>
 
       <div class="rejilla dos">
@@ -366,11 +366,11 @@
             <div><h3>Windows</h3><span>PC o laptop</span></div>
           </div>
           <ul class="datos">
-            <li><b>Archivo:</b> Instalar-Caishen-1.20.exe</li>
+            <li><b>Archivo:</b> Instalar-Caishen-1.21.exe</li>
             <li><b>Tamaño:</b> 88 MB</li>
             <li><b>Requiere:</b> Windows 10 o 11 de 64 bits</li>
           </ul>
-          <a class="boton boton-laca" href="https://github.com/iv4n42/caishen-web/releases/download/v1.20/Instalar-Caishen-1.20.exe"><svg><use href="#i-bajar"/></svg>Descargar para Windows</a>
+          <a class="boton boton-laca" href="https://github.com/iv4n42/caishen-web/releases/download/v1.21/Instalar-Caishen-1.21.exe"><svg><use href="#i-bajar"/></svg>Descargar para Windows</a>
           <details>
             <summary>Cómo instalar</summary>
             <ol class="pasos">
@@ -378,7 +378,7 @@
               <li>Si Windows dice «Windows protegió su PC», toca <b>Más información</b> y luego <b>Ejecutar de todas formas</b>. Sale porque el instalador es nuevo y Windows todavía no lo conoce.</li>
               <li>Sigue los pasos del instalador. Al final, Caishen queda en el menú Inicio y en el Escritorio.</li>
             </ol>
-            <p class="huella" title="Para comprobar que el archivo llegó entero">SHA-256: cc0b7656399e4c2a2f4808c0c74734339fd645686f6c0f698bd7e3100408ec32</p>
+            <p class="huella" title="Para comprobar que el archivo llegó entero">SHA-256: bbd9e9055540e50505e740ba65bb566dd9875816076dd70ce250525e79b4b777</p>
           </details>
         </div>
 
@@ -388,11 +388,11 @@
             <div><h3>Android</h3><span>Tablet de 10" o más, en horizontal</span></div>
           </div>
           <ul class="datos">
-            <li><b>Archivo:</b> Caishen-1.20.apk</li>
+            <li><b>Archivo:</b> Caishen-1.21.apk</li>
             <li><b>Tamaño:</b> 55 MB</li>
             <li><b>Requiere:</b> tablet Android (no funciona en teléfonos)</li>
           </ul>
-          <a class="boton boton-laca" href="https://github.com/iv4n42/caishen-web/releases/download/v1.20/Caishen-1.20.apk"><svg><use href="#i-bajar"/></svg>Descargar para Android</a>
+          <a class="boton boton-laca" href="https://github.com/iv4n42/caishen-web/releases/download/v1.21/Caishen-1.21.apk"><svg><use href="#i-bajar"/></svg>Descargar para Android</a>
           <details>
             <summary>Cómo instalar</summary>
             <ol class="pasos">
@@ -400,7 +400,7 @@
               <li>Si Android pide permiso para instalar apps de este origen, actívalo y vuelve atrás.</li>
               <li>Toca <b>Instalar</b>. Caishen aparece con el ícono de la moneda.</li>
             </ol>
-            <p class="huella" title="Para comprobar que el archivo llegó entero">SHA-256: 5f7e9d0476b12d14bebbdf4547c072976075d26f5f446444ca93f8bde7ede7e9</p>
+            <p class="huella" title="Para comprobar que el archivo llegó entero">SHA-256: bfa8f54f4a94e2dcabb2cfa1a8eb33e2863d18a2bc88c10f09cf2f69c7788e68</p>
           </details>
         </div>
       </div>
@@ -418,20 +418,29 @@
       <!-- Solo lo que le interesa al cliente. Lo interno (seguridad, licencias, cómo está hecho por
            dentro) va en una línea: «Ajustes internos». Cuando salga una versión nueva, la «Actual» pasa a Versiones anteriores. -->
       <div class="version">
-        <h3>Caishen 1.20 <span class="etiqueta">Actual</span></h3>
-        <time datetime="2026-12-21">21 de diciembre de 2026</time>
+        <h3>Caishen 1.21 <span class="etiqueta">Actual</span></h3>
+        <time datetime="2026-12-22">22 de diciembre de 2026</time>
         <ul>
-          <li><b>Cada venta lleva un número</b> (n.º 34) en el ticket, en Ventas del turno y en los reportes. Si un cliente reclama, lo buscas por ese número. Las ventas de antes se numeran solas, por fecha.</li>
-          <li><b>Las ventas de un turno cerrado:</b> en Administración › Cierres eliges un cierre y tocas «Ventas del turno». Ves cada venta con lo que pagó el cliente, el vuelto que se dio y el que le tocaba, y la buscas por número, hora, importe, cajero o producto.</li>
-          <li><b>Vueltos para revisar:</b> los vueltos dados en otra moneda o que dejaron una fracción sin dar salen resaltados en esa lista, en Cerrar caja cuando la caja no cuadra y en el PDF del cierre. Te dicen por dónde empezar a buscar.</li>
-          <li><b>Reportes de un turno o de un cajero:</b> puedes pedir un reporte solo de un turno, aunque haya empezado un día y terminado otro, o solo de un cajero.</li>
-          <li>En Configuración, una casilla para poner cada venta en el PDF del cierre. Viene apagada.</li>
-          <li>En el ticket, la venta sale con su número en una sola línea.</li>
+          <li><b>El logo de tu negocio en el ticket:</b> lo eliges en Configuración › Logo y textos del ticket y ves cómo queda antes de imprimir. Hay tres tamaños y dos estilos: uno para logos y otro para fotos.</li>
+          <li><b>El manual dentro de la app:</b> en el menú, toca «Ayuda». Funciona sin internet y lo puede abrir cualquier usuario.</li>
+          <li><b>Todo por orden alfabético:</b> los productos y los insumos salen de la A a la Z en Venta y en las demás listas, para encontrarlos más rápido.</li>
         </ul>
       </div>
 
       <details>
         <summary>Versiones anteriores</summary>
+        <div class="version">
+          <h3>Caishen 1.20</h3>
+          <time datetime="2026-12-21">21 de diciembre de 2026</time>
+          <ul>
+            <li><b>Cada venta lleva un número</b> (n.º 34) en el ticket, en Ventas del turno y en los reportes. Si un cliente reclama, lo buscas por ese número. Las ventas de antes se numeran solas, por fecha.</li>
+            <li><b>Las ventas de un turno cerrado:</b> en Administración › Cierres eliges un cierre y tocas «Ventas del turno». Ves cada venta con lo que pagó el cliente, el vuelto que se dio y el que le tocaba, y la buscas por número, hora, importe, cajero o producto.</li>
+            <li><b>Vueltos para revisar:</b> los vueltos dados en otra moneda o que dejaron una fracción sin dar salen resaltados en esa lista, en Cerrar caja cuando la caja no cuadra y en el PDF del cierre. Te dicen por dónde empezar a buscar.</li>
+            <li><b>Reportes de un turno o de un cajero:</b> puedes pedir un reporte solo de un turno, aunque haya empezado un día y terminado otro, o solo de un cajero.</li>
+            <li>En Configuración, una casilla para poner cada venta en el PDF del cierre. Viene apagada.</li>
+            <li>En el ticket, la venta sale con su número en una sola línea.</li>
+          </ul>
+        </div>
         <div class="version">
           <h3>Caishen 1.19</h3>
           <time datetime="2026-12-12">12 de diciembre de 2026</time>

@@ -71,6 +71,17 @@
   .glosario dt{font-weight:600; margin-top:.9rem}
   .glosario dd{margin:.1rem 0 0 0; color:var(--tinta-suave)}
   footer{border-top:1px solid var(--borde); margin-top:3rem; padding-top:1.2rem; color:var(--tinta-suave); font-size:.88rem}
+  /* Dentro de la app, en modo oscuro: la pantalla Ayuda le pone esta clase a la página. */
+  html.oscuro{
+    color-scheme:dark;
+    --tinta:#F0E8E0; --tinta-suave:#B5A79C; --papel:#1A1412; --papel-alt:#231B18;
+    --borde:#3A2E29; --marca:#E6B85C; --marca-suave:#2E2416;
+    --alerta:#F29A5A; --alerta-fondo:#3A2214; --peligro:#FF8A7E; --peligro-fondo:#3A1A18;
+    --ok:#4CC38A; --ok-fondo:#12301F;
+  }
+  html.oscuro header.portada{background:#6B3A2E}
+  html.oscuro .pasos>li::before{color:#1A1412}
+  main a{color:var(--marca)}
   @media print{
     header.portada{background:none; color:var(--tinta); border-bottom:3px solid var(--marca)}
     .beta{background:var(--alerta-fondo); color:var(--alerta)}
@@ -87,7 +98,7 @@
   <div class="caja">
     <h1>Caishen</h1>
     <p>Manual completo — caja registradora para pymes</p>
-    <p>Versión 1.20 · 21 de diciembre de 2026</p>
+    <p>Versión 1.21 · 22 de diciembre de 2026</p>
   </div>
 </header>
 
@@ -98,6 +109,7 @@
   No hace falta leerlo entero. Si vas a usar la app por primera vez, lee del capítulo 1 al 5 y con
   eso ya puedes vender. El resto está para consultar cuando te haga falta. El capítulo 15 responde
   las preguntas que más se repiten, y el 16 es el glosario.
+  Este manual está también dentro de la app, sin internet: menú › <strong>Ayuda</strong>.
 </div>
 
 <nav class="indice">
@@ -440,11 +452,12 @@ carrito a la derecha.</p>
 <h3>Armar el carrito</h3>
 <ul>
   <li><strong>Busca</strong> escribiendo el nombre en el campo de arriba. El cursor ya está ahí
-  cuando entrás a la pantalla, así que puedes teclear (o pasar un lector de código de barras) sin
+  cuando entras a la pantalla, así que puedes teclear (o pasar un lector de código de barras) sin
   hacer clic.</li>
   <li><strong>Toca el producto</strong> en el catálogo para agregarlo.</li>
   <li><strong>Los grupos</strong> (Bebidas, Comidas…) filtran el catálogo. Se crean en
   Administración › Productos.</li>
+  <li>Los productos salen <strong>por orden alfabético</strong>, aquí y en las demás listas.</li>
 </ul>
 
 <h3>Cómo leer una tarjeta de producto</h3>
@@ -568,9 +581,25 @@ a marcar sola en la venta siguiente — desmarcarla es una excepción, no un cam
 que se ve en Ventas del turno, en el cierre y en los reportes), la fecha y hora, quién atendió, los productos con cantidad y precio unitario, el total, <strong>cada tramo de pago con su
 moneda y su medio</strong>, y el vuelto si lo hubo.</p>
 
+<p id="logo-ticket">Arriba de todo puede ir el <strong>logo del negocio</strong>. Se elige en
+<strong>Configuración › Logo y textos del ticket</strong> con <em>Elegir imagen</em> (un PNG o un JPG) y
+ahí mismo se ve cómo va a salir en el papel. La térmica no tiene colores: cada punto sale negro o blanco,
+y la app recorta sola el margen blanco que traiga la imagen. Se puede elegir:</p>
+<ul>
+  <li><strong>Tamaño:</strong> pequeño, mediano (el de fábrica) o grande. Mientras más grande, más
+    papel gasta cada ticket.</li>
+  <li><strong>Estilo:</strong> <em>Nítido</em> (el de fábrica) deja los bordes limpios y es lo mejor para
+    un logo de colores planos o con letras. <em>Con tonos</em> imita los grises con puntitos, como un
+    periódico: sirve para una foto, pero en un logo plano deja los bordes con granito.</li>
+</ul>
+<p>El logo se guarda <strong>en el equipo</strong>, no en el negocio: si tienes otra caja, allí hay que
+elegirlo otra vez. Sale en todos los tickets: al cobrar, al reimprimir, en la cuenta sin cobrar y en
+<em>Imprimir prueba</em>. Funciona mejor un logo sencillo sobre fondo blanco. <em>Quitar logo</em> vuelve
+al ticket solo de texto.</p>
+
 <p id="textos-ticket">Debajo del nombre puede ir un <strong>eslogan</strong> (un lema, la dirección, un
 teléfono) y al pie, en vez de «¡Gracias por su compra!», el <strong>mensaje final</strong> que quieras.
-Los dos son opcionales, de hasta 3 renglones, y se cargan en <strong>Configuración › Textos del
+Los dos son opcionales, de hasta 3 renglones, y se cargan en <strong>Configuración › Logo y textos del
 ticket</strong> (solo el administrador). Son del negocio: todas las cajas imprimen lo mismo. Salen
 centrados y, si un renglón no entra en el papel, se parte por los espacios. <em>Imprimir prueba</em>
 los incluye tal como estén escritos, aunque todavía no los hayas guardado.</p>
@@ -630,6 +659,9 @@ la de una oficina: si la tuya es de red, elígela a mano.</p>
   <li><strong>Cortar el papel:</strong> se desmarca si la impresora no tiene cuchilla.</li>
   <li><strong>Imprimir sin acentos:</strong> viene marcado. Muchas térmicas no tienen tildes ni eñe y
     sacan "CafÚ" en vez de "Café"; sin acentos se lee bien en cualquiera.</li>
+  <li><strong>Logo en modo compatible:</strong> sale solo si hay logo. Se marca únicamente si en la prueba
+    el logo sale como letras o símbolos raros, o no sale: manda la imagen con el comando que entienden
+    las térmicas más viejas.</li>
 </ul>
 
 <div class="nota">
@@ -1530,9 +1562,9 @@ compartir el archivo de cierre de un equipo y leerlo en el otro.</p>
 </dl>
 
 <footer>
-  <p><strong>Caishen 1.20</strong> — manual del 21 de diciembre de 2026. Cubre las versiones para
+  <p><strong>Caishen 1.21</strong> — manual del 22 de diciembre de 2026. Cubre las versiones para
   Windows y Android; el empaquetado para iPhone y iPad todavía no está disponible.</p>
-  <p>Para imprimirlo o guardarlo como PDF: <em>Ctrl + P</em> y elige "Guardar como PDF".</p>
+  <p>Para imprimirlo o guardarlo como PDF, ábrelo en la computadora desde el menú Inicio («Manual de Caishen»): <em>Ctrl + P</em> y elige "Guardar como PDF".</p>
 </footer>
 
 </main>
