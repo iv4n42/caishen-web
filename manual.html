@@ -98,7 +98,7 @@
   <div class="caja">
     <h1>Caishen</h1>
     <p>Manual completo — caja registradora para pymes</p>
-    <p>Versión 1.21 · 22 de diciembre de 2026</p>
+    <p>Versión 1.22 · 22 de diciembre de 2026</p>
   </div>
 </header>
 
@@ -248,6 +248,21 @@ código propio de esa máquina:</p>
 <p>La licencia es <strong>perpetua</strong>: se paga una sola vez por equipo y no vence. No hay
 mensualidades ni renovaciones.</p>
 
+<h3 id="modulo-cocina">El módulo de cocina lleva su propia licencia</h3>
+<p>Lo que usa un restaurante o una cafetería que elabora lo que vende se compra aparte: insumos, fichas
+técnicas con el costo de cada plato, producción y guarniciones (capítulo 12). También es
+<strong>perpetua</strong>, se paga una sola vez y es para un solo equipo. Una bodega o un mercado no la
+necesita: vender, cobrar, cerrar la caja, el inventario, los combos y los reportes vienen en Caishen.</p>
+<ul>
+  <li><strong>En los 7 días de prueba está incluido</strong>, para que lo pruebes antes de decidir. Se
+  enciende en Configuración.</li>
+  <li><strong>Si activas solo Caishen, el módulo se esconde</strong> y los platos con ficha técnica dejan de
+  salir en Venta. No se borra nada: tus insumos y tus fichas vuelven tal cual al poner su licencia.</li>
+  <li><strong>Para ponerla:</strong> en <strong>Administración › Configuración › Licencia</strong>, elige el
+  archivo <code>.caishen</code> o pega el mensaje. Si compraste las dos juntas, basta con pegar el mensaje
+  entero en Activar.</li>
+</ul>
+
 <div class="bien">
   <strong>Las actualizaciones son gratis</strong>
   Cuando sale una versión nueva, la instalas encima de la que tienes: tus datos y tu licencia se
@@ -331,7 +346,8 @@ tocar.</p>
     <td><strong>Mi negocio elabora lo que vende</strong></td>
     <td>Para cafeterías y restaurantes: agrega <strong>Insumos</strong> y <strong>Producción</strong> en
     Administración, y en cada producto la pregunta «¿Lo compras o lo haces en la cocina?» (capítulo 12). Apagarlo solo esconde esas pantallas; no borra nada de lo que ya
-    cargaste. Las cuentas abiertas no dependen de esto: están siempre.</td>
+    cargaste. Las cuentas abiertas no dependen de esto: están siempre. La casilla solo sale si el equipo
+    tiene la licencia del <a href="#modulo-cocina">módulo de cocina</a>, o en los días de prueba.</td>
   </tr>
   <tr>
     <td><strong>Tolerancia de diferencia de caja</strong></td>
@@ -415,7 +431,8 @@ convertirlas en los reportes.</p>
 
 <h3>Licencia</h3>
 <p>Abajo de todo está el código de este dispositivo, el mismo de la activación (se repite acá porque
-la pantalla de activación no se vuelve a ver). Es el que hay que dar si soporte te lo pide.</p>
+la pantalla de activación no se vuelve a ver). Es el que hay que dar si soporte te lo pide. Debajo dice si
+este equipo tiene el <a href="#modulo-cocina">módulo de cocina</a>, y ahí mismo se pone su licencia.</p>
 
 <!-- ============================================================ -->
 <h2 id="c5"><span class="num">5.</span> El turno, de principio a fin</h2>
@@ -1012,6 +1029,9 @@ Al guardar aparecen <strong>Insumos</strong> y <strong>Producción</strong> en A
 producto e insumo pregunta <strong>«¿Lo compras o lo haces en la cocina?»</strong>. Un mercado o una
 bodega no lo necesita y puede dejarlo apagado.</p>
 
+<p>Es un módulo aparte, con <a href="#modulo-cocina">su propia licencia</a>; en los días de prueba está
+incluido.</p>
+
 <div class="nota">
   <strong>La idea en un cuadro</strong>
   Lo que <strong>se vende</strong> es un producto; lo que <strong>no se vende</strong> es un insumo. Y
@@ -1411,6 +1431,12 @@ seleccionado.</p>
 código de tu equipo: mándamelo por WhatsApp y abre el archivo de licencia que te devuelvo (o pega el
 texto). Al activar vuelve todo, con lo que cargaste durante la prueba.</p>
 
+<h4>Desaparecieron Insumos y Producción, o un plato no sale en Venta</h4>
+<p>Son del módulo de cocina, que lleva su propia licencia. Suele pasar al activar Caishen después de la
+prueba. No se borró nada: pon la licencia del módulo en <strong>Administración › Configuración ›
+Licencia</strong> y vuelve todo como estaba. Si un plato lo compras ya hecho, ábrelo en Productos y toca
+<strong>Lo compro</strong>: se vende con su propia existencia, sin el módulo.</p>
+
 <h4>Olvidé el PIN del administrador</h4>
 <p>No hay forma de recuperarlo, por diseño: no hay servidor que pueda verificar quién eres. Si hay otro
 usuario admin, entra con ese y cambia el PIN del primero. Si no, escríbeme.</p>
@@ -1562,7 +1588,7 @@ compartir el archivo de cierre de un equipo y leerlo en el otro.</p>
 </dl>
 
 <footer>
-  <p><strong>Caishen 1.21</strong> — manual del 22 de diciembre de 2026. Cubre las versiones para
+  <p><strong>Caishen 1.22</strong> — manual del 22 de diciembre de 2026. Cubre las versiones para
   Windows y Android; el empaquetado para iPhone y iPad todavía no está disponible.</p>
   <p>Para imprimirlo o guardarlo como PDF, ábrelo en la computadora desde el menú Inicio («Manual de Caishen»): <em>Ctrl + P</em> y elige "Guardar como PDF".</p>
 </footer>
