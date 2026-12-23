@@ -98,7 +98,7 @@
   <div class="caja">
     <h1>Caishen</h1>
     <p>Manual completo — caja registradora para pymes</p>
-    <p>Versión 1.22 · 22 de diciembre de 2026</p>
+    <p>Versión 1.23 · 23 de diciembre de 2026</p>
   </div>
 </header>
 
@@ -431,7 +431,7 @@ convertirlas en los reportes.</p>
 
 <h3>Licencia</h3>
 <p>Abajo de todo está el código de este dispositivo, el mismo de la activación (se repite acá porque
-la pantalla de activación no se vuelve a ver). Es el que hay que dar si soporte te lo pide. Debajo dice si
+la pantalla de activación no se vuelve a ver). Con <strong>Copiar</strong> lo pegas directo en WhatsApp. Es el que hay que dar si soporte te lo pide. Debajo dice si
 este equipo tiene el <a href="#modulo-cocina">módulo de cocina</a>, y ahí mismo se pone su licencia.</p>
 
 <!-- ============================================================ -->
@@ -469,13 +469,42 @@ carrito a la derecha.</p>
 <h3>Armar el carrito</h3>
 <ul>
   <li><strong>Busca</strong> escribiendo el nombre en el campo de arriba. El cursor ya está ahí
-  cuando entras a la pantalla, así que puedes teclear (o pasar un lector de código de barras) sin
-  hacer clic.</li>
+  cuando entras a la pantalla, así que puedes teclear sin hacer clic.</li>
+  <li><strong>O pásalo por el lector</strong> de códigos de barras: ver
+  <a href="#lector">El lector de códigos de barras</a>.</li>
   <li><strong>Toca el producto</strong> en el catálogo para agregarlo.</li>
   <li><strong>Los grupos</strong> (Bebidas, Comidas…) filtran el catálogo. Se crean en
   Administración › Productos.</li>
   <li>Los productos salen <strong>por orden alfabético</strong>, aquí y en las demás listas.</li>
 </ul>
+
+<h3 id="lector">El lector de códigos de barras</h3>
+<p>Sirve cualquier lector USB o Bluetooth de los que se conectan como un teclado (casi todos), en la
+computadora y en la tablet. No hay que instalar nada ni elegirlo en ningún lado: se enchufa y funciona. En
+la tablet, uno USB necesita un adaptador (OTG). Para probarlo, entra en Administración › Configuración ›
+<em>Lector de códigos de barras</em> y pasa cualquier producto: la pantalla dice qué leyó.</p>
+<p><strong>Primero hay que ponerle a cada producto su código</strong>, una sola vez. La app no puede saber
+sola qué producto es ni cuánto cuesta. La forma más rápida es la <a href="#tabla-productos">tabla</a>.</p>
+<table>
+  <tr><th>Dónde estás</th><th>Qué hace cada pasada</th></tr>
+  <tr><td><strong>Venta</strong></td><td>Agrega una unidad al pedido, de mostrador o de una cuenta abierta. Para
+  llevar 6, teclea 6 y pásalo una vez, o pásalo seis veces. Mientras estás cobrando no agrega nada, y lo
+  avisa.</td></tr>
+  <tr><td><strong>Entrada</strong> y <strong>Baja de mercancía</strong></td><td>La primera elige el producto;
+  después escribes la cantidad, o lo sigues pasando y cada pasada cuenta una unidad.</td></tr>
+  <tr><td><strong>Cerrar caja</strong></td><td>Suma uno en CONTADO de ese producto.</td></tr>
+  <tr><td><strong>Existencias</strong></td><td>Deja en la lista solo ese producto.</td></tr>
+  <tr><td><strong>Productos</strong></td><td>Si el código ya es de un producto, lo abre. Si no es de nadie, se lo
+  pone al que estás creando o editando; recién guardado uno, empieza el siguiente. Así se dan de alta varios
+  seguidos: pasar, escribir los datos, Guardar, y a pasar el próximo.</td></tr>
+  <tr><td><strong>Combos</strong></td><td>Un producto conocido entra en el combo. Un código que no es de nadie queda
+  como el del combo: así una caja de 24 se vende con su propio código.</td></tr>
+</table>
+<p>No importa dónde esté el cursor: el código no cae en la casilla del precio ni en la del vuelto. Si un código
+no sirve, la app <strong>suena</strong> y dice por qué: no está en ningún producto, el producto está inactivo, no
+queda existencia. El lector pita siempre que lee, también cuando la app no encontró el producto, así que el
+aviso que vale es el de la app.</p>
+<p>Si la etiqueta está rota, escribe el número (o una parte, desde 4 cifras) en el buscador de Venta.</p>
 
 <h3>Cómo leer una tarjeta de producto</h3>
 <table>
@@ -746,7 +775,8 @@ RECIBIDO. Una diferencia ahí se trata igual que una de efectivo.</p>
 <h3>2. Existencias (opcional)</h3>
 <p>Una lista de los productos con lo que la app dice que debería quedar de cada uno, para que puedas
 mirarlo contra el estante. <strong>No hay que completar nada</strong>: escribe en CONTADO solo los
-que quieras cuadrar. Lo que dejes vacío no entra en el cierre.</p>
+que quieras cuadrar. Lo que dejes vacío no entra en el cierre. Con un
+<a href="#lector">lector de códigos</a>, cada pasada suma uno en CONTADO.</p>
 <p>Si hay productos que no vale la pena ni mirar, sácalos de esta lista en Administración ›
 Productos.</p>
 <p>Debajo está el <strong>IPV</strong> del turno: por producto, con qué existencia empezó, lo que
@@ -814,6 +844,10 @@ prueba: la diferencia puede venir de otro lado.</p>
   <tr><th>Campo</th><th>Detalle</th></tr>
   <tr><td><strong>Nombre</strong></td><td>Se cambia después desde la tabla (ver abajo). Las ventas
   viejas conservan el nombre con que se vendieron.</td></tr>
+  <tr><td><strong>Código de barras</strong></td><td>Opcional. Con esta pantalla abierta, pásalo por el
+  <a href="#lector">lector</a> y entra solo; también se puede escribir. Un producto puede tener varios (el
+  mismo refresco de dos fábricas), pero un código no puede ser de dos productos. Para ponérselo a uno que ya
+  tienes: pásalo y toca el producto en la lista, o al revés. Después, Guardar.</td></tr>
   <tr><td><strong>Precio</strong></td><td>En la moneda que quieras. Si no es la moneda base, al vender
   se cobra convertido con la tasa del día; si esa moneda no tiene tasa cargada, el producto no se puede
   vender hasta que la cargues.</td></tr>
@@ -838,13 +872,13 @@ prueba: la diferencia puede venir de otro lado.</p>
 <p>Para cambiar los precios de media lista, corregir costos después de una compra, contar todo el
 inventario o dar de alta varios productos seguidos, toca <strong>Editar en tabla</strong> en
 Productos. Se abre a pantalla completa, sin pestañas: una fila por producto y una casilla por dato
-(nombre, grupo, precio y su moneda, costo y su moneda, cuánto hay, mínimo, si se cuenta en el cierre y
-si está activo).</p>
+(nombre, grupo, precio y su moneda, costo y su moneda, cuánto hay, mínimo, código de barras, si se cuenta en el
+cierre y si está activo).</p>
 <ul>
   <li><strong>Toca una casilla y escribe.</strong> Enter baja a la misma casilla de la fila de abajo,
     como en una hoja de cálculo: así se corrige una columna entera de corrido.</li>
   <li><strong>+ Producto nuevo</strong> agrega una fila vacía arriba. Ahí Enter avanza a la casilla de
-    la derecha (nombre, precio, costo, cuánto hay, mínimo). Si estabas mirando un grupo, el producto
+    la derecha (nombre, precio, costo, cuánto hay, mínimo, código). Si estabas mirando un grupo, el producto
     nuevo nace en ese grupo. Con la ✕ se quita una fila nueva que no quieres.</li>
   <li>Arriba se busca por nombre y se filtra por grupo y por activos, inactivos o todos. Van de 25 en
     25; las flechas de abajo pasan de página.</li>
@@ -857,6 +891,10 @@ si está activo).</p>
     una casilla su contenido queda marcado, así que lo que escribes lo reemplaza. La <strong>barra
     espaciadora</strong> marca o desmarca las casillas «Cierre» y «Activo». Enter hace lo mismo que antes.</li>
 </ul>
+<p id="codigos-tabla"><strong>Cargar los códigos de barras de todos.</strong> Toca la casilla CÓDIGO de la primera fila y
+pasa ese producto por el <a href="#lector">lector</a>: el código queda puesto y el cursor baja a la fila siguiente.
+Sigue con todos y al final toca «Guardar cambios». Con el cursor en otra casilla, el lector busca el producto en
+la tabla. Si un producto tiene varios códigos, van separados por coma.</p>
 <p><strong>Cuánto hay.</strong> En esa columna se escribe lo que hay de verdad (por ejemplo, lo que
 contaste). Caishen anota la diferencia como un ajuste de existencia, igual que el conteo del formulario, y
 por eso pide un <strong>motivo</strong> abajo («Conteo de inventario», por ejemplo). Si faltaba
@@ -964,6 +1002,7 @@ que en una cafetería.</p>
   cambiar.</td></tr>
   <tr><td><strong>Precio</strong></td><td>El de oferta, en la moneda que quieras (igual que un
   producto).</td></tr>
+  <tr><td><strong>Código de barras</strong></td><td>Opcional, el del paquete.</td></tr>
   <tr><td><strong>Lleva</strong></td><td>Elige cada producto y cuántas unidades. Al menos dos
   unidades en total: dos productos distintos, o varias del mismo («3 cafés por 100»). Puede llevar
   productos con ficha técnica.</td></tr>
@@ -1437,6 +1476,17 @@ prueba. No se borró nada: pon la licencia del módulo en <strong>Administració
 Licencia</strong> y vuelve todo como estaba. Si un plato lo compras ya hecho, ábrelo en Productos y toca
 <strong>Lo compro</strong>: se vende con su propia existencia, sin el módulo.</p>
 
+<h4>Con el lector conectado, en la tablet no sale el teclado</h4>
+<p>Android cree que hay un teclado de verdad y esconde el de la pantalla. Se cambia en los Ajustes de la tablet, en
+<em>Teclado físico</em>: enciende <strong>Mostrar teclado en pantalla</strong> (el nombre varía un poco según la
+marca).</p>
+
+<h4>El lector pita, pero en la app no pasa nada</h4>
+<p>Entra en Administración › Configuración › <em>Lector de códigos de barras</em> y pasa un producto. Si ahí
+tampoco sale el número, abre un bloc de notas y pásalo: si no escribe nada, el lector no está conectado, o está
+puesto en un modo que no es de teclado (en su hoja de instrucciones se llama <em>USB HID</em> o <em>USB
+Keyboard</em>).</p>
+
 <h4>Olvidé el PIN del administrador</h4>
 <p>No hay forma de recuperarlo, por diseño: no hay servidor que pueda verificar quién eres. Si hay otro
 usuario admin, entra con ese y cambia el PIN del primero. Si no, escríbeme.</p>
@@ -1588,7 +1638,7 @@ compartir el archivo de cierre de un equipo y leerlo en el otro.</p>
 </dl>
 
 <footer>
-  <p><strong>Caishen 1.22</strong> — manual del 22 de diciembre de 2026. Cubre las versiones para
+  <p><strong>Caishen 1.23</strong> — manual del 23 de diciembre de 2026. Cubre las versiones para
   Windows y Android; el empaquetado para iPhone y iPad todavía no está disponible.</p>
   <p>Para imprimirlo o guardarlo como PDF, ábrelo en la computadora desde el menú Inicio («Manual de Caishen»): <em>Ctrl + P</em> y elige "Guardar como PDF".</p>
 </footer>
