@@ -289,7 +289,7 @@
         <div class="tarjeta">
           <div class="icono"><svg><use href="#i-ticket"/></svg></div>
           <h3>Tickets y lector de códigos</h3>
-          <p>Imprime el ticket al cobrar en una impresora térmica de 58 u 80 mm, con el logo de tu negocio, y vende pasando los productos por un lector de códigos de barras. Las dos cosas son opcionales: sin ellas, Caishen funciona igual.</p>
+          <p>Imprime el ticket al cobrar en una impresora térmica de 58 u 80 mm, con tu logo, el total en otras monedas y un código QR si quieres. Vende pasando los productos por un lector de códigos de barras, y ponle etiqueta a lo que no trae código. Todo es opcional: sin eso, Caishen funciona igual.</p>
         </div>
         <div class="tarjeta">
           <div class="icono"><svg><use href="#i-equipos"/></svg></div>
@@ -357,7 +357,7 @@
   <!-- ===================== DESCARGAS ===================== -->
   <section id="descargar" class="sobre-blanco">
     <div class="envoltura">
-      <h2 class="titulo-seccion">Descargar Caishen 1.23</h2>
+      <h2 class="titulo-seccion">Descargar Caishen 1.24</h2>
       <p class="entrada">Baja el instalador de tu equipo. Si ya tienes Caishen, instala encima: tus datos y tu licencia se conservan. Si usas insumos y fichas técnicas y vienes de la 1.21 o una anterior, <a href="#preguntas">lee antes la pregunta sobre el módulo de cocina</a>.</p>
 
       <div class="rejilla dos">
@@ -367,11 +367,11 @@
             <div><h3>Windows</h3><span>PC o laptop</span></div>
           </div>
           <ul class="datos">
-            <li><b>Archivo:</b> Instalar-Caishen-1.23.exe</li>
+            <li><b>Archivo:</b> Instalar-Caishen-1.24.exe</li>
             <li><b>Tamaño:</b> 88 MB</li>
             <li><b>Requiere:</b> Windows 10 o 11 de 64 bits</li>
           </ul>
-          <a class="boton boton-laca" href="https://github.com/iv4n42/caishen-web/releases/download/v1.23/Instalar-Caishen-1.23.exe"><svg><use href="#i-bajar"/></svg>Descargar para Windows</a>
+          <a class="boton boton-laca" href="https://github.com/iv4n42/caishen-web/releases/download/v1.24/Instalar-Caishen-1.24.exe"><svg><use href="#i-bajar"/></svg>Descargar para Windows</a>
           <details>
             <summary>Cómo instalar</summary>
             <ol class="pasos">
@@ -379,7 +379,7 @@
               <li>Si Windows dice «Windows protegió su PC», toca <b>Más información</b> y luego <b>Ejecutar de todas formas</b>. Sale porque el instalador es nuevo y Windows todavía no lo conoce.</li>
               <li>Sigue los pasos del instalador. Al final, Caishen queda en el menú Inicio y en el Escritorio.</li>
             </ol>
-            <p class="huella" title="Para comprobar que el archivo llegó entero">SHA-256: 5346f1570ba459be1119fb952ee0a1ab8cd3d5a366375439d69a76808564d607</p>
+            <p class="huella" title="Para comprobar que el archivo llegó entero">SHA-256: ed0071dbf1fed0156dc8ac3f44dd787a5faa67603e4d5b6a66dbc5208fa07c98</p>
           </details>
         </div>
 
@@ -389,11 +389,11 @@
             <div><h3>Android</h3><span>Tablet de 10" o más, en horizontal</span></div>
           </div>
           <ul class="datos">
-            <li><b>Archivo:</b> Caishen-1.23.apk</li>
-            <li><b>Tamaño:</b> 55 MB</li>
+            <li><b>Archivo:</b> Caishen-1.24.apk</li>
+            <li><b>Tamaño:</b> 56 MB</li>
             <li><b>Requiere:</b> tablet Android (no funciona en teléfonos)</li>
           </ul>
-          <a class="boton boton-laca" href="https://github.com/iv4n42/caishen-web/releases/download/v1.23/Caishen-1.23.apk"><svg><use href="#i-bajar"/></svg>Descargar para Android</a>
+          <a class="boton boton-laca" href="https://github.com/iv4n42/caishen-web/releases/download/v1.24/Caishen-1.24.apk"><svg><use href="#i-bajar"/></svg>Descargar para Android</a>
           <details>
             <summary>Cómo instalar</summary>
             <ol class="pasos">
@@ -401,7 +401,7 @@
               <li>Si Android pide permiso para instalar apps de este origen, actívalo y vuelve atrás.</li>
               <li>Toca <b>Instalar</b>. Caishen aparece con el ícono de la moneda.</li>
             </ol>
-            <p class="huella" title="Para comprobar que el archivo llegó entero">SHA-256: cf3d62fe992259612ae1efe05e5c5088414b358199390a653cb97b6d20ad6b05</p>
+            <p class="huella" title="Para comprobar que el archivo llegó entero">SHA-256: f9d983bf400a59e0cf94e87990f00f0854e50ba2ec3d156f5a8839979e471b6c</p>
           </details>
         </div>
       </div>
@@ -419,19 +419,31 @@
       <!-- Solo lo que le interesa al cliente. Lo interno (seguridad, licencias, cómo está hecho por
            dentro) va en una línea: «Ajustes internos». Cuando salga una versión nueva, la «Actual» pasa a Versiones anteriores. -->
       <div class="version">
-        <h3>Caishen 1.23 <span class="etiqueta">Actual</span></h3>
-        <time datetime="2026-12-23">23 de diciembre de 2026</time>
+        <h3>Caishen 1.24 <span class="etiqueta">Actual</span></h3>
+        <time datetime="2026-12-25">25 de diciembre de 2026</time>
         <ul>
-          <li><b>Lector de códigos de barras:</b> conecta uno por USB o Bluetooth, en la computadora o en la tablet, y vende pasando los productos. No hay que instalar nada más. Está incluido en tu licencia de Caishen.</li>
-          <li><b>No solo para vender:</b> sirve también en Entrada y Baja de mercancía, Existencias, Combos y para contar en Cerrar caja.</li>
-          <li><b>Cargar los códigos es rápido:</b> pones el cursor en la columna CÓDIGO de la tabla de productos y los pasas uno detrás de otro. Un producto puede tener varios códigos.</li>
-          <li>En Configuración puedes probar si el lector funciona, y copiar con un toque el código de tu equipo para pedir la licencia.</li>
-          <li>En las tablets con Android 15 o más nuevo, la hora y la batería ya no tapan los botones al escribir un texto.</li>
+          <li><b>Importante si usas la tablet:</b> al escribir precios, costos o cantidades, el punto decimal se perdía y 1.50 quedaba en 150. Ya funciona, con punto o con coma. Revisa los precios y costos que te parezcan raros.</li>
+          <li><b>El total en otras monedas:</b> el ticket puede mostrar cuánto es en USD, MLC o las monedas que elijas, debajo del total y, si quieres, de cada producto.</li>
+          <li><b>Código QR en el ticket:</b> con tu WhatsApp, un enlace, el Wi-Fi para tus clientes o el texto que quieras. Igual que las monedas, viene apagado y lo enciendes en Configuración.</li>
+          <li><b>Código de barras para lo que no trae:</b> Caishen le crea uno al producto o al combo, e imprimes las etiquetas en tu misma impresora de tickets, con el precio o sin él.</li>
+          <li><b>Cocina, fichas técnicas más cómodas:</b> se llenan en una tabla a pantalla completa, con lo que cuesta cada ingrediente y el total mientras escribes.</li>
+          <li><b>Cocina, elaboraciones aparte:</b> las preparaciones (la salsa, la masa) ahora se llaman elaboraciones y tienen su propia pestaña, separada de Insumos. No se movió ni se borró nada.</li>
         </ul>
       </div>
 
       <details>
         <summary>Versiones anteriores</summary>
+        <div class="version">
+          <h3>Caishen 1.23</h3>
+          <time datetime="2026-12-23">23 de diciembre de 2026</time>
+          <ul>
+            <li><b>Lector de códigos de barras:</b> conecta uno por USB o Bluetooth, en la computadora o en la tablet, y vende pasando los productos. No hay que instalar nada más. Está incluido en tu licencia de Caishen.</li>
+            <li><b>No solo para vender:</b> sirve también en Entrada y Baja de mercancía, Existencias, Combos y para contar en Cerrar caja.</li>
+            <li><b>Cargar los códigos es rápido:</b> pones el cursor en la columna CÓDIGO de la tabla de productos y los pasas uno detrás de otro. Un producto puede tener varios códigos.</li>
+            <li>En Configuración puedes probar si el lector funciona, y copiar con un toque el código de tu equipo para pedir la licencia.</li>
+            <li>En las tablets con Android 15 o más nuevo, la hora y la batería ya no tapan los botones al escribir un texto.</li>
+          </ul>
+        </div>
         <div class="version">
           <h3>Caishen 1.22</h3>
           <time datetime="2026-12-22">22 de diciembre de 2026</time>
@@ -620,7 +632,7 @@
       </details>
       <details>
         <summary>¿Sirve con un lector de códigos de barras?</summary>
-        <p>Sí, con los USB o Bluetooth que se conectan como un teclado, que son casi todos. En la tablet, uno USB necesita un adaptador OTG. A cada producto le pones su código una sola vez. Pruébalo gratis esos 7 días con el tuyo. Lo que no trae código lo vendes tocándolo en la pantalla.</p>
+        <p>Sí, con los USB o Bluetooth que se conectan como un teclado, que son casi todos. En la tablet, uno USB necesita un adaptador OTG. A cada producto le pones su código una sola vez. Pruébalo gratis esos 7 días con el tuyo. Lo que no trae código lo vendes tocándolo en la pantalla, o Caishen le crea uno e imprimes la etiqueta en tu impresora de tickets.</p>
       </details>
     </div>
   </section>
