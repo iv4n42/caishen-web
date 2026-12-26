@@ -98,7 +98,7 @@
   <div class="caja">
     <h1>Caishen</h1>
     <p>Manual completo — caja registradora para pymes</p>
-    <p>Versión 1.25 · 25 de diciembre de 2026</p>
+    <p>Versión 1.26 · 26 de diciembre de 2026</p>
   </div>
 </header>
 
@@ -316,7 +316,21 @@ usuario.</p>
 <h2 id="c4"><span class="num">4.</span> Configuración inicial</h2>
 
 <p>Está en <strong>Administración › Configuración</strong>. Se hace una vez y casi no se vuelve a
-tocar.</p>
+tocar. A la izquierda está la lista de secciones; tocas una y a la derecha se ve solo lo suyo. El botón
+<strong>Guardar</strong>, abajo, guarda la sección que estás viendo.</p>
+
+<table>
+  <tr><th>Sección</th><th>Qué hay</th></tr>
+  <tr><td><strong>Negocio</strong></td><td>Nombre, stock mínimo y cuándo avisa el Panel</td></tr>
+  <tr><td><strong>Cajero y permisos</strong></td><td>Qué operaciones piden tu PIN y qué puede ver y hacer el cajero</td></tr>
+  <tr><td><strong>Caja y cierre</strong></td><td>El fondo de caja y el PDF del cierre</td></tr>
+  <tr><td><strong>Monedas y tasas</strong></td><td>La moneda base y las tasas de cambio</td></tr>
+  <tr><td><strong>Restaurante</strong></td><td>La cocina y el <a href="#servicio">cargo por servicio</a>. Solo sale con el <a href="#modulo-cocina">módulo de cocina</a></td></tr>
+  <tr><td><strong>Impresora y lector</strong></td><td>La impresora de este equipo y la prueba del lector de códigos</td></tr>
+  <tr><td><strong>Ticket</strong></td><td>Logo, textos, código QR y otras monedas en la cuenta</td></tr>
+  <tr><td><strong>Licencia</strong></td><td>El código de este equipo y la licencia del módulo de cocina</td></tr>
+  <tr><td><strong>Pantalla</strong></td><td>El tamaño de la interfaz en la tablet</td></tr>
+</table>
 
 <h3>Datos del negocio</h3>
 <table>
@@ -337,13 +351,13 @@ tocar.</p>
     producto por producto.</td>
   </tr>
   <tr>
-    <td><strong>Mostrarle el stock al cajero</strong></td>
+    <td><strong>Ver cuánto queda de cada producto</strong> (Cajero y permisos)</td>
     <td>Si la pantalla de venta muestra cuántos quedan y si el cajero ve la pestaña
     <strong>Existencias</strong> (capítulo 6). Hay dueños que no quieren que su personal conozca las
     existencias. Apagarlo no permite vender lo que no hay: solo lo esconde.</td>
   </tr>
   <tr>
-    <td><strong>Mi negocio elabora lo que vende</strong></td>
+    <td><strong>Mi negocio elabora lo que vende</strong> (Restaurante)</td>
     <td>Para cafeterías y restaurantes: agrega <strong>Insumos</strong>, <strong>Elaboraciones</strong> y <strong>Producción</strong> en
     Administración, y en cada producto la pregunta «¿Lo compras o lo haces en la cocina?» (capítulo 12). Apagarlo solo esconde esas pantallas; no borra nada de lo que ya
     cargaste. Las cuentas abiertas no dependen de esto: están siempre. La casilla solo sale si el equipo
@@ -397,7 +411,7 @@ de la tasa de cada moneda. Se escribe igual que la de cobro y, si la dejas vací
 
 <h3>Fondo de caja</h3>
 <p>Con cuánto efectivo arranca la gaveta en <strong>cada turno</strong>, por moneda. Lo declaras una
-vez en la sección <strong>Fondo de caja</strong> y tocas <strong>Guardar fondo</strong>; desde ahí
+vez en <strong>Configuración › Caja y cierre</strong> y tocas <strong>Guardar</strong>; desde ahí
 cada turno lo toma solo al abrir y el cajero ya no lo escribe. Pon cero en las monedas que no dejas en
 la gaveta. CUPT y MLC no llevan fondo, porque viven en una cuenta.</p>
 <p>Si lo cambias con la caja abierta, el turno que está andando sigue con el fondo con que abrió; el
@@ -482,7 +496,7 @@ carrito a la derecha.</p>
 <p>Sirve cualquier lector USB o Bluetooth de los que se conectan como un teclado (casi todos), en la
 computadora y en la tablet. No hay que instalar nada ni elegirlo en ningún lado: se enchufa y funciona. En
 la tablet, uno USB necesita un adaptador (OTG). Para probarlo, entra en Administración › Configuración ›
-<em>Lector de códigos de barras</em> y pasa cualquier producto: la pantalla dice qué leyó.</p>
+<em>Impresora y lector</em> y pasa cualquier producto: la pantalla dice qué leyó.</p>
 <p><strong>Primero hay que ponerle a cada producto su código</strong>, una sola vez. La app no puede saber
 sola qué producto es ni cuánto cuesta. La forma más rápida es la <a href="#tabla-productos">tabla</a>.</p>
 <table>
@@ -628,7 +642,7 @@ cuenta abierta.</p>
   queda escrito.</li>
   <li><strong>Si eres cajero, un administrador pone su PIN.</strong> La mercancía sale sin cobrarse,
   así que lo autoriza un administrador y queda guardado quién fue. Se puede apagar en
-  Administración › Configuración («Pedir el PIN del administrador para la cuenta casa»). Un
+  Administración › Configuración › Cajero y permisos («Hacer una cuenta casa»). Un
   administrador no pone PIN: ya entró con él.</li>
   <li><strong>Entregar sin cobrar.</strong> La mercancía sale del inventario (y los insumos, si es un
   plato) pero no entra dinero a la caja.</li>
@@ -650,7 +664,7 @@ que se ve en Ventas del turno, en el cierre y en los reportes), la fecha y hora,
 moneda y su medio</strong>, y el vuelto si lo hubo.</p>
 
 <p id="logo-ticket">Arriba de todo puede ir el <strong>logo del negocio</strong>. Se elige en
-<strong>Configuración › Logo y textos del ticket</strong> con <em>Elegir imagen</em> (un PNG o un JPG) y
+<strong>Configuración › Ticket</strong> con <em>Elegir imagen</em> (un PNG o un JPG) y
 ahí mismo se ve cómo va a salir en el papel. La térmica no tiene colores: cada punto sale negro o blanco,
 y la app recorta sola el margen blanco que traiga la imagen. Se puede elegir:</p>
 <ul>
@@ -667,23 +681,13 @@ al ticket solo de texto.</p>
 
 <p id="textos-ticket">Debajo del nombre puede ir un <strong>eslogan</strong> (un lema, la dirección, un
 teléfono) y al pie, en vez de «¡Gracias por su compra!», el <strong>mensaje final</strong> que quieras.
-Los dos son opcionales, de hasta 3 renglones, y se cargan en <strong>Configuración › Logo y textos del
-ticket</strong> (solo el administrador). Son del negocio: todas las cajas imprimen lo mismo. Salen
+Los dos son opcionales, de hasta 3 renglones, y se cargan en <strong>Configuración ›
+Ticket</strong> (solo el administrador). Son del negocio: todas las cajas imprimen lo mismo. Salen
 centrados y, si un renglón no entra en el papel, se parte por los espacios. <em>Imprimir prueba</em>
 los incluye tal como estén escritos, aunque todavía no los hayas guardado.</p>
 
-<p id="monedas-ticket"><strong>Los importes en otras monedas.</strong> En <strong>Configuración › Otras monedas y
-código QR en el ticket</strong> toca las monedas que quieres que salgan además de la base: USD, MLC, la que
-tenga tasa. Debajo del total aparece un renglón por cada una («Equivale a 6,76 MLC»). Si marcas
-<em>También debajo de cada producto</em>, salen además en cada línea, y el ticket queda más largo. Si no eliges
-ninguna, sale solo en la moneda base, como siempre.</p>
-<ul>
-  <li>Se usa la tasa de cobro. Al reimprimir una venta vieja, la que había el día de esa venta: el papel dice
-    lo mismo que el original.</li>
-  <li>Es solo información para el cliente: no cambia lo que se cobra ni el vuelto.</li>
-</ul>
-
-<p id="qr-ticket"><strong>Un código QR al pie.</strong> Está en la misma sección. Elige para qué sirve y
+<p id="qr-ticket"><strong>Un código QR al pie.</strong> Está en <strong>Configuración ›
+Ticket</strong>, y sale en todos los tickets. Elige para qué sirve y
 escribe lo que lleva:</p>
 <ul>
   <li><strong>Escribirnos por WhatsApp:</strong> tu número. Al escanearlo se abre un chat contigo.</li>
@@ -693,8 +697,8 @@ escribe lo que lleva:</p>
   <li><strong>Otro texto:</strong> lo que quieras, por ejemplo el número de tarjeta para transferir.</li>
 </ul>
 <p>Encima del código sale un texto corto, que puedes cambiar. En pantalla ves el código como va a salir:
-<strong>pruébalo con la cámara de tu teléfono antes de guardar</strong>. Las monedas y el código son del
-negocio: todas las cajas imprimen lo mismo.</p>
+<strong>pruébalo con la cámara de tu teléfono antes de guardar</strong>. El código es del negocio: todas las
+cajas imprimen lo mismo.</p>
 
 <p>Para <strong>reimprimirlo</strong> —el cliente que vuelve a pedirlo, el papel que se
 trabó— está el botón <em>Imprimir ticket</em> en <strong>Ventas del turno</strong>, sobre la venta
@@ -712,6 +716,17 @@ agrega algo, se vuelve a imprimir. El papel dice <strong>«CUENTA SIN COBRAR —
 pago»</strong>, sin pagos ni vuelto, para que no circule como si estuviera pagado. El comprobante de verdad
 es el ticket que sale al cobrar.</p>
 
+<p id="monedas-ticket"><strong>La cuenta en otras monedas.</strong> Si el cliente quiere saber cuánto es en USD o en
+MLC antes de pagar, la cuenta se lo puede decir. En <strong>Configuración › Ticket</strong>
+toca las monedas que quieres además de la base, entre las que tengan tasa. Debajo del total aparece un
+renglón por cada una («Equivale a 6,76 MLC»). Si marcas <em>También debajo de cada producto</em>, salen además en
+cada línea, y el papel queda más largo. Viene apagado.</p>
+<ul>
+  <li>Se usa la tasa de cobro del momento. Es solo información: no cambia lo que se cobra ni el vuelto.</li>
+  <li>El ticket que sale al cobrar y las reimpresiones <strong>no</strong> las llevan: dicen lo que se cobró, como
+    siempre.</li>
+</ul>
+
 <div class="bien">
   <strong>Que no imprima nunca impide cobrar</strong>
   La venta se registra primero y el ticket se manda después. Si la impresora está apagada, sin papel
@@ -720,8 +735,8 @@ es el ticket que sale al cobrar.</p>
 </div>
 
 <h3>Configurar la impresora</h3>
-<p>Se hace una sola vez por equipo, en <strong>Administración → Configuración</strong>, al final
-de la columna izquierda. Si no se elige ninguna impresora, la caja funciona como si esta sección no
+<p>Se hace una sola vez por equipo, en <strong>Administración › Configuración ›
+Impresora y lector</strong>. Si no se elige ninguna impresora, la caja funciona como si esta sección no
 existiera.</p>
 
 <p><strong>Casi siempre se configura sola.</strong> Si la computadora no tiene impresora elegida, la
@@ -792,8 +807,8 @@ nadie se acuerda.</p>
 <div class="peligro">
   <strong>Las salidas hechas por un cajero piden el PIN de un admin</strong>
   Y queda registrado quién autorizó. Es el mismo mecanismo que el cierre descuadrado. Si en tu
-  negocio el dueño no está nunca, puedes quitarlo en Administración › Configuración ("Pedir el PIN
-  del administrador para sacar dinero de la caja"): la salida queda igual anotada con su motivo y la
+  negocio el dueño no está nunca, puedes quitarlo en Administración › Configuración › Cajero y
+  permisos («Sacar dinero de la caja»): la salida queda igual anotada con su motivo y la
   ves en el cierre. Meter dinero nunca pide PIN.
 </div>
 
@@ -971,8 +986,7 @@ Operación › Entrada de mercancía: el stock sube en el acto y la entrada qued
 </div>
 
 <p><strong>PIN opcional.</strong> Si quieres que ninguna entrada pase sin que estés, enciende en
-Administración › Configuración la casilla "Pedir el PIN del administrador para dar entrada a
-mercancía". Viene <strong>apagada</strong>, porque esta pantalla existe justamente para cuando no
+Administración › Configuración › Cajero y permisos la casilla «Dar entrada a mercancía». Viene <strong>apagada</strong>, porque esta pantalla existe justamente para cuando no
 estás. Encendida, tienes que teclear tu PIN para que la entrada pase y queda guardado que la
 autorizaste. Encendida o apagada, la entrada del cajero te sigue quedando como pendiente en
 Productos (o en Insumos, si lo que llegó es materia prima).</p>
@@ -1000,7 +1014,7 @@ baja en el acto, igual que la entrada sube en el acto.</p>
 <ul>
   <li><strong>El PIN del administrador, antes.</strong> Viene encendido: el cajero no puede dar de
     baja nada sin que un administrador teclee su PIN, y queda registrado quién autorizó. Se apaga en
-    <strong>Configuración</strong>, para el negocio donde el dueño no está nunca y exigirlo consigue
+    <strong>Configuración › Cajero y permisos</strong>, para el negocio donde el dueño no está nunca y exigirlo consigue
     lo contrario de lo que busca — que la baja no se registre y el cierre no cuadre.</li>
   <li><strong>La revisión, después.</strong> No se puede apagar. Toda baja hecha por un cajero queda
     pendiente de que un administrador la mire, en Productos, junto a las entradas.</li>
@@ -1110,7 +1124,8 @@ una sola pasada) y las cuentas abiertas. <em>+ Nueva cuenta</em> crea una; el no
 <strong>elaboran</strong>. Una pizza no tiene existencia propia como un refresco: tiene harina, queso y
 salsa. Este capítulo explica cómo llevar esa materia prima.</p>
 
-<p>Se enciende en <strong>Administración › Configuración › Mi negocio elabora lo que vende</strong>.
+<p>Se enciende en <strong>Administración › Configuración › Restaurante</strong>, con la casilla
+<strong>Mi negocio elabora lo que vende</strong>.
 Al guardar aparecen <strong>Insumos</strong>, <strong>Elaboraciones</strong> y <strong>Producción</strong> en
 Administración, y cada producto pregunta <strong>«¿Lo compras o lo haces en la cocina?»</strong>. Un mercado o una
 bodega no lo necesita y puede dejarlo apagado.</p>
@@ -1167,7 +1182,7 @@ existencia, que empieza en lo que hubiera hecho. Las ventas ya hechas no cambian
   aceite en USD), se convierte con la tasa de cambio, igual que en los márgenes y la ganancia; si la
   tasa cambia, o cambias la moneda base, el costo del plato se pone al día solo. Solo si una moneda no
   tiene tasa, ese insumo queda fuera de la cuenta y la ficha técnica te dice cuál es: ponle la tasa en
-  Configuración › Tasas de cambio.
+  Configuración › Monedas y tasas.
 </div>
 
 <h3 id="elaboraciones">2b. Elaboraciones: lo que va dentro de los platos</h3>
@@ -1307,6 +1322,25 @@ precio, en el mismo pedido o en otro.</p>
 </ul>
 
 <!-- ============================================================ -->
+<h3 id="servicio">El cargo por servicio (el 10 %)</h3>
+<p>Si tu negocio le suma un porcentaje a la cuenta por el servicio, actívalo en <strong>Administración ›
+Configuración › Restaurante</strong>, con <strong>Sumar un porcentaje a la cuenta</strong>. Escribes el
+porcentaje (hasta 50, con decimales si hace falta) y, si quieres, otro nombre para el ticket. Viene apagado.</p>
+<ul>
+  <li><strong>Dónde se cobra:</strong> en las cuentas abiertas (las mesas). Si desmarcas <em>Solo en las cuentas
+    abiertas</em>, también en la venta de mostrador.</li>
+  <li><strong>Cómo se ve:</strong> encima del total, en Venta y en el cobro: «Subtotal 1.000,00 + Servicio 10 %
+    100,00». En la cuenta sin cobrar y en el ticket sale en su propia línea. Los precios de los productos no
+    cambian, y el vuelto se calcula sobre el total con el servicio.</li>
+  <li><strong>Quitarlo de una cuenta:</strong> al cobrar, <em>Quitar Servicio</em>. Si cobra un cajero, un
+    administrador pone su PIN y queda guardado quién fue; ese requisito se puede apagar ahí mismo.</li>
+  <li><strong>La cuenta casa</strong> no lleva servicio.</li>
+</ul>
+<p>En los reportes, <strong>Ventas</strong> dice cuánto de lo vendido fue servicio y en cuántas ventas se quitó.
+<strong>Por cajero</strong> dice cuánto cobró cada uno, por si lo repartes. En <strong>Ganancia</strong> sale aparte
+y <strong>no se suma</strong>: en muchos negocios ese dinero es del personal. También está en el cierre y en su
+PDF, porque explica por qué lo cobrado es más que el importe de los productos.</p>
+
 <h2 id="c13"><span class="num">13.</span> Panel, alertas y reportes</h2>
 
 <h3>El Panel</h3>
@@ -1485,8 +1519,8 @@ Las anuladas y las de cuenta casa dicen que lo son, con su motivo.</p>
 </div>
 
 <p>El <strong>PDF del cierre</strong> trae siempre la tabla de vueltos para revisar, si hubo alguno. Si
-además quieres cada venta en el PDF, enciende en Administración › Configuración la casilla
-<strong>Poner el detalle de ventas en el PDF del cierre</strong>. Viene apagada: en un día movido son
+además quieres cada venta en el PDF, enciende en Administración › Configuración › Caja y cierre la casilla
+<strong>Agregar cada venta del turno</strong>. Viene apagada: en un día movido son
 varias páginas más, y el detalle se ve igual aquí.</p>
 
 <div class="nota">
@@ -1536,7 +1570,7 @@ Licencia</strong> y vuelve todo como estaba. Si un plato lo compras ya hecho, á
 marca).</p>
 
 <h4>El lector pita, pero en la app no pasa nada</h4>
-<p>Entra en Administración › Configuración › <em>Lector de códigos de barras</em> y pasa un producto. Si ahí
+<p>Entra en Administración › Configuración › <em>Impresora y lector</em> y pasa un producto. Si ahí
 tampoco sale el número, abre un bloc de notas y pásalo: si no escribe nada, el lector no está conectado, o está
 puesto en un modo que no es de teclado (en su hoja de instrucciones se llama <em>USB HID</em> o <em>USB
 Keyboard</em>).</p>
@@ -1692,7 +1726,7 @@ compartir el archivo de cierre de un equipo y leerlo en el otro.</p>
 </dl>
 
 <footer>
-  <p><strong>Caishen 1.25</strong> — manual del 25 de diciembre de 2026. Cubre las versiones para
+  <p><strong>Caishen 1.26</strong> — manual del 26 de diciembre de 2026. Cubre las versiones para
   Windows y Android; el empaquetado para iPhone y iPad todavía no está disponible.</p>
   <p>Para imprimirlo o guardarlo como PDF, ábrelo en la computadora desde el menú Inicio («Manual de Caishen»): <em>Ctrl + P</em> y elige "Guardar como PDF".</p>
 </footer>
