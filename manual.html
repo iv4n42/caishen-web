@@ -86,7 +86,7 @@
     header.portada{background:none; color:var(--tinta); border-bottom:3px solid var(--marca)}
     .beta{background:var(--alerta-fondo); color:var(--alerta)}
     h2{break-after:avoid} h3{break-after:avoid} table{break-inside:auto}
-    tr{break-inside:avoid}
+    tr,.aviso,.nota,.bien,.peligro{break-inside:avoid}
     nav.indice{break-after:page}
   }
   @media (max-width:640px){ nav.indice ol{columns:1} header.portada h1{font-size:1.9rem} }
@@ -98,7 +98,7 @@
   <div class="caja">
     <h1>Caishen</h1>
     <p>Manual completo — caja registradora para pymes</p>
-    <p>Versión 1.27 · 28 de diciembre de 2026</p>
+    <p>Versión 1.28 · 28 de diciembre de 2026</p>
   </div>
 </header>
 
@@ -107,8 +107,8 @@
 <div class="nota">
   <strong>Cómo leer este manual</strong>
   No hace falta leerlo entero. Si vas a usar la app por primera vez, lee del capítulo 1 al 5 y con
-  eso ya puedes vender. El resto está para consultar cuando te haga falta. El capítulo 15 responde
-  las preguntas que más se repiten, y el 16 es el glosario.
+  eso ya puedes vender. El resto está para consultar cuando te haga falta. El capítulo 16 responde
+  las preguntas que más se repiten, y el 17 es el glosario.
   Este manual está también dentro de la app, sin internet: menú › <strong>Ayuda</strong>.
 </div>
 
@@ -127,10 +127,11 @@
     <li><a href="#c10">Productos e inventario</a></li>
     <li><a href="#c11">Cuentas abiertas</a></li>
     <li><a href="#c12">Cocina: insumos y fichas técnicas</a></li>
-    <li><a href="#c13">Panel, alertas y reportes</a></li>
-    <li><a href="#c14">Respaldos y cierres</a></li>
-    <li><a href="#c15">Problemas frecuentes</a></li>
-    <li><a href="#c16">Glosario</a></li>
+    <li><a href="#almacen">El almacén</a></li>
+    <li><a href="#c14">Panel, alertas y reportes</a></li>
+    <li><a href="#c15">Respaldos y cierres</a></li>
+    <li><a href="#c16">Problemas frecuentes</a></li>
+    <li><a href="#c17">Glosario</a></li>
   </ol>
 </nav>
 
@@ -149,7 +150,7 @@ desde el principio:</p>
   <li><strong>Nadie puede ver tus datos</strong> más que quien tenga acceso físico al equipo y un
   usuario de la app.</li>
   <li><strong>Nadie puede recuperártelos si el equipo se pierde</strong>, salvo que tengas los
-  respaldos que la app genera. Ver el capítulo 14.</li>
+  respaldos que la app genera. Ver el capítulo 15.</li>
 </ul>
 
 <h3>Lo que la app hace</h3>
@@ -174,6 +175,10 @@ desde el principio:</p>
   <tr>
     <td>Cocina: insumos, fichas técnicas y el costo de cada plato</td>
     <td>Comandas a la cocina o pantalla de cocina</td>
+  </tr>
+  <tr>
+    <td>Almacén: mercancía guardada aparte de la que vendes</td>
+    <td>Llevar el almacén en otro equipo</td>
   </tr>
   <tr>
     <td>Cuentas abiertas: mesas, pedidos y clientes que pagan al final</td>
@@ -248,6 +253,14 @@ código propio de esa máquina:</p>
 <p>La licencia es <strong>perpetua</strong>: se paga una sola vez por equipo y no vence. No hay
 mensualidades ni renovaciones.</p>
 
+<div class="aviso" id="fase-de-prueba">
+  <strong>Módulos en fase de prueba: cocina y almacén</strong>
+  Los dos módulos que siguen <strong>están en fase de prueba</strong>. Se pueden usar en el negocio, pero todavía los
+  estamos puliendo: alguna pantalla puede cambiar y puede aparecer un fallo. Mientras tanto, revisa con más cuidado los
+  conteos y el cierre. Si algo no te cuadra, mándame por WhatsApp una foto de la pantalla y cuéntame qué hiciste. El
+  resto de Caishen no está en fase de prueba. Esto no tiene que ver con los 7 días de prueba gratis.
+</div>
+
 <h3 id="modulo-cocina">El módulo de cocina lleva su propia licencia</h3>
 <p>Lo que usa un restaurante o una cafetería que elabora lo que vende se compra aparte: insumos, fichas
 técnicas con el costo de cada plato, producción y guarniciones (capítulo 12). También es
@@ -262,6 +275,12 @@ necesita: vender, cobrar, cerrar la caja, el inventario, los combos y los report
   archivo <code>.caishen</code> o pega el mensaje. Si compraste las dos juntas, basta con pegar el mensaje
   entero en Activar.</li>
 </ul>
+
+<h3 id="modulo-almacen">El módulo de almacén, también</h3>
+<p>Es para negocios que guardan mercancía aparte de la que venden: la existencia del almacén, los vales y el
+usuario almacenero. Se compra una sola vez, es para un solo equipo y no depende del de cocina: puedes tener
+uno, los dos o ninguno. Está incluido en los días de prueba y se pone en el mismo lugar, <strong>Configuración ›
+Licencia</strong>. Cómo funciona: <a href="#almacen">El almacén</a>.</p>
 
 <div class="bien">
   <strong>Las actualizaciones son gratis</strong>
@@ -282,7 +301,7 @@ de al menos 6 dígitos.</p>
   entrar a la administración de esa instalación.
 </div>
 
-<h3>Los dos roles</h3>
+<h3>Los roles</h3>
 <table>
   <tr><th>Puede…</th><th>Cajero</th><th>Admin</th></tr>
   <tr><td>Abrir y cerrar la caja</td><td>Sí</td><td>Sí</td></tr>
@@ -299,6 +318,8 @@ de al menos 6 dígitos.</p>
   <tr><td>Ver el Panel, los reportes y los cierres</td><td>No</td><td>Sí</td></tr>
   <tr><td>Crear productos, usuarios, cambiar precios</td><td>No</td><td>Sí</td></tr>
 </table>
+<p>Con el <a href="#modulo-almacen">módulo de almacén</a> hay un tercer rol, el <strong>almacenero</strong>: solo
+ve el almacén. No abre la caja, no vende y no ve ventas ni costos. Ver <a href="#almacen">El almacén</a>.</p>
 
 <div class="nota">
   <strong>Por qué meter plata es libre y sacarla no</strong>
@@ -326,9 +347,10 @@ tocar. A la izquierda está la lista de secciones; tocas una y a la derecha se v
   <tr><td><strong>Caja y cierre</strong></td><td>El fondo de caja y el PDF del cierre</td></tr>
   <tr><td><strong>Monedas y tasas</strong></td><td>La moneda base y las tasas de cambio</td></tr>
   <tr><td><strong>Restaurante</strong></td><td>La cocina y el <a href="#servicio">cargo por servicio</a>. Solo sale con el <a href="#modulo-cocina">módulo de cocina</a></td></tr>
+  <tr><td><strong>Almacén</strong></td><td>Encender o apagar el <a href="#almacen">almacén</a>. Solo sale con el <a href="#modulo-almacen">módulo de almacén</a></td></tr>
   <tr><td><strong>Impresora y lector</strong></td><td>La impresora de este equipo y la prueba del lector de códigos</td></tr>
   <tr><td><strong>Ticket</strong></td><td>Logo, textos, código QR y otras monedas en la cuenta</td></tr>
-  <tr><td><strong>Licencia</strong></td><td>El código de este equipo y la licencia del módulo de cocina</td></tr>
+  <tr><td><strong>Licencia</strong></td><td>El código de este equipo y las licencias de los módulos</td></tr>
   <tr><td><strong>Pantalla</strong></td><td>El tamaño de la interfaz en la tablet</td></tr>
 </table>
 
@@ -446,7 +468,8 @@ convertirlas en los reportes.</p>
 <h3>Licencia</h3>
 <p>Abajo de todo está el código de este dispositivo, el mismo de la activación (se repite acá porque
 la pantalla de activación no se vuelve a ver). Con <strong>Copiar</strong> lo pegas directo en WhatsApp. Es el que hay que dar si soporte te lo pide. Debajo dice si
-este equipo tiene el <a href="#modulo-cocina">módulo de cocina</a>, y ahí mismo se pone su licencia.</p>
+este equipo tiene el <a href="#modulo-cocina">módulo de cocina</a> y el <a href="#modulo-almacen">de almacén</a>.
+Ahí mismo se ponen sus licencias: la casilla es una sola y reconoce cuál es.</p>
 
 <!-- ============================================================ -->
 <h2 id="c5"><span class="num">5.</span> El turno, de principio a fin</h2>
@@ -850,6 +873,9 @@ quedó hecho para el turno siguiente. Si no preparas nada por adelantado, empiez
 <strong>GUARNICIÓN</strong>: lo que salió incluido en un plato, sin cobrarse. También se resta del final
 (inicio + entradas − bajas − ventas − casa − guarnición = final), pero no suma al importe. Va también en
 el PDF del cierre.</p>
+<p>Si en el turno se movió mercancía con <a href="#almacen">vales del almacén</a>, aparece la columna
+<strong>ALMACÉN</strong>: lo que llegó menos lo que se devolvió. También se suma, y no es una entrada ni una baja.
+Va igual en los ingredientes y en el PDF.</p>
 <p id="ipv-insumos">Por eso, si tu negocio elabora lo que vende, debajo van los <strong>ingredientes del
 turno</strong>, plegados: nadie cuenta la harina en cada cierre, así que la pantalla solo dice cuántos se
 movieron y se abren con <em>Ver ingredientes</em>. Por cada insumo, en su unidad: con cuánto empezó
@@ -888,7 +914,7 @@ prueba: la diferencia puede venir de otro lado.</p>
 
 <h3>Después de cerrar</h3>
 <ul>
-  <li>El <strong>respaldo del cierre se guarda solo</strong>, sin que toques nada (capítulo 14).</li>
+  <li>El <strong>respaldo del cierre se guarda solo</strong>, sin que toques nada (capítulo 15).</li>
   <li>Si todo cuadró, la app ofrece cerrar sesión con una cuenta regresiva, para el cambio de turno.
   Cualquier botón la corta.</li>
   <li>Si hubo diferencias, la sesión <strong>no</strong> se cierra sola: alguien tiene que ver el
@@ -1120,6 +1146,11 @@ una sola pasada) y las cuentas abiertas. <em>+ Nueva cuenta</em> crea una; el no
 <!-- ============================================================ -->
 <h2 id="c12"><span class="num">12.</span> Cocina: insumos y fichas técnicas</h2>
 
+<div class="aviso">
+  <strong>Módulo en fase de prueba</strong>
+  Todavía lo estamos puliendo. Ver <a href="#fase-de-prueba">Módulos en fase de prueba</a>.
+</div>
+
 <p>Para cafeterías, pizzerías y restaurantes: negocios que no revenden lo que compran sino que lo
 <strong>elaboran</strong>. Una pizza no tiene existencia propia como un refresco: tiene harina, queso y
 salsa. Este capítulo explica cómo llevar esa materia prima.</p>
@@ -1344,14 +1375,70 @@ porcentaje (hasta 50, con decimales si hace falta) y, si quieres, otro nombre pa
 y <strong>no se suma</strong>: en muchos negocios ese dinero es del personal. También está en el cierre y en su
 PDF, porque explica por qué lo cobrado es más que el importe de los productos.</p>
 
-<h2 id="c13"><span class="num">13.</span> Panel, alertas y reportes</h2>
+<!-- ============================================================ -->
+<h2 id="almacen"><span class="num">13.</span> El almacén</h2>
+<div class="aviso">
+  <strong>Módulo en fase de prueba</strong>
+  Es nuevo y todavía lo estamos puliendo. Ver <a href="#fase-de-prueba">Módulos en fase de prueba</a>.
+</div>
+
+<p>Es un <a href="#modulo-almacen">módulo aparte</a>, con su propia licencia. Con él, cada producto lleva <strong>dos existencias</strong>: la
+del almacén y la de Venta. Solo se vende lo que está en Venta. Si además tienes el módulo de cocina, también guardas
+insumos y elaboraciones, y pasan a la cocina. Los platos con ficha técnica y los combos no se guardan: se arman con lo
+que ya salió.</p>
+<p>Se enciende en <strong>Administración › Configuración › Almacén</strong>, y agrega <strong>Almacén</strong> al menú.</p>
+
+<h3>Quién hace qué</h3>
+<ul>
+  <li><strong>El administrador</strong> hace todo él solo y sin firmar: entrada, baja, conteo y pasar mercancía. Queda
+    anotado que fue él.</li>
+  <li><strong>El almacenero</strong> da entrada a lo que llega, anota lo que se rompe, cuenta y prepara vales. No crea
+    productos ni ve costos. Lo que hace vale en el acto, y al administrador le queda para revisar.</li>
+  <li><strong>El cajero</strong> recibe los vales y puede devolver mercancía al almacén. No ve cuánto hay guardado.</li>
+</ul>
+
+<h3>Pasar mercancía a Venta: el vale</h3>
+<ol>
+  <li>El almacenero, en <strong>Almacén › Vales</strong>, toca <em>Llevar a Venta</em>, elige los productos, escribe
+    cuánto va y firma con su PIN. La mercancía sale del almacén en ese momento.</li>
+  <li>Al cajero le aparece en Venta <strong>«1 vale por recibir»</strong>. Cuenta lo que llegó, lo escribe y firma con
+    su PIN. Necesita la caja abierta.</li>
+  <li>Entra en Venta <strong>lo que contó</strong>, no lo que dice el vale.</li>
+  <li>Si contó menos, al administrador le queda en <strong>Almacén › Por revisar</strong>. Ahí dice qué pasó:
+    <em>Apareció</em> (vuelve a donde estaba) o <em>Se perdió</em> (queda como pérdida en Ganancia).</li>
+</ol>
+<p>Devolver mercancía al almacén es lo mismo al revés: prepara el cajero y recibe el almacenero. Una misma persona no
+puede firmar los dos lados, y los vales no se borran. Uno que nadie ha recibido se puede anular, y la mercancía vuelve a
+su lugar. Si tienes impresora, el vale se imprime con espacio para lo contado y las firmas.</p>
+<p>Cuando el que pasa la mercancía es el administrador, viene marcado <em>Pasarlo ya</em>: entra del otro lado sin que
+nadie firme. Si lo desmarca, el cajero lo tiene que contar y firmar.</p>
+
+<h3>Lo demás</h3>
+<ul>
+  <li><strong>El costo</strong> de lo que entró lo pone el administrador: al darle entrada, o en <em>Por revisar</em> si
+    la entrada fue del almacenero.</li>
+  <li><strong>Contar:</strong> se escribe lo que hay de verdad, sin que la app diga lo que marca el sistema. Lo que se
+    deja vacío no se toca.</li>
+  <li><strong>Con el lector</strong>, en un vale o en un conteo, cada pasada suma uno.</li>
+  <li><strong>La entrada de mercancía directa a Venta sigue igual.</strong> Es para lo que no pasa por el almacén, como
+    el pan de cada mañana. No tiene nada que ver con los vales: las dos cosas se suman.</li>
+  <li><strong>Reportes › Almacén:</strong> cada vale con quién entregó y quién recibió, y por artículo lo que entró, lo
+    que fue a Venta, lo que se perdió, lo que queda y cuánto vale. Pasar mercancía a Venta <strong>no</strong> es una
+    pérdida ni una compra.</li>
+  <li><strong>Todo es en el mismo equipo:</strong> almacenero y cajero se turnan para entrar. El turno de caja sigue
+    abierto mientras tanto.</li>
+  <li><strong>Para apagar el módulo</strong>, primero hay que pasar todo a Venta. Configuración ofrece el botón. Si se
+    acaba la prueba y no pones la licencia, el Panel avisa de lo que quedó guardado y deja pasarlo.</li>
+</ul>
+
+<h2 id="c14"><span class="num">14.</span> Panel, alertas y reportes</h2>
 
 <h3>El Panel</h3>
 <p>Es la primera pantalla de Administración y responde una sola pregunta: <em>¿cómo me fue y hay algo
 que revisar?</em> Arranca en HOY, con Ayer, Últimos 7 días y Este mes a un toque.</p>
 
 <p>Muestra, en este orden: los cambios de servicio que hizo un cajero, si hay alguno sin ver
-(<a href="#servicio">cargo por servicio</a>), el semáforo de alertas, los indicadores por moneda (vendido, ganancia,
+(<a href="#servicio">cargo por servicio</a>), lo que haya <a href="#almacen">por revisar en el almacén</a>, el semáforo de alertas, los indicadores por moneda (vendido, ganancia,
 margen, operaciones, ticket promedio, diferencia de caja), ventas/anuladas/agotados, las alertas en
 detalle, los cinco productos que más dejaron, y el inventario a costo.</p>
 
@@ -1380,6 +1467,9 @@ detalle, los cinco productos que más dejaron, y el inventario a costo.</p>
   insumo llegó a su mínimo o se agotó. Si alguno está agotado, la alerta es alta: los platos que lo
   llevan salen «Agotado» en la venta. Una elaboración avisa solo si le pusiste un mínimo, y no detiene la
   venta: lo que falte se hace al momento.</td></tr>
+  <tr><td><strong>Vales del almacén</strong></td><td>Solo con el <a href="#almacen">almacén</a>: un vale lleva más de un
+  día sin recibir, o faltó mercancía al recibirlo. Además, las alertas de agotado y de stock bajo dicen cuánto queda en
+  el almacén.</td></tr>
 </table>
 
 <div class="bien">
@@ -1417,8 +1507,10 @@ detalle, los cinco productos que más dejaron, y el inventario a costo.</p>
   cuánto entró, cuánto se gastó en lo vendido, cuánto salió en bajas, qué corrigieron los conteos y
   cuánto hay hoy, con el valor de las bajas y de las diferencias. Debajo, cada entrada, baja y conteo
   con quién lo hizo.</td></tr>
-  <tr><td><strong>Completo</strong></td><td>Todos juntos en un solo documento (combos, cuenta casa e
-  insumos, solo si hubo movimiento).</td></tr>
+  <tr><td><strong>Almacén</strong></td><td>Solo con el <a href="#almacen">almacén</a>: los vales con sus dos firmas, y
+  por artículo lo que entró, pasó a Venta, se perdió y queda, con su valor a costo.</td></tr>
+  <tr><td><strong>Completo</strong></td><td>Todos juntos en un solo documento (combos, cuenta casa,
+  insumos y almacén, solo si hubo movimiento).</td></tr>
 </table>
 
 <div class="aviso">
@@ -1457,7 +1549,7 @@ copiarlo a un pendrive.</p>
 </div>
 
 <!-- ============================================================ -->
-<h2 id="c14"><span class="num">14.</span> Respaldos y cierres</h2>
+<h2 id="c15"><span class="num">15.</span> Respaldos y cierres</h2>
 
 <h3>Cada cierre se guarda solo</h3>
 <p>Al cerrar la caja, la app escribe un archivo con todo el cierre: movimientos, diferencias por
@@ -1555,7 +1647,7 @@ seleccionado.</p>
 </div>
 
 <!-- ============================================================ -->
-<h2 id="c15"><span class="num">15.</span> Problemas frecuentes</h2>
+<h2 id="c16"><span class="num">16.</span> Problemas frecuentes</h2>
 
 <h4>La app solo me muestra "Activar Caishen" y no me deja entrar</h4>
 <p>Pasaron los 7 días de prueba sin activar. Tus datos están intactos. En esa misma pantalla está el
@@ -1567,6 +1659,11 @@ texto). Al activar vuelve todo, con lo que cargaste durante la prueba.</p>
 prueba. No se borró nada: pon la licencia del módulo en <strong>Administración › Configuración ›
 Licencia</strong> y vuelve todo como estaba. Si un plato lo compras ya hecho, ábrelo en Productos y toca
 <strong>Lo compro</strong>: se vende con su propia existencia, sin el módulo.</p>
+
+<h4>Desapareció Almacén del menú</h4>
+<p>Es un módulo con su propia licencia, y suele pasar al activar Caishen después de la prueba. Lo que había guardado
+sigue ahí: el <strong>Panel</strong> lo dice y deja pasarlo a Venta. También vuelve todo al poner la licencia en
+<strong>Administración › Configuración › Licencia</strong>.</p>
 
 <h4>Con el lector conectado, en la tablet no sale el teclado</h4>
 <p>Android cree que hay un teclado de verdad y esconde el de la pantalla. Se cambia en los Ajustes de la tablet, en
@@ -1630,7 +1727,7 @@ en Movimiento con el motivo, y si corresponde ajusta la existencia.</p>
 compartir el archivo de cierre de un equipo y leerlo en el otro.</p>
 
 <!-- ============================================================ -->
-<h2 id="c16"><span class="num">16.</span> Glosario</h2>
+<h2 id="c17"><span class="num">17.</span> Glosario</h2>
 
 <dl class="glosario">
   <dt>Turno (o caja)</dt>
@@ -1724,13 +1821,21 @@ compartir el archivo de cierre de un equipo y leerlo en el otro.</p>
   <dd>Lo que hay de cada producto. La pestaña del mismo nombre muestra además con cuánto empezó el
   turno y qué pasó desde entonces.</dd>
 
+  <dt>Almacén</dt>
+  <dd>La mercancía que tienes guardada y todavía no está a la venta. Es un módulo aparte. Ver
+  <a href="#almacen">El almacén</a>.</dd>
+
+  <dt>Vale</dt>
+  <dd>El papel, con número y firmas, que acompaña a la mercancía entre el almacén y Venta. Ver
+  <a href="#almacen">El almacén</a>.</dd>
+
   <dt>Activación</dt>
   <dd>La clave perpetua que habilita la app en un equipo concreto.</dd>
 
 </dl>
 
 <footer>
-  <p><strong>Caishen 1.27</strong> — manual del 28 de diciembre de 2026. Cubre las versiones para
+  <p><strong>Caishen 1.28</strong> — manual del 28 de diciembre de 2026. Cubre las versiones para
   Windows y Android; el empaquetado para iPhone y iPad todavía no está disponible.</p>
   <p>Para imprimirlo o guardarlo como PDF, ábrelo en la computadora desde el menú Inicio («Manual de Caishen»): <em>Ctrl + P</em> y elige "Guardar como PDF".</p>
 </footer>
