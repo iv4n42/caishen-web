@@ -98,7 +98,7 @@
   <div class="caja">
     <h1>Caishen</h1>
     <p>Manual completo — caja registradora para pymes</p>
-    <p>Versión 1.26 · 26 de diciembre de 2026</p>
+    <p>Versión 1.27 · 28 de diciembre de 2026</p>
   </div>
 </header>
 
@@ -1332,11 +1332,14 @@ porcentaje (hasta 50, con decimales si hace falta) y, si quieres, otro nombre pa
   <li><strong>Cómo se ve:</strong> encima del total, en Venta y en el cobro: «Subtotal 1.000,00 + Servicio 10 %
     100,00». En la cuenta sin cobrar y en el ticket sale en su propia línea. Los precios de los productos no
     cambian, y el vuelto se calcula sobre el total con el servicio.</li>
-  <li><strong>Quitarlo de una cuenta:</strong> al cobrar, <em>Quitar Servicio</em>. Si cobra un cajero, un
-    administrador pone su PIN y queda guardado quién fue; ese requisito se puede apagar ahí mismo.</li>
+  <li><strong>Cambiarlo o quitarlo en una cuenta:</strong> al cobrar, <em>Cambiar</em>, al lado del servicio.
+    Escribes otro porcentaje o tocas <em>No cobrarlo</em>; vale solo para ese pedido. No pide PIN.</li>
+  <li><strong>El aviso al administrador:</strong> si lo cambió un cajero, en el <strong>Panel</strong> aparece «Se cambió
+    el servicio en 1 cuenta», con la venta, quién fue y cuánto se dejó de cobrar. Se queda ahí, aunque pase el día,
+    hasta que un administrador toca <em>Visto</em>.</li>
   <li><strong>La cuenta casa</strong> no lleva servicio.</li>
 </ul>
-<p>En los reportes, <strong>Ventas</strong> dice cuánto de lo vendido fue servicio y en cuántas ventas se quitó.
+<p>En los reportes, <strong>Ventas</strong> dice cuánto de lo vendido fue servicio y en cuántas ventas se cambió o se quitó.
 <strong>Por cajero</strong> dice cuánto cobró cada uno, por si lo repartes. En <strong>Ganancia</strong> sale aparte
 y <strong>no se suma</strong>: en muchos negocios ese dinero es del personal. También está en el cierre y en su
 PDF, porque explica por qué lo cobrado es más que el importe de los productos.</p>
@@ -1347,7 +1350,8 @@ PDF, porque explica por qué lo cobrado es más que el importe de los productos.
 <p>Es la primera pantalla de Administración y responde una sola pregunta: <em>¿cómo me fue y hay algo
 que revisar?</em> Arranca en HOY, con Ayer, Últimos 7 días y Este mes a un toque.</p>
 
-<p>Muestra, en este orden: el semáforo de alertas, los indicadores por moneda (vendido, ganancia,
+<p>Muestra, en este orden: los cambios de servicio que hizo un cajero, si hay alguno sin ver
+(<a href="#servicio">cargo por servicio</a>), el semáforo de alertas, los indicadores por moneda (vendido, ganancia,
 margen, operaciones, ticket promedio, diferencia de caja), ventas/anuladas/agotados, las alertas en
 detalle, los cinco productos que más dejaron, y el inventario a costo.</p>
 
@@ -1726,7 +1730,7 @@ compartir el archivo de cierre de un equipo y leerlo en el otro.</p>
 </dl>
 
 <footer>
-  <p><strong>Caishen 1.26</strong> — manual del 26 de diciembre de 2026. Cubre las versiones para
+  <p><strong>Caishen 1.27</strong> — manual del 28 de diciembre de 2026. Cubre las versiones para
   Windows y Android; el empaquetado para iPhone y iPad todavía no está disponible.</p>
   <p>Para imprimirlo o guardarlo como PDF, ábrelo en la computadora desde el menú Inicio («Manual de Caishen»): <em>Ctrl + P</em> y elige "Guardar como PDF".</p>
 </footer>
