@@ -98,7 +98,7 @@
   <div class="caja">
     <h1>Caishen</h1>
     <p>Manual completo — caja registradora para pymes</p>
-    <p>Versión 1.28 · 28 de diciembre de 2026</p>
+    <p>Versión 1.29 · 28 de diciembre de 2026</p>
   </div>
 </header>
 
@@ -342,7 +342,7 @@ tocar. A la izquierda está la lista de secciones; tocas una y a la derecha se v
 
 <table>
   <tr><th>Sección</th><th>Qué hay</th></tr>
-  <tr><td><strong>Negocio</strong></td><td>Nombre, stock mínimo y cuándo avisa el Panel</td></tr>
+  <tr><td><strong>Negocio</strong></td><td>Nombre y cuándo avisa el Panel</td></tr>
   <tr><td><strong>Cajero y permisos</strong></td><td>Qué operaciones piden tu PIN y qué puede ver y hacer el cajero</td></tr>
   <tr><td><strong>Caja y cierre</strong></td><td>El fondo de caja y el PDF del cierre</td></tr>
   <tr><td><strong>Monedas y tasas</strong></td><td>La moneda base y las tasas de cambio</td></tr>
@@ -366,11 +366,6 @@ tocar. A la izquierda está la lista de secciones; tocas una y a la derecha se v
     <td>La moneda en la que están los precios de todo el catálogo, y contra la que se calculan las
     tasas. En Cuba, normalmente CUP. <strong>Es la decisión más importante de esta pantalla</strong>
     y conviene no cambiarla después de cargar productos.</td>
-  </tr>
-  <tr>
-    <td><strong>Stock mínimo por defecto</strong></td>
-    <td>Con cuántas unidades un producto nuevo empieza a considerarse "poco stock". Se puede cambiar
-    producto por producto.</td>
   </tr>
   <tr>
     <td><strong>Ver cuánto queda de cada producto</strong> (Cajero y permisos)</td>
@@ -702,12 +697,18 @@ elegirlo otra vez. Sale en todos los tickets: al cobrar, al reimprimir, en la cu
 <em>Imprimir prueba</em>. Funciona mejor un logo sencillo sobre fondo blanco. <em>Quitar logo</em> vuelve
 al ticket solo de texto.</p>
 
+<p id="probar-ticket"><strong>Para ver cómo queda sin vender nada</strong>, abajo en
+<strong>Configuración › Ticket</strong> está <em>Probar ticket</em>. Muestra en pantalla el papel con dos
+productos inventados, tal como estén escritos el logo, los textos y el código, aunque todavía no hayas
+guardado. Arriba eliges si ver el que sale <em>al cobrar</em> o la <em>cuenta sin cobrar</em>. Si el equipo
+tiene impresora, <em>Imprimir este</em> lo saca en papel. No registra ninguna venta, y el de venta dice
+«EJEMPLO».</p>
+
 <p id="textos-ticket">Debajo del nombre puede ir un <strong>eslogan</strong> (un lema, la dirección, un
 teléfono) y al pie, en vez de «¡Gracias por su compra!», el <strong>mensaje final</strong> que quieras.
 Los dos son opcionales, de hasta 3 renglones, y se cargan en <strong>Configuración ›
 Ticket</strong> (solo el administrador). Son del negocio: todas las cajas imprimen lo mismo. Salen
-centrados y, si un renglón no entra en el papel, se parte por los espacios. <em>Imprimir prueba</em>
-los incluye tal como estén escritos, aunque todavía no los hayas guardado.</p>
+centrados y, si un renglón no entra en el papel, se parte por los espacios.</p>
 
 <p id="qr-ticket"><strong>Un código QR al pie.</strong> Está en <strong>Configuración ›
 Ticket</strong>, y sale en todos los tickets. Elige para qué sirve y
@@ -1835,7 +1836,7 @@ compartir el archivo de cierre de un equipo y leerlo en el otro.</p>
 </dl>
 
 <footer>
-  <p><strong>Caishen 1.28</strong> — manual del 28 de diciembre de 2026. Cubre las versiones para
+  <p><strong>Caishen 1.29</strong> — manual del 28 de diciembre de 2026. Cubre las versiones para
   Windows y Android; el empaquetado para iPhone y iPad todavía no está disponible.</p>
   <p>Para imprimirlo o guardarlo como PDF, ábrelo en la computadora desde el menú Inicio («Manual de Caishen»): <em>Ctrl + P</em> y elige "Guardar como PDF".</p>
 </footer>
